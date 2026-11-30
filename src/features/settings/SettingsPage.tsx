@@ -4,6 +4,8 @@ import { useAuth } from '../../auth/AuthProvider';
 import { useDietSettings, useSaveDietSettings } from '../diet/api';
 import { useToastContext } from '../../context/ToastContext';
 import { parseMargin } from '../diet/nutrition';
+import { GoalSettings } from '../goals/GoalSettings';
+import { useSaveSettings, useSettings } from '../goals/api';
 import { useCreateToken, useRevokeToken, useTokens } from './tokens-api';
 
 export default function SettingsPage() {
@@ -19,10 +21,25 @@ export default function SettingsPage() {
   const revoke = useRevokeToken();
   const [fresh, setFresh] = useState<string | null>(null);
   const [mail, setMail] = useState('');
+  const appSettings = useSettings();
+  const saveSpain = useSaveSettings();
+  const [spainDate, setSpainDate] = useState('');
+  useEffect(() => { if (appSettings.data) setSpainDate(appSettings.data.spainDate); }, [appSettings.data]);
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Ajustes</h1>
+
+      <Card className="space-y-3">
+        <SectionHeader title="Espanha" />
+        <Field label="Data da mudança" hint="Usada na contagem regressiva do painel">
+          <Input type="date" value={spainDate} onChange={(e) => setSpainDate(e.target.value)} />
+        </Field>
+        <Button onClick={() => saveSpain.mutate(spainDate)} isLoading={saveSpain.isPending} disabled={!spainDate}>Salvar data</Button>
+        {saveSpain.isSuccess && <p role="status" className="text-sm text-positive">Data salva.</p>}
+      </Card>
+
+      <GoalSettings />
 
       <Card className="space-y-3">
         <SectionHeader title="Dieta" />
