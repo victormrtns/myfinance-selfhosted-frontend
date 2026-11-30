@@ -3,7 +3,9 @@ import { DndContext, MouseSensor, TouchSensor, useDroppable, useSensor, useSenso
 import { ErrorState, SegmentedControl, Skeleton } from '../../components/ui';
 import type { TaskDto, TaskStatus } from '../../api/types';
 import { useSprints, useTasks, useUpdateTask } from './api';
-import { COLUMNS, sprintRange } from './labels';
+import { COLUMNS, backlogOrder, sprintRange } from './labels';
+import { SprintControls } from './SprintControls';
+import { SprintHistory } from './SprintHistory';
 import { orderBetween } from './reorder';
 import { TaskCard } from './TaskCard';
 import { TaskModal } from './TaskModal';
@@ -22,7 +24,7 @@ function Column({ id, label, tasks, onOpen }: { id: TaskStatus; label: string; t
 export default function BoardPage() {
   const sprints = useSprints();
   const active = sprints.data?.find((s) => s.status === 'ACTIVE');
-  const [scope, setScope] = useState<'sprint' | 'all'>('sprint');
+  const [scope, setScope] = useState<'sprint' | 'all' | 'history'>('sprint');
   const tasks = useTasks(scope === 'sprint' ? active?.id : undefined);
   const update = useUpdateTask();
   const [open, setOpen] = useState<string | null>(null);
@@ -34,7 +36,7 @@ export default function BoardPage() {
   const byColumn = useMemo(() => {
     const m = new Map<TaskStatus, TaskDto[]>(COLUMNS.map((c) => [c.id, []]));
     for (const t of tasks.data ?? []) m.get(t.status)?.push(t);
-    for (const list of m.values()) list.sort((a, b) => a.order - b.order);
+    for (const [status, list] of m) list.sort(status === 'BACKLOG' ? backlogOrder : (a, b) => a.order - b.order);
     return m;
   }, [tasks.data]);
 
@@ -63,10 +65,11 @@ export default function BoardPage() {
           </div>
         </div>
         <SegmentedControl label="Escopo" size="sm" value={scope} onChange={setScope}
-          options={[{ value: 'sprint', label: 'Sprint' }, { value: 'all', label: 'Tudo' }]} />
+          options={[{ value: 'sprint', label: 'Sprint' }, { value: 'all', label: 'Tudo' }, { value: 'history', label: 'Histórico' }]} />
+        {sprints.data && <SprintControls sprints={sprints.data} />}
       </div>
       {update.isError && <p role="alert" className="text-sm text-negative">Não deu para mover a task. Tente de novo.</p>}
-      {tasks.isError && !tasks.data ? (
+      {scope === 'history' ? <SprintHistory /> : tasks.isError && !tasks.data ? (
         <ErrorState title="Não deu para carregar o board" onRetry={() => tasks.refetch()} retryLabel="Tentar de novo" />
       ) : !tasks.data ? <Skeleton className="h-64" /> : (
         <DndContext sensors={sensors} onDragEnd={onDragEnd}>

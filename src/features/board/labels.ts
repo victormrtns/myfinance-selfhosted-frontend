@@ -1,4 +1,4 @@
-import type { Difficulty, Priority, TaskStatus } from '../../api/types';
+import type { Difficulty, Priority, TaskDto, TaskStatus } from '../../api/types';
 
 export const COLUMNS: { id: TaskStatus; label: string }[] = [
   { id: 'BACKLOG', label: 'Backlog' }, { id: 'TODO', label: 'A fazer' }, { id: 'DOING', label: 'Fazendo' },
@@ -18,3 +18,8 @@ export function sprintRange(start: string, end: string): string {
     ? `${day(start)} a ${day(end)} de ${month(end)}`
     : `${day(start)} de ${month(start)} a ${day(end)} de ${month(end)}`;
 }
+
+export const PRIORITY_RANK: Record<Priority, number> = { CRITICA: 0, ALTA: 1, MEDIA: 2, BAIXA: 3 };
+/** Prioritized backlog: higher priority first, then the manual order. */
+export const backlogOrder = (a: Pick<TaskDto, 'priority' | 'order'>, b: Pick<TaskDto, 'priority' | 'order'>) =>
+  PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] || a.order - b.order;

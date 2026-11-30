@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Button, ErrorState, Modal, Skeleton, Textarea } from '../../components/ui';
 import type { TaskStatus } from '../../api/types';
-import { useAddComment, useTask, useUpdateTask } from './api';
+import { useAddComment, useSprints, useTask, useUpdateTask } from './api';
 import { COLUMNS, DIFFICULTY_LABEL, PRIORITY_LABEL } from './labels';
 
 export function TaskModal({ id, onClose }: { id: string; onClose(): void }) {
   const task = useTask(id);
+  const sprints = useSprints();
   const update = useUpdateTask();
   const comment = useAddComment();
   const [body, setBody] = useState('');
@@ -22,6 +23,15 @@ export function TaskModal({ id, onClose }: { id: string; onClose(): void }) {
             <select className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 font-normal" value={t.status}
               onChange={(e) => update.mutate({ id, status: e.target.value as TaskStatus })}>
               {COLUMNS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold">Sprint
+            <select className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 font-normal" value={t.sprintId ?? ''}
+              onChange={(e) => update.mutate({ id, sprintId: e.target.value || null })}>
+              <option value="">Sem sprint (backlog)</option>
+              {sprints.data?.filter((s) => s.status !== 'DONE' || s.id === t.sprintId).map((s) => (
+                <option key={s.id} value={s.id}>Sprint {s.number} · {s.name}</option>
+              ))}
             </select>
           </label>
           {t.acceptance.length > 0 && (
