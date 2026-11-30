@@ -6,6 +6,7 @@ import { todayLocal } from '../../lib/dates';
 import { formatDay } from '../body/format';
 import { useAddEntry, useDeleteEntry, useGoalEntries } from './api';
 import { formatGoalValue } from './format';
+import { parseDecimalInput } from '../../lib/money';
 
 export function EntryModal({ goal, onClose }: { goal: GoalDto; onClose(): void }) {
   const entries = useGoalEntries(goal.id);
@@ -14,7 +15,7 @@ export function EntryModal({ goal, onClose }: { goal: GoalDto; onClose(): void }
   const [date, setDate] = useState(todayLocal());
   const [value, setValue] = useState('');
   const [note, setNote] = useState('');
-  const v = value.trim() === '' ? NaN : Number(value.replace(',', '.'));
+  const v = parseDecimalInput(value);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

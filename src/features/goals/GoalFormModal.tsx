@@ -3,9 +3,9 @@ import { Button, Field, Input, Modal, SegmentedControl } from '../../components/
 import { ApiError } from '../../api/client';
 import type { GoalAggregation, GoalDto } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
+import { parseDecimalInput } from '../../lib/money';
 import { useCreateGoal, useDeleteGoal, useUpdateGoal, type GoalInput } from './api';
 
-const num = (s: string) => (s.trim() === '' ? NaN : Number(s.replace(',', '.')));
 
 /** No `goal`: create a CUSTOM goal. With `goal`: edit it (fixed goals keep unit and aggregation). */
 export function GoalFormModal({ goal, onClose }: { goal?: GoalDto; onClose(): void }) {
@@ -14,14 +14,14 @@ export function GoalFormModal({ goal, onClose }: { goal?: GoalDto; onClose(): vo
   const remove = useDeleteGoal();
   const isCustom = !goal || goal.kind === 'CUSTOM';
   const [f, setF] = useState({
-    title: goal?.title ?? '', unit: goal?.unit ?? '', target: goal ? String(goal.target) : '',
-    startValue: String(goal?.startValue ?? 0), startDate: goal?.startDate ?? todayLocal(),
+    title: goal?.title ?? '', unit: goal?.unit ?? '', target: goal ? String(goal.target).replace('.', ',') : '',
+    startValue: String(goal?.startValue ?? 0).replace('.', ','), startDate: goal?.startDate ?? todayLocal(),
     deadline: goal?.deadline ?? '', deadlineMax: goal?.deadlineMax ?? '',
     aggregation: (goal?.aggregation ?? 'SUM') as GoalAggregation,
   });
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-  const target = num(f.target);
-  const startValue = num(f.startValue);
+  const target = parseDecimalInput(f.target);
+  const startValue = parseDecimalInput(f.startValue);
   const valid = f.title.trim() && f.unit.trim() && f.deadline && target >= 0 && Number.isFinite(startValue);
   const busy = create.isPending || update.isPending || remove.isPending;
   const err = create.error ?? update.error ?? remove.error;

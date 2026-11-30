@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatBRL, parseMoneyInput } from './money';
+import { formatBRL, parseDecimalInput, parseMoneyInput } from './money';
 
 describe('money', () => {
   it('formats BRL from the API string', () => {
@@ -17,4 +17,7 @@ describe('money', () => {
     ['12,345', null],
     ['', null],
   ])('parseMoneyInput(%j) → %j', (input, want) => expect(parseMoneyInput(input)).toBe(want));
+  it.each([
+    ['1.500', 1500], ['70.000', 70000], ['77,5', 77.5], ['77.5', 77.5], ['1.234,5', 1234.5], ['-2', -2], ['0', 0], ['', NaN], ['abc', NaN],
+  ])('parseDecimalInput(%j) → %j', (input, want) => expect(parseDecimalInput(input)).toBe(want));
 });
