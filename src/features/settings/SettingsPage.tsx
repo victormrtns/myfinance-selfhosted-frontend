@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Button, Card, Field, Input, SectionHeader } from '../../components/ui';
 import { useAuth } from '../../auth/AuthProvider';
 import { useDietSettings, useSaveDietSettings } from '../diet/api';
+import { useToastContext } from '../../context/ToastContext';
+import { parseMargin } from '../diet/nutrition';
 import { useCreateToken, useRevokeToken, useTokens } from './tokens-api';
 
 export default function SettingsPage() {
@@ -9,6 +11,8 @@ export default function SettingsPage() {
   const settings = useDietSettings();
   const save = useSaveDietSettings();
   const [margin, setMargin] = useState('5');
+  const marginPct = parseMargin(margin);
+  const toast = useToastContext();
   useEffect(() => { if (settings.data) setMargin(String(settings.data.marginPct)); }, [settings.data]);
   const tokens = useTokens();
   const create = useCreateToken();
@@ -22,10 +26,14 @@ export default function SettingsPage() {
 
       <Card className="space-y-3">
         <SectionHeader title="Dieta" />
-        <Field label="Margem acima da meta (%)" hint="O dia conta como dentro da dieta até a meta + esta margem">
+        <Field label="Margem acima da meta (%)" hint="O dia conta como dentro da dieta até a meta + esta margem"
+          error={marginPct === null ? 'Use um número de 0 a 30' : undefined}>
           <Input type="number" min={0} max={30} value={margin} onChange={(e) => setMargin(e.target.value)} />
         </Field>
-        <Button onClick={() => save.mutate(Number(margin))} isLoading={save.isPending}>Salvar margem</Button>
+        <Button disabled={marginPct === null} isLoading={save.isPending}
+          onClick={() => marginPct !== null && save.mutate(marginPct, { onSuccess: () => toast.success('Margem salva'), onError: (e) => toast.error(e.message) })}>
+          Salvar margem
+        </Button>
       </Card>
 
       <Card className="space-y-3">
