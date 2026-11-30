@@ -5,7 +5,7 @@ import { todayLocal } from '../../lib/dates';
 import { useDietDay, useDietStreak } from '../diet/api';
 import { StreakCalendar } from '../diet/StreakCalendar';
 import { useBodySummary } from '../body/api';
-import { formatKg, formatPace } from '../body/format';
+import { formatKg, formatNum, formatPace } from '../body/format';
 
 const SPAIN = '2027-10-01';
 const daysUntil = (iso: string, today: string) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
@@ -28,13 +28,13 @@ export default function PanelPage() {
         <Card interactive className="space-y-3">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-content-secondary">Dieta hoje</p>
-            <p className="text-sm">{day.data ? `${Math.round(day.data.totals.kcal)} / ${day.data.kcalTarget ?? '—'} kcal` : '…'}</p>
+            <p className="text-sm">{day.data ? `${formatNum(Math.round(day.data.totals.kcal))} / ${day.data.kcalTarget === null ? '—' : formatNum(day.data.kcalTarget)} kcal` : '…'}</p>
           </div>
           {streak.data ? (
             <>
               <div className="flex items-center gap-3">
                 <Flame className="h-8 w-8 text-gold" aria-hidden />
-                <p className="text-2xl font-bold">{streak.data.current} dias <span className="text-sm font-normal text-content-secondary">recorde {streak.data.record}</span></p>
+                <p className="text-2xl font-bold">{streak.data.current} {streak.data.current === 1 ? 'dia' : 'dias'} <span className="text-sm font-normal text-content-secondary">recorde {streak.data.record}</span></p>
               </div>
               <StreakCalendar days={streak.data.days} compact />
             </>
