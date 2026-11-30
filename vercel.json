@@ -102,10 +102,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/support", "destination": "/support.html" },
-    { "source": "/join/:code", "destination": "/join.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"
