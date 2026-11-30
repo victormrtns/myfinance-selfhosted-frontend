@@ -41,7 +41,7 @@ export function EntryModal({ goal, onClose }: { goal: GoalDto; onClose(): void }
         {entries.data?.map((e) => (
           <li key={e.id} className="flex items-center gap-3 py-2 text-sm">
             <span className="flex-1">{formatDay(e.date)}{e.note ? ` · ${e.note}` : ''}</span>
-            <span className="font-semibold">{formatGoalValue(e.value, goal.unit)}</span>
+            <span className="font-semibold">{formatGoalValue(e.value, goal.unit, true)}</span>
             <Button size="sm" variant="ghost" aria-label="Apagar registro" onClick={() => del.mutate({ goalId: goal.id, entryId: e.id })}>
               <Trash2 className="h-4 w-4" aria-hidden />
             </Button>

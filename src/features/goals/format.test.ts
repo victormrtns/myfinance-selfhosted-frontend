@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { daysUntil, formatGoalValue, longDate, monthLabel, paceText } from './format';
+import { formatBRL } from '../../lib/money';
 
 const base = { kind: 'CUSTOM' as const, unit: 'livros', target: 12, startValue: 0, current: 3, monthlyPace: 1.5 };
 
@@ -8,6 +9,8 @@ describe('goal format', () => {
     expect(formatGoalValue(70000, 'BRL')).toBe('R$ 70.000');
     expect(formatGoalValue(5_000_000, 'sats')).toBe('5.000.000 sats');
     expect(formatGoalValue(82.4, 'kg')).toBe('82,4 kg');
+    expect(formatGoalValue(1234.56, 'BRL', true)).toBe(formatBRL('1234.56'));
+    expect(formatGoalValue(0.25, 'livros')).toBe('0,25 livros');
   });
   it('paceText', () => {
     expect(paceText({ ...base, kind: 'SPAIN_RESERVE', unit: 'BRL', target: 70000, monthlyPace: 8857.14 }, '2026-12-10')).toBe('guarde R$ 8.857 em dezembro');

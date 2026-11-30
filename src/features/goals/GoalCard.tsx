@@ -10,9 +10,10 @@ const PENDING: GoalKind[] = ['BTC_SATS', 'TRAINING_JIU', 'TRAINING_GYM'];
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 
 function Bar({ goal, dark }: { goal: GoalDto; dark?: boolean }) {
+  const pct = goal.current === null ? 0 : Math.min(100, Math.max(0, goal.progressPct)); // no data yet: empty, not "done"
   return (
-    <div className={`h-2 rounded-full ${dark ? 'bg-white/15' : 'bg-surface-sunken'}`} role="progressbar" aria-valuenow={Math.round(goal.progressPct)} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso de ${goal.title}`}>
-      <div className={`h-2 rounded-full ${dark ? 'bg-gold' : 'bg-brand-fill'}`} style={{ width: `${Math.min(100, Math.max(0, goal.progressPct))}%` }} />
+    <div className={`h-2 rounded-full ${dark ? 'bg-white/15' : 'bg-surface-sunken'}`} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso de ${goal.title}`}>
+      <div className={`h-2 rounded-full ${dark ? 'bg-gold' : 'bg-brand-fill'}`} style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -46,7 +47,7 @@ export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; 
     <Card interactive={!!to} className={`h-full space-y-2 ${dark ? 'bg-gray-900 text-white' : ''}`}>
       <p className={`text-sm font-semibold ${muted}`}>{goal.title}</p>
       <p className="text-2xl font-bold">
-        {goal.current === null ? '—' : formatGoalValue(goal.current, goal.unit)}{' '}
+        {goal.current === null ? '—' : formatGoalValue(goal.current, goal.unit, true)}{' '}
         <span className={`text-sm font-normal ${muted}`}>de {formatGoalValue(goal.target, goal.unit)}</span>
       </p>
       <Bar goal={goal} dark={dark} />
