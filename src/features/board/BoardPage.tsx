@@ -71,7 +71,8 @@ export default function BoardPage() {
       ) : !tasks.data ? <Skeleton className="h-64" /> : (
         <DndContext sensors={sensors} onDragEnd={onDragEnd}>
           <div className="-mx-4 flex items-start gap-3 overflow-x-auto px-4 pb-4">
-            {COLUMNS.map((c) => <Column key={c.id} id={c.id} label={c.label} tasks={byColumn.get(c.id) ?? []} onOpen={setOpen} />)}
+            {/* Sprint tasks start in A fazer, so an empty Backlog would only push the cards off a phone screen. */}
+            {COLUMNS.filter((c) => scope === 'all' || c.id !== 'BACKLOG' || byColumn.get(c.id)?.length).map((c) => <Column key={c.id} id={c.id} label={c.label} tasks={byColumn.get(c.id) ?? []} onOpen={setOpen} />)}
           </div>
         </DndContext>
       )}
