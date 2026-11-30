@@ -1,0 +1,27 @@
+export type Meal = 'CAFE' | 'ALMOCO' | 'LANCHE' | 'JANTAR' | 'CEIA';
+export const MEALS: { id: Meal; label: string }[] = [
+  { id: 'CAFE', label: 'Café da manhã' }, { id: 'ALMOCO', label: 'Almoço' }, { id: 'LANCHE', label: 'Lanche' },
+  { id: 'JANTAR', label: 'Jantar' }, { id: 'CEIA', label: 'Ceia' },
+];
+export type DayStatus = 'IN' | 'OUT' | 'IN_PROGRESS' | 'NO_TARGET' | 'FUTURE';
+
+export type CheckIn = { id: string; date: string; weightKg: number; bodyFatPct: number | null; basalKcal: number | null; kcalTarget: number; notes: string | null };
+export type BodySummary = {
+  latest: CheckIn | null; kcalTargetToday: number | null; goal: { targetKg: number; deadline: string };
+  remainingKg: number | null; monthsLeft: number; monthlyPaceKg: number | null;
+  expected: { date: string; weightKg: number }[]; history: { date: string; weightKg: number; bodyFatPct: number | null }[];
+};
+
+export type FoodDto = { id: string; name: string; source: 'TACO' | 'CUSTOM'; category: string | null; kcal100g: number; protein100g: number; carbs100g: number; fat100g: number; unitName: string | null; unitGrams: number | null };
+export type LogEntry = { id: string; meal: Meal; foodId: string | null; foodName: string; grams: number; quantity: number | null; unitName: string | null; kcal: number; protein: number; carbs: number; fat: number };
+export type Totals = { kcal: number; protein: number; carbs: number; fat: number };
+export type DietDay = { date: string; kcalTarget: number | null; marginPct: number; limitKcal: number | null; status: DayStatus; meals: Record<Meal, LogEntry[]>; totals: Totals; mealsLogged: number };
+export type DietStreak = { current: number; record: number; monthPct: number | null; month: string; days: { date: string; status: DayStatus }[] };
+
+export type Difficulty = 'FACIL' | 'MEDIO' | 'DIFICIL';
+export type Priority = 'BAIXA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+export type TaskStatus = 'BACKLOG' | 'TODO' | 'DOING' | 'REVIEW' | 'DONE';
+export type TaskDto = { id: string; code: string | null; title: string; description: string; epic: string; difficulty: Difficulty; priority: Priority; status: TaskStatus; order: number; sprintId: string | null; acceptance: { text: string; done: boolean }[]; commentCount: number; updatedAt: string };
+export type CommentDto = { id: string; author: 'USER' | 'CLAUDE'; body: string; createdAt: string };
+export type SprintDto = { id: string; number: number; name: string; goal: string | null; startDate: string; endDate: string; status: 'PLANNED' | 'ACTIVE' | 'DONE' };
+export type TokenDto = { id: string; label: string; createdAt: string; lastUsedAt: string | null; revokedAt: string | null };

@@ -1,0 +1,33 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import { Flame, Home, Scale, KanbanSquare, Settings } from 'lucide-react';
+import { BrandMark } from './BrandMark';
+
+const NAV = [
+  { to: '/painel', label: 'Metas', icon: Home },
+  { to: '/dieta', label: 'Dieta', icon: Flame },
+  { to: '/corpo', label: 'Corpo', icon: Scale },
+  { to: '/board', label: 'Board', icon: KanbanSquare },
+  { to: '/config', label: 'Ajustes', icon: Settings },
+];
+
+const link = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-soft text-brand-on-soft' : 'text-content-secondary hover:bg-surface-sunken'}`;
+
+export default function AppLayout() {
+  return (
+    <div className="min-h-screen bg-surface md:flex">
+      <nav aria-label="Navegação principal" className="hidden md:flex md:w-56 md:flex-col md:gap-1 md:border-r md:border-line md:p-4">
+        <div className="mb-6 flex items-center gap-2 px-2"><BrandMark className="h-8 w-8" /><span className="text-lg font-bold">Recta</span></div>
+        {NAV.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={link}><Icon className="h-5 w-5" aria-hidden />{label}</NavLink>)}
+      </nav>
+      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-6 md:pb-10"><Outlet /></main>
+      <nav aria-label="Navegação" className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t border-line bg-surface-elevated pb-[env(safe-area-inset-bottom)] md:hidden">
+        {NAV.map(({ to, label, icon: Icon }) => (
+          <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs ${isActive ? 'text-brand' : 'text-content-tertiary'}`}>
+            <Icon className="h-5 w-5" aria-hidden />{label}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}

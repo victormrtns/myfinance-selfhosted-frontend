@@ -32,6 +32,7 @@ export default {
         positive: { DEFAULT: token('positive'), soft: token('positive-soft') },
         negative: { DEFAULT: token('negative'), soft: token('negative-soft'), fill: token('negative-fill'), 'on-soft': token('negative-on-soft') },
         warning: token('warning'),
+        gold: token('gold'),
         info: token('info'),
         // Legacy scale, now the brand violet (F0.2): every primary-* class follows the iOS brand.
         primary: {

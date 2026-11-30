@@ -12,7 +12,5 @@ export { SegmentedControl } from './SegmentedControl';
 export { Badge, Chip } from './Chip';
 export type { Tone } from './Chip';
 export { Switch } from './Switch';
-export { MoneyText } from './MoneyText';
 export { ListRow, ListGroup, IconBadge } from './ListRow';
 export { Skeleton, SkeletonRow, EmptyState, ErrorState } from './States';
-export { PaymentCard, cardStyleFor } from './PaymentCard';

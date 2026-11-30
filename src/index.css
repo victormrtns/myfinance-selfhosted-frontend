@@ -73,13 +73,12 @@ input[type="month"] {
     --content: 20 20 27;
     --content-secondary: 91 91 105;
     --content-tertiary: 107 107 120;
-    --brand: 91 61 245;
-    --brand-strong: 74 46 224;
-    --brand-soft: 238 234 254;
-    /* Solid fills under white text and text on the soft tints: tuned for WCAG AA (F4.2). */
-    --brand-fill: 91 61 245;
-    --brand-fill-hover: 74 46 224;
-    --brand-on-soft: 91 61 245;
+    --brand: 165 15 37;
+    --brand-strong: 122 11 27;
+    --brand-soft: 251 233 235;
+    --brand-fill: 165 15 37;
+    --brand-fill-hover: 122 11 27;
+    --brand-on-soft: 122 11 27;
     --negative-fill: 222 30 17;
     --negative-on-soft: 184 25 14;
     --positive: 12 119 69;
@@ -90,6 +89,7 @@ input[type="month"] {
     --info: 30 135 250;
     --separator: 230 230 238;
     --border: 225 225 234;
+    --gold: 242 183 5;
   }
 
   .dark {
@@ -102,12 +102,12 @@ input[type="month"] {
     --content: 245 245 247;
     --content-secondary: 167 167 180;
     --content-tertiary: 127 127 141;
-    --brand: 139 114 255;
-    --brand-strong: 163 139 255;
-    --brand-soft: 36 30 69;
-    --brand-fill: 109 76 255;
-    --brand-fill-hover: 91 61 245;
-    --brand-on-soft: 163 139 255;
+    --brand: 240 110 125;
+    --brand-strong: 250 150 160;
+    --brand-soft: 60 18 24;
+    --brand-fill: 200 30 55;
+    --brand-fill-hover: 165 15 37;
+    --brand-on-soft: 250 150 160;
     --negative-fill: 222 30 17;
     --negative-on-soft: 255 86 72;
     --positive: 61 220 132;
