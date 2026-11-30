@@ -14,7 +14,7 @@ describe('goal format', () => {
   });
   it('paceText', () => {
     expect(paceText({ ...base, kind: 'SPAIN_RESERVE', unit: 'BRL', target: 70000, monthlyPace: 8857.14 }, '2026-12-10')).toBe('guarde R$ 8.857 em dezembro');
-    expect(paceText({ ...base, kind: 'WEIGHT', unit: 'kg', target: 77, startValue: 84, monthlyPace: 0.9 }, '2026-12-10')).toBe('perca ~0,9 kg este mês');
+    expect(paceText({ ...base, kind: 'WEIGHT', unit: 'kg', target: 77, startValue: 84, monthlyPace: 0.94 }, '2026-12-10')).toBe('perca ~0,9 kg este mês');
     expect(paceText(base, '2026-12-10')).toBe('+1,5 livros em dezembro');
     expect(paceText({ ...base, target: 80, startValue: 90, unit: 'cm', monthlyPace: 2 }, '2027-01-10')).toBe('−2 cm em janeiro');
     expect(paceText({ ...base, monthlyPace: 0 }, '2026-12-10')).toBe('meta atingida');

@@ -3,6 +3,7 @@ import type { Tone } from '../../components/ui';
 import { formatBRL } from '../../lib/money';
 
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+const nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
 const longFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const utc = (day: string) => new Date(`${day}T00:00:00Z`);
@@ -16,7 +17,7 @@ export const formatGoalValue = (v: number, unit: string, cents = false) => (unit
 export function paceText(g: Pick<GoalDto, 'kind' | 'unit' | 'target' | 'startValue' | 'current' | 'monthlyPace'>, today: string): string {
   if (g.current === null) return 'registre a primeira consulta';
   if (g.monthlyPace <= 0) return 'meta atingida';
-  if (g.kind === 'WEIGHT') return `perca ~${nf.format(g.monthlyPace)} kg este mês`;
+  if (g.kind === 'WEIGHT') return `perca ~${nf1.format(g.monthlyPace)} kg este mês`;
   const month = monthName.format(utc(`${today.slice(0, 7)}-01`));
   if (g.unit === 'BRL') return `guarde ${formatBRL(g.monthlyPace, { cents: false })} em ${month}`;
   return `${g.target < g.startValue ? '−' : '+'}${nf.format(g.monthlyPace)} ${g.unit} em ${month}`;
