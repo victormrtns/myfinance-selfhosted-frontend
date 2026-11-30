@@ -9,6 +9,7 @@ import AppLayout from './layout/AppLayout';
 import LoginPage from './pages/LoginPage';
 
 const PanelPage = lazy(() => import('./features/panel/PanelPage'));
+const ReservesPage = lazy(() => import('./features/reserves/ReservesPage'));
 const DietPage = lazy(() => import('./features/diet/DietPage'));
 const BodyPage = lazy(() => import('./features/body/BodyPage'));
 const BoardPage = lazy(() => import('./features/board/BoardPage'));
@@ -31,6 +32,7 @@ export default function App() {
                   <Route path="/login" element={<LoginPage />} />
                   <Route element={<Private><AppLayout /></Private>}>
                     <Route path="/painel" element={<PanelPage />} />
+                    <Route path="/reservas" element={<ReservesPage />} />
                     <Route path="/dieta" element={<DietPage />} />
                     <Route path="/corpo" element={<BodyPage />} />
                     <Route path="/board" element={<BoardPage />} />

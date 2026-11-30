@@ -1,9 +1,10 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Flame, Home, Scale, KanbanSquare, Settings } from 'lucide-react';
+import { Flame, Home, Scale, KanbanSquare, PiggyBank, Settings } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 const NAV = [
   { to: '/painel', label: 'Metas', icon: Home },
+  { to: '/reservas', label: 'Reservas', icon: PiggyBank },
   { to: '/dieta', label: 'Dieta', icon: Flame },
   { to: '/corpo', label: 'Corpo', icon: Scale },
   { to: '/board', label: 'Board', icon: KanbanSquare },
@@ -22,7 +23,7 @@ export default function AppLayout() {
         {NAV.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={link}><Icon className="h-5 w-5" aria-hidden />{label}</NavLink>)}
       </nav>
       <main id="main-content" className={`mx-auto w-full ${wide ? 'max-w-7xl' : 'max-w-3xl'} min-w-0 flex-1 px-4 pb-28 pt-6 md:pb-10`}><Outlet /></main>
-      <nav aria-label="Navegação" className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t border-line bg-surface-elevated pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Navegação" className="fixed inset-x-0 bottom-0 grid grid-cols-6 border-t border-line bg-surface-elevated pb-[env(safe-area-inset-bottom)] md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs ${isActive ? 'text-brand' : 'text-content-tertiary'}`}>
             <Icon className="h-5 w-5" aria-hidden />{label}

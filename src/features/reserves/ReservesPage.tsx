@@ -1,0 +1,114 @@
+import { useState, type FormEvent } from 'react';
+import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
+import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Skeleton, Textarea } from '../../components/ui';
+import { ApiError } from '../../api/client';
+import { todayLocal } from '../../lib/dates';
+import { formatBRL, parseMoneyInput } from '../../lib/money';
+import { formatDay } from '../body/format';
+import { useGoals } from '../goals/api';
+import { paceText } from '../goals/format';
+import { useAddMove, useDeleteMove, useMoves, useReserves, type MoveInput } from './api';
+
+const balanceError = (e: unknown, fallback: string) =>
+  e instanceof ApiError && e.code === 'INSUFFICIENT_BALANCE' ? e.message : e ? fallback : null;
+
+function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void }) {
+  const add = useAddMove();
+  const [kind, setKind] = useState<MoveInput['kind']>('DEPOSIT');
+  const [date, setDate] = useState(todayLocal());
+  const [amount, setAmount] = useState('');
+  const [note, setNote] = useState('');
+  const parsed = parseMoneyInput(amount);
+  const error = balanceError(add.error, 'Não deu para salvar. Tente de novo.');
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!parsed) return;
+    add.mutate({ reserveId, kind, date, amount: parsed, note: note.trim() || null }, { onSuccess: onClose });
+  };
+
+  return (
+    <Modal isOpen onClose={onClose} title="Movimentar reserva" dismissible={!add.isPending}>
+      <form className="space-y-4" onSubmit={submit}>
+        <SegmentedControl label="Tipo" fullWidth value={kind} onChange={setKind}
+          options={[{ value: 'DEPOSIT', label: 'Depósito' }, { value: 'WITHDRAW', label: 'Retirada' }]} />
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Data"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} required /></Field>
+          <Field label="Valor (R$)" error={amount && !parsed ? 'Valor inválido' : undefined}>
+            <Input inputMode="decimal" placeholder="0,00" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </Field>
+        </div>
+        <Field label="Nota"><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
+        {error && <p role="alert" className="text-sm text-negative">{error}</p>}
+        <Button type="submit" fullWidth isLoading={add.isPending} disabled={!parsed || !date}>Salvar</Button>
+      </form>
+    </Modal>
+  );
+}
+
+export default function ReservesPage() {
+  const reserves = useReserves();
+  const spain = reserves.data?.[0];
+  const moves = useMoves(spain?.id);
+  const goal = useGoals().data?.goals.find((g) => g.id === spain?.goalId);
+  const del = useDeleteMove();
+  const [open, setOpen] = useState(false);
+
+  if (reserves.isError && !reserves.data) {
+    return <ErrorState title="Não deu para carregar as reservas" onRetry={() => reserves.refetch()} retryLabel="Tentar de novo" />;
+  }
+  if (!spain) return <Skeleton className="h-48" />;
+
+  const target = goal?.target ?? 70000;
+  const pct = Math.min(100, Math.max(0, (Number(spain.balance) / target) * 100));
+  const delError = balanceError(del.error, 'Não deu para apagar. Tente de novo.');
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Reservas</h1>
+        <Button onClick={() => setOpen(true)}>Movimentar</Button>
+      </div>
+
+      <Card className="space-y-2">
+        <p className="text-sm font-semibold text-content-secondary">{spain.name}</p>
+        <p className="text-3xl font-bold">{formatBRL(spain.balance)}</p>
+        <p className="text-sm text-content-secondary">{Math.floor(pct)}% de {formatBRL(target, { cents: false })}</p>
+        <div className="h-2 rounded-full bg-surface-sunken" role="progressbar" aria-valuenow={Math.floor(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da reserva">
+          <div className="h-2 rounded-full bg-brand-fill" style={{ width: `${pct}%` }} />
+        </div>
+        {goal && <p className="text-sm">{paceText(goal, todayLocal())}</p>}
+      </Card>
+
+      <Card className="space-y-2">
+        <SectionHeader title="Movimentações" />
+        {delError && <p role="alert" className="text-sm text-negative">{delError}</p>}
+        {moves.isError && !moves.data && <ErrorState title="Não deu para carregar" onRetry={() => moves.refetch()} retryLabel="Tentar de novo" />}
+        {!moves.data && !moves.isError && <Skeleton className="h-24" />}
+        {moves.data?.length === 0 && <EmptyState title="Nenhuma movimentação ainda" description="Registre o primeiro depósito." />}
+        <ul className="divide-y divide-line">
+          {moves.data?.map((m) => {
+            const dep = m.kind === 'DEPOSIT';
+            const Icon = dep ? ArrowDownLeft : ArrowUpRight;
+            return (
+              <li key={m.id} className="flex items-center gap-3 py-2 text-sm">
+                <Icon className={`h-5 w-5 shrink-0 ${dep ? 'text-positive' : 'text-negative'}`} aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">{dep ? 'Depósito' : 'Retirada'} · {formatDay(m.date)}</p>
+                  {m.note && <p className="truncate text-content-secondary">{m.note}</p>}
+                </div>
+                <span className={`font-semibold ${dep ? 'text-positive' : 'text-negative'}`}>{dep ? '+' : '−'}{formatBRL(m.amount)}</span>
+                <Button size="sm" variant="ghost" aria-label="Apagar movimentação" isLoading={del.isPending && del.variables?.moveId === m.id}
+                  onClick={() => window.confirm('Apagar esta movimentação?') && del.mutate({ reserveId: spain.id, moveId: m.id })}>
+                  <Trash2 className="h-4 w-4" aria-hidden />
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+
+      {open && <MoveModal reserveId={spain.id} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
