@@ -8,7 +8,7 @@ const longFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long'
 const utc = (day: string) => new Date(`${day}T00:00:00Z`);
 
 export const STATUS_LABEL: Record<GoalStatus, string> = { AHEAD: 'Adiantado', ON_TRACK: 'No ritmo', BEHIND: 'Atrasado' };
-export const STATUS_TONE: Record<GoalStatus, Tone> = { AHEAD: 'positive', ON_TRACK: 'info', BEHIND: 'negative' };
+export const STATUS_TONE: Record<GoalStatus, Tone> = { AHEAD: 'positive', ON_TRACK: 'positive', BEHIND: 'warning' };
 
 export const formatGoalValue = (v: number, unit: string) => (unit === 'BRL' ? formatBRL(v, { cents: false }) : `${nf.format(v)} ${unit}`);
 
