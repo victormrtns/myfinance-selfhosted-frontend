@@ -25,3 +25,25 @@ export type TaskDto = { id: string; code: string | null; title: string; descript
 export type CommentDto = { id: string; author: 'USER' | 'CLAUDE'; body: string; createdAt: string };
 export type SprintDto = { id: string; number: number; name: string; goal: string | null; startDate: string; endDate: string; status: 'PLANNED' | 'ACTIVE' | 'DONE' };
 export type TokenDto = { id: string; label: string; createdAt: string; lastUsedAt: string | null; revokedAt: string | null };
+
+export type GoalKind = 'SPAIN_RESERVE' | 'BTC_SATS' | 'TRAINING_JIU' | 'TRAINING_GYM' | 'WEIGHT' | 'CUSTOM';
+export type GoalStatus = 'AHEAD' | 'ON_TRACK' | 'BEHIND';
+export type GoalAggregation = 'SUM' | 'LAST';
+export type GoalDto = {
+  id: string; kind: GoalKind; title: string; unit: string; aggregation: GoalAggregation;
+  target: number; startValue: number; startDate: string; deadline: string; deadlineMax: string | null;
+  current: number | null; expected: number; status: GoalStatus; progressPct: number;
+  monthlyPace: number; monthsLeft: number; activeDeadline: string;
+};
+export type GoalsResponse = { month: string; onPace: number; total: number; goals: GoalDto[] };
+export type GoalEntryDto = { id: string; date: string; value: number; note: string | null };
+export type SettingsDto = { spainDate: string };
+
+export type ReserveDto = { id: string; name: string; currency: 'BRL' | 'EUR'; goalId: string | null; balance: string };
+export type ReserveMoveDto = { id: string; date: string; kind: 'DEPOSIT' | 'WITHDRAW'; amount: string; note: string | null };
+
+export type SprintHistoryDto = {
+  sprint: SprintDto;
+  delivered: Record<Difficulty, number> & { total: number };
+  tasks: { id: string; code: string | null; title: string; difficulty: Difficulty }[];
+};
