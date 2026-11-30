@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Flame } from 'lucide-react';
-import { Card, Skeleton } from '../../components/ui';
+import { BrandCard, Card, Skeleton } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { useDietDay, useDietStreak } from '../diet/api';
 import { StreakCalendar } from '../diet/StreakCalendar';
@@ -18,12 +18,11 @@ export default function PanelPage() {
 
   return (
     <div className="space-y-4">
-      {/* BrandCard is a violet gradient; the hero must be brand red, so same shape with brand-fill. */}
-      <div className="space-y-1 rounded-2xl bg-brand-fill p-5 text-white shadow-floating sm:p-6">
+      <BrandCard className="space-y-1">
         <p className="text-sm opacity-90">Faltam para a Espanha</p>
         <p className="text-5xl font-bold tracking-tight">{daysUntil(SPAIN, today)} dias</p>
         <p className="text-sm opacity-90">1º de outubro de 2027</p>
-      </div>
+      </BrandCard>
 
       <Link to="/dieta" className="block">
         <Card interactive className="space-y-3">

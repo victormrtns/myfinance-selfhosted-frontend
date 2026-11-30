@@ -25,10 +25,10 @@ export const Card = ({ padding = 'md', interactive, className, children, ...rest
   </div>
 );
 
-/** Highlight card with the brand gradient (iOS `BrandCard`), e.g. total balance. */
+/** Highlight card with the brand red gradient, e.g. the countdown hero. */
 export const BrandCard = ({ padding = 'lg', className, children, ...rest }: CardProps) => (
   <div
-    className={cn('relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6D4CFF] to-[#4A2EE0] text-white shadow-floating', paddings[padding], className)}
+    className={cn('relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-fill to-brand-strong text-white shadow-floating', paddings[padding], className)}
     {...rest}
   >
     {children}

@@ -34,19 +34,6 @@ export default {
         warning: token('warning'),
         gold: token('gold'),
         info: token('info'),
-        // Legacy scale, now the brand violet (F0.2): every primary-* class follows the iOS brand.
-        primary: {
-          50: '#F3F0FF',
-          100: '#EEEAFE',
-          200: '#DCD4FE',
-          300: '#BDAEFF',
-          400: '#8B72FF',
-          500: '#6D4CFF',
-          600: '#5B3DF5',
-          700: '#4A2EE0',
-          800: '#3A22B0',
-          900: '#241E45',
-        },
         // Equilíbrio brand (same tokens as the iOS/Android apps and store assets).
         brand: {
           DEFAULT: token('brand'),
@@ -55,16 +42,6 @@ export default {
           fill: token('brand-fill'),
           'fill-hover': token('brand-fill-hover'),
           'on-soft': token('brand-on-soft'),
-          50: '#F2EFFF',
-          100: '#E6E0FF',
-          200: '#D5CCFF',
-          300: '#B6A6FF',
-          400: '#8F7BFF',
-          500: '#735AFA',
-          600: '#5B3DF5',
-          700: '#4A2DDB',
-          800: '#3A23AD',
-          900: '#2B1B80',
         },
         // Legacy scale, now the iOS cool neutrals (F0.3): gray-50 is the app background,
         // gray-800/900 the dark card and background.
