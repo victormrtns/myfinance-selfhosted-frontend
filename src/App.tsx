@@ -41,6 +41,7 @@ export default function App() {
                     <Route path="/cartoes/:id" element={<InvoicePage />} />
                     <Route path="/reservas" element={<ReservesPage />} />
                     <Route path="/reservas/bitcoin" element={<ReservesPage />} />
+                    <Route path="/reservas/euro" element={<ReservesPage />} />
                     <Route path="/bitcoin" element={<Navigate to="/reservas/bitcoin" replace />} />
                     <Route path="/dieta" element={<DietPage />} />
                     <Route path="/corpo" element={<BodyPage />} />

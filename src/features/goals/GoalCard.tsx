@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useBtcSummary } from '../bitcoin/api';
 import { formatSats } from '../bitcoin/logic';
-import { formatBRL } from '../../lib/money';
+import { formatBRL, formatEUR } from '../../lib/money';
 import { Button, Card } from '../../components/ui';
 import type { GoalDto, GoalKind } from '../../api/types';
 import { formatDay } from '../body/format';
@@ -60,6 +60,12 @@ export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; 
         <span className={`text-sm font-normal ${muted}`}>de {formatGoalValue(goal.target, goal.unit)}</span>
       </p>
       {dark && <BtcValue />}
+      {goal.reserve && Number(goal.reserve.eur) > 0 && (
+        <p className={`text-sm ${muted}`}>
+          {formatBRL(goal.reserve.brl)} + {formatEUR(goal.reserve.eur)}{goal.reserve.eurInBrl ? ` (${formatBRL(goal.reserve.eurInBrl)})` : ''}
+          {goal.reserve.stale ? ' · cotação desatualizada' : ''}
+        </p>
+      )}
       <Bar goal={goal} dark={dark} />
       {statusLine}
       <p className={`text-xs ${dark ? 'text-white/50' : 'text-content-tertiary'}`}>

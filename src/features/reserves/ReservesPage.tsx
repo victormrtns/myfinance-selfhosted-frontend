@@ -1,14 +1,14 @@
 import { lazy, Suspense, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, Flame, Trash2 } from 'lucide-react';
 import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea, useConfirm, DatePicker } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
-import { formatBRL, parseMoneyInput } from '../../lib/money';
+import { formatBRL, formatEUR, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
 import { useGoals } from '../goals/api';
 import { paceText } from '../goals/format';
 import { apiMessage, useAccounts, useCelebrate } from '../transactions/api';
-import { useAddMove, useDeleteMove, useMoves, useReserves, type MoveInput } from './api';
+import { useAddMove, useDeleteMove, useMoves, useReserves, useReservesSummary, type MoveInput } from './api';
 
 function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void }) {
   const add = useAddMove();
@@ -56,7 +56,8 @@ function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void 
 
 function SpainReserve() {
   const reserves = useReserves();
-  const spain = reserves.data?.[0];
+  const spain = reserves.data?.find((r) => r.currency === 'BRL');
+  const streak = useReservesSummary().data?.monthlyDepositStreak ?? 0;
   const moves = useMoves(spain?.id);
   const goal = useGoals().data?.goals.find((g) => g.id === spain?.goalId);
   const del = useDeleteMove();
@@ -69,7 +70,10 @@ function SpainReserve() {
   if (!spain) return <Skeleton className="h-48" />;
 
   const target = goal?.target ?? 70000;
-  const pct = Math.min(100, Math.max(0, (Number(spain.balance) / target) * 100));
+  // The goal counts BRL + EUR at today's quote; fall back to the BRL balance while it loads.
+  const total = goal?.current ?? Number(spain.balance);
+  const parts = goal?.reserve && Number(goal.reserve.eur) > 0 ? goal.reserve : null;
+  const pct = Math.min(100, Math.max(0, (total / target) * 100));
   const delError = apiMessage(del.error, 'Não deu para apagar. Tente de novo.');
 
   return (
@@ -81,12 +85,23 @@ function SpainReserve() {
 
       <Card className="space-y-2">
         <p className="text-sm font-semibold text-content-secondary">{spain.name}</p>
-        <p className="text-3xl font-bold">{formatBRL(spain.balance)}</p>
+        <p className="text-3xl font-bold">{formatBRL(total)}</p>
+        {parts && (
+          <p className="text-sm text-content-secondary">
+            {formatBRL(parts.brl)} + {formatEUR(parts.eur)}{parts.eurInBrl ? ` (${formatBRL(parts.eurInBrl)})` : ''}
+            {parts.stale && ' · cotação desatualizada'}
+          </p>
+        )}
         <p className="text-sm text-content-secondary">{Math.floor(pct)}% de {formatBRL(target, { cents: false })}</p>
         <div className="h-2 rounded-full bg-surface-sunken" role="progressbar" aria-valuenow={Math.floor(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da reserva">
           <div className="h-2 rounded-full bg-brand-fill" style={{ width: `${pct}%` }} />
         </div>
         {goal && <p className="text-sm">{paceText(goal, todayLocal())}</p>}
+        {streak > 0 && (
+          <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+            <Flame className="h-5 w-5" aria-hidden /> {streak} {streak === 1 ? 'mês' : 'meses'} seguidos guardando
+          </p>
+        )}
       </Card>
 
       <Card className="space-y-2">
@@ -98,19 +113,20 @@ function SpainReserve() {
         <ul className="divide-y divide-line">
           {moves.data?.map((m) => {
             const dep = m.kind === 'DEPOSIT';
+            const fx = !!m.pairedMoveId; // withdrawal that paid an euro buy: deleted from the Euro tab
             const Icon = dep ? ArrowDownLeft : ArrowUpRight;
             return (
               <li key={m.id} className="flex items-center gap-3 py-2 text-sm">
                 <Icon className={`h-5 w-5 shrink-0 ${dep ? 'text-positive' : 'text-negative'}`} aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{dep ? 'Depósito' : 'Retirada'} · {formatDay(m.date)}</p>
-                  {m.note && <p className="truncate text-content-secondary">{m.note}</p>}
+                  <p className="font-medium">{fx ? 'Compra de euro' : dep ? 'Depósito' : 'Retirada'} · {formatDay(m.date)}</p>
+                  {fx ? <p className="truncate text-content-secondary">Apague pela aba Euro</p> : m.note && <p className="truncate text-content-secondary">{m.note}</p>}
                 </div>
                 <span className={`font-semibold ${dep ? 'text-positive' : 'text-negative'}`}>{dep ? '+' : '−'}{formatBRL(m.amount)}</span>
-                <Button size="sm" variant="ghost" aria-label="Apagar movimentação" isLoading={del.isPending && del.variables?.moveId === m.id}
+                {!fx && <Button size="sm" variant="ghost" aria-label="Apagar movimentação" isLoading={del.isPending && del.variables?.moveId === m.id}
                   onClick={async () => { if (await confirm({ title: 'Apagar esta movimentação?', confirmLabel: 'Apagar', tone: 'danger' })) del.mutate({ reserveId: spain.id, moveId: m.id }); }}>
                   <Trash2 className="h-4 w-4" aria-hidden />
-                </Button>
+                </Button>}
               </li>
             );
           })}
@@ -123,16 +139,22 @@ function SpainReserve() {
 }
 
 const BitcoinPage = lazy(() => import('../bitcoin/BitcoinPage'));
+const EuroPage = lazy(() => import('./EuroPage'));
+const TABS = { spain: '/reservas', euro: '/reservas/euro', btc: '/reservas/bitcoin' } as const;
+type Tab = keyof typeof TABS;
 
-/** "Espanha | Bitcoin" tabs: /reservas and /reservas/bitcoin (keeps the bottom bar at its size). */
+/** "Espanha | Euro | Bitcoin" tabs: /reservas, /reservas/euro and /reservas/bitcoin (keeps the bottom bar at its size). */
 export default function ReservesPage() {
-  const btc = useLocation().pathname.endsWith('/bitcoin');
+  const path = useLocation().pathname;
+  const tab: Tab = path.endsWith('/bitcoin') ? 'btc' : path.endsWith('/euro') ? 'euro' : 'spain';
   const navigate = useNavigate();
   return (
     <div className="space-y-4">
-      <SegmentedControl label="Reserva" fullWidth value={btc ? 'btc' : 'spain'} onChange={(v) => navigate(v === 'btc' ? '/reservas/bitcoin' : '/reservas', { replace: true })}
-        options={[{ value: 'spain', label: 'Espanha' }, { value: 'btc', label: 'Bitcoin' }]} />
-      {btc ? <Suspense fallback={<Skeleton className="h-48" />}><BitcoinPage /></Suspense> : <SpainReserve />}
+      <SegmentedControl label="Reserva" fullWidth value={tab} onChange={(v: Tab) => navigate(TABS[v], { replace: true })}
+        options={[{ value: 'spain', label: 'Espanha' }, { value: 'euro', label: 'Euro' }, { value: 'btc', label: 'Bitcoin' }]} />
+      {tab === 'spain' ? <SpainReserve /> : (
+        <Suspense fallback={<Skeleton className="h-48" />}>{tab === 'btc' ? <BitcoinPage /> : <EuroPage />}</Suspense>
+      )}
     </div>
   );
 }
