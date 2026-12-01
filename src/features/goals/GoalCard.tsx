@@ -7,9 +7,9 @@ import type { GoalDto, GoalKind } from '../../api/types';
 import { formatDay } from '../body/format';
 import { STATUS_LABEL, formatGoalValue, paceText } from './format';
 
-const LINK: Partial<Record<GoalKind, string>> = { SPAIN_RESERVE: '/reservas', WEIGHT: '/corpo', BTC_SATS: '/reservas/bitcoin' };
-/** Their source module lands in sprint 4; the API reports 0 until then. */
-const PENDING: GoalKind[] = ['TRAINING_JIU', 'TRAINING_GYM'];
+const LINK: Partial<Record<GoalKind, string>> = {
+  SPAIN_RESERVE: '/reservas', WEIGHT: '/corpo', BTC_SATS: '/reservas/bitcoin', TRAINING_JIU: '/treinos', TRAINING_GYM: '/treinos',
+};
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 
 function Bar({ goal, dark }: { goal: GoalDto; dark?: boolean }) {
@@ -30,11 +30,10 @@ function BtcValue() {
 /** `compact`: the small side-by-side training cards ("12/150"). BTC renders on a dark card. */
 export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; today: string; onAddEntry?(): void; compact?: boolean }) {
   const to = LINK[goal.kind];
-  const pending = PENDING.includes(goal.kind);
   const dark = goal.kind === 'BTC_SATS';
   const muted = dark ? 'text-white/60' : 'text-content-secondary';
-  const statusLine = pending ? (
-    <p className={`text-xs ${muted}`}>em breve</p>
+  const statusLine = today < goal.startDate ? (
+    <p className={`text-xs ${muted}`}>começa em {formatDay(goal.startDate)}</p>
   ) : goal.current === null ? (
     <p className={`text-sm ${muted}`}>{paceText(goal, today)}</p>
   ) : (
