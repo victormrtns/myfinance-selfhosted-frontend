@@ -1,6 +1,6 @@
 export function BrandMark({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 112 112" className={className} role="img" aria-label="Recta">
+    <svg viewBox="0 0 112 112" className={className} role="img" aria-label="MaiLaife">
       <g stroke="rgb(var(--gold))" strokeWidth="6" strokeLinecap="round">
         <line x1="56" y1="14" x2="56" y2="26" /><line x1="26" y1="27" x2="33" y2="35" /><line x1="86" y1="27" x2="79" y2="35" />
         <line x1="12" y1="56" x2="23" y2="56" /><line x1="100" y1="56" x2="89" y2="56" />

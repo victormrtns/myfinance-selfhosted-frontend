@@ -27,7 +27,7 @@ export default function LoginPage() {
   return (
     <main id="main-content" className="min-h-screen bg-surface flex items-center justify-center px-4">
       <Card className="w-full max-w-sm space-y-6" padding="lg">
-        <div className="flex items-center gap-3"><BrandMark className="h-10 w-10" /><span className="text-2xl font-bold text-content">Recta</span></div>
+        <div className="flex items-center gap-3"><BrandMark className="h-10 w-10" /><span className="text-2xl font-bold text-content">MaiLaife</span></div>
         <form className="space-y-4" onSubmit={submit}>
           <Field label="E-mail"><Input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
           <Field label="Senha"><Input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
