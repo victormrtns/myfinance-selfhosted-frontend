@@ -1,17 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Dumbbell, Flame, Pencil, Swords, Trash2 } from 'lucide-react';
-import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, Skeleton, Textarea, useConfirm } from '../../components/ui';
+import { Badge, Button, Card, DatePicker, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, Skeleton, Textarea, useConfirm } from '../../components/ui';
 import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
-import { todayLocal } from '../../lib/dates';
+import { addDays, todayLocal } from '../../lib/dates';
 import { formatDay } from '../body/format';
 import { monthLabel } from '../goals/format';
 import { apiMessage } from '../transactions/api';
 import { useAddTraining, useDeleteTraining, useTrainingSessions, useTrainingSummary, useUpdateTraining, type TrainingSession, type TrainingType } from './api';
-import { TYPE_LABEL, WEEKLY_TARGET, closesWeek, monthRange, todaySession, weekStreakLabel } from './logic';
+import { TYPE_LABEL, WEEKLY_TARGET, closesWeek, monthRange, todaySession, weekStart, weekStreakLabel } from './logic';
 
 const ICON: Record<TrainingType, typeof Dumbbell> = { JIU: Swords, GYM: Dumbbell };
-const TAP_LABEL: Record<TrainingType, string> = { JIU: 'Treinei jiu hoje', GYM: 'Treinei academia hoje' };
+const TAP_LABEL: Record<TrainingType, string> = { JIU: 'Treinei jiu', GYM: 'Treinei academia' };
+/** 'hoje', 'ontem' or 'em 28/11' for the tap buttons. */
+const whenLabel = (day: string, today: string) => (day === today ? 'hoje' : day === addDays(today, -1) ? 'ontem' : `em ${formatDay(day).slice(0, 5)}`);
 
 function EditModal({ session, onClose }: { session: TrainingSession; onClose(): void }) {
   const update = useUpdateTraining();
@@ -64,7 +66,9 @@ function Counts({ label, jiu, gym, target }: { label: string; jiu: number; gym: 
 
 export default function TrainingPage() {
   const today = todayLocal();
-  const { from, to } = monthRange(today);
+  // The tap buttons register on `day` (today by default; pick another day for a forgotten session). The list follows its month.
+  const [day, setDay] = useState(today);
+  const { from, to } = monthRange(day);
   const summary = useTrainingSummary();
   const sessions = useTrainingSessions(from, to);
   const add = useAddTraining();
@@ -83,13 +87,13 @@ export default function TrainingPage() {
   const busy = add.isPending || del.isPending;
 
   const toggle = (type: TrainingType) => {
-    const done = sessions.data && todaySession(sessions.data, today, type);
+    const done = sessions.data && todaySession(sessions.data, day, type);
     if (done) {
       del.mutate(done.id, { onError: () => toast.error('Não deu para desfazer. Tente de novo.') });
       return;
     }
-    const third = s && closesWeek(s.week);
-    add.mutate({ date: today, type }, {
+    const third = s && weekStart(day) === weekStart(today) && closesWeek(s.week);
+    add.mutate({ date: day, type }, {
       onSuccess: () => {
         if (third) { showConfetti(); toast.success('3 treinos na semana! Semana fechada.'); }
       },
@@ -101,16 +105,18 @@ export default function TrainingPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Treinos</h1>
 
+      <Field label="Dia do treino"><DatePicker value={day} max={today} label="Escolher o dia do treino" onChange={(v) => setDay(v || today)} /></Field>
+
       <div className="grid grid-cols-2 gap-3">
         {(['JIU', 'GYM'] as const).map((type) => {
-          const done = !!sessions.data && !!todaySession(sessions.data, today, type);
+          const done = !!sessions.data && !!todaySession(sessions.data, day, type);
           const Icon = done ? Check : ICON[type];
           return (
             <button key={type} type="button" onClick={() => toggle(type)} disabled={!sessions.data || busy} aria-pressed={done}
               className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-2xl p-3 text-center font-semibold transition disabled:opacity-60 ${
                 done ? 'bg-brand-fill text-white' : 'border-2 border-dashed border-brand text-brand hover:bg-brand-soft'}`}>
               <Icon className="h-8 w-8" aria-hidden />
-              <span>{TAP_LABEL[type]}</span>
+              <span>{TAP_LABEL[type]} {whenLabel(day, today)}</span>
               {done && <span className="text-xs font-normal opacity-80">Toque para desfazer</span>}
             </button>
           );
@@ -136,7 +142,7 @@ export default function TrainingPage() {
       )}
 
       <Card className="space-y-2">
-        <SectionHeader title={monthLabel(today.slice(0, 7))} />
+        <SectionHeader title={monthLabel(day.slice(0, 7))} />
         {sessions.isError && !sessions.data && <ErrorState title="Não deu para carregar" onRetry={() => sessions.refetch()} retryLabel="Tentar de novo" />}
         {!sessions.data && !sessions.isError && <Skeleton className="h-24" />}
         {sessions.data?.length === 0 && <EmptyState title="Nenhum treino neste mês" description="Toque em um dos botões acima depois de treinar." />}

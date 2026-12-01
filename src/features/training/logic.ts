@@ -16,3 +16,10 @@ export const monthRange = (day: string) => {
 };
 
 export const weekStreakLabel = (n: number) => (n <= 0 ? null : n === 1 ? '1 semana seguida' : `${n} semanas seguidas`);
+
+/** Monday of the Mon–Sun week holding `day` (same rule as the backend). */
+export const weekStart = (day: string) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};

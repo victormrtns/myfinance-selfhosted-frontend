@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { closesWeek, monthRange, todaySession, weekStreakLabel } from './logic';
+import { closesWeek, monthRange, todaySession, weekStart, weekStreakLabel } from './logic';
 
 const s = (date: string, type: 'JIU' | 'GYM') => ({ id: `${date}-${type}`, date, type, durationMin: null, note: null });
 
@@ -22,5 +22,8 @@ describe('training logic', () => {
     expect(weekStreakLabel(0)).toBeNull();
     expect(weekStreakLabel(1)).toBe('1 semana seguida');
     expect(weekStreakLabel(4)).toBe('4 semanas seguidas');
+  });
+  it.each([['2026-11-30', '2026-11-30'], ['2026-12-06', '2026-11-30'], ['2027-01-01', '2026-12-28']])('week of %s starts on %s', (d, want) => {
+    expect(weekStart(d)).toBe(want);
   });
 });
