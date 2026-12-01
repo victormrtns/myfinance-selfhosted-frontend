@@ -46,7 +46,7 @@ export default function BodyPage() {
         <p className="text-sm font-medium text-positive">
           {s.remainingKg !== null && s.remainingKg > 0 ? `Faltam ${formatKg(s.remainingKg)} · ` : ''}{formatPace(s.monthlyPaceKg)}
         </p>
-        {s.history.length > 0 && <Suspense fallback={<Skeleton className="h-48" />}><WeightChart summary={s} /></Suspense>}
+        {s.history.length > 0 && <Suspense fallback={<Skeleton className="h-80" />}><WeightChart summary={s} /></Suspense>}
         {details && <p className="text-sm text-content-secondary">{details}</p>}
       </Card>
 
