@@ -1,37 +1,17 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, PiggyBank, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { Card, EmptyState, ErrorState, IconButton, Skeleton } from '../../components/ui';
 import type { TransactionDto } from '../../api/types';
+import { CardsSection } from '../cards/CardsSection';
+import { useUndoPayment } from '../cards/api';
 import { formatDayLabel, todayLocal } from '../../lib/dates';
-import { formatBRL } from '../../lib/money';
 import { useReserves } from '../reserves/api';
 import { AccountsSection } from './AccountsSection';
 import { Summary } from './Summary';
 import { TxModal } from './TxModal';
+import { TxRow } from './TxRow';
 import { useAccounts, useCategories, useSummary, useTransactions } from './api';
 import { groupByDay, monthTitle, shiftMonth } from './logic';
-
-function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveName: string; onOpen(): void }) {
-  const reserve = t.kind === 'RESERVE';
-  const sign = t.kind === 'INCOME' ? '+' : t.kind === 'EXPENSE' ? '−' : '';
-  return (
-    <li>
-      <button type="button" onClick={onOpen}
-        className={`flex min-h-[56px] w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm hover:bg-surface-sunken ${reserve ? 'bg-gold/10' : ''}`}>
-        {reserve
-          ? <PiggyBank className="h-5 w-5 shrink-0 text-gold" aria-hidden />
-          : <span className="mx-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-line" style={t.categoryColor ? { backgroundColor: t.categoryColor } : undefined} aria-hidden />}
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">{t.description}</span>
-          <span className="block truncate text-xs text-content-secondary">
-            {reserve ? `${t.description === reserveName ? '' : `${reserveName} · `}${t.reserveKind === 'WITHDRAW' ? 'retirada' : 'depósito'}` : t.categoryName ?? 'Sem categoria'} · {t.accountName}
-          </span>
-        </span>
-        <span className={`shrink-0 font-semibold tabular-nums ${reserve ? 'text-gold' : t.kind === 'INCOME' ? 'text-positive' : ''}`}>{sign}{formatBRL(t.amount)}</span>
-      </button>
-    </li>
-  );
-}
 
 export default function TransactionsPage() {
   const today = todayLocal();
@@ -43,6 +23,8 @@ export default function TransactionsPage() {
   const spain = useReserves().data?.[0];
   const [modal, setModal] = useState<{ tx?: TransactionDto } | null>(null);
   const hasAccount = !!accounts.data?.some((a) => !a.archived);
+  const undoPayment = useUndoPayment();
+  const open = (t: TransactionDto) => (t.kind === 'CARD_PAYMENT' ? undoPayment(t) : setModal({ tx: t }));
 
   return (
     <div className="space-y-4 pb-20 md:pb-0">{/* room for the FAB over the last account row */}
@@ -64,13 +46,14 @@ export default function TransactionsPage() {
           <section key={g.day}>
             <h2 className="px-2 pb-1 pt-2 text-xs font-semibold uppercase text-content-tertiary">{formatDayLabel(g.day, today)}</h2>
             <ul>
-              {g.items.map((t) => <TxRow key={t.id} t={t} reserveName={spain?.name ?? 'Reserva Espanha'} onOpen={() => setModal({ tx: t })} />)}
+              {g.items.map((t) => <TxRow key={t.id} t={t} reserveName={spain?.name ?? 'Reserva Espanha'} onOpen={() => open(t)} />)}
             </ul>
           </section>
         ))}
       </Card>
 
       {accounts.data && <AccountsSection accounts={accounts.data} />}
+      <CardsSection />
 
       {hasAccount && (
         <button type="button" aria-label="Novo lançamento" onClick={() => setModal({})}

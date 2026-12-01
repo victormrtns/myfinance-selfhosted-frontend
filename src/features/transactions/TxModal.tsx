@@ -6,12 +6,13 @@ import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
 import { apiMessage, useCelebrate, useCreateTx, useDeleteTx, useUpdateTx } from './api';
-import { buildTxBody, categoriesFor, type TxForm } from './logic';
+import { buildTxBody, categoriesFor, monthTitle, type TxForm } from './logic';
+import { useCards } from '../cards/api';
+import { invoiceMonthFor, toMoneyInput } from '../cards/logic';
 
 const KINDS: { value: TxKind; label: string }[] = [
   { value: 'EXPENSE', label: 'Despesa' }, { value: 'INCOME', label: 'Receita' }, { value: 'RESERVE', label: 'Reserva' },
 ];
-const toInput = (amount: string) => Number(amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
 
 type Props = { tx?: TransactionDto; accounts: AccountDto[]; categories: CategoryDto[]; reserveId?: string; onClose(): void };
 
@@ -22,12 +23,18 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
   const celebrate = useCelebrate();
   const confirm = useConfirm();
   const usable = accounts.filter((a) => !a.archived || a.id === tx?.accountId);
+  const cards = (useCards().data ?? []).filter((c) => !c.archived || c.id === tx?.cardId);
   const [f, setF] = useState<TxForm>(() => ({
-    kind: tx?.kind ?? 'EXPENSE', reserveKind: tx?.reserveKind ?? 'DEPOSIT', amount: tx ? toInput(tx.amount) : '',
+    kind: tx && tx.kind !== 'CARD_PAYMENT' ? tx.kind : 'EXPENSE', reserveKind: tx?.reserveKind ?? 'DEPOSIT', amount: tx ? toMoneyInput(tx.amount) : '',
     accountId: tx?.accountId ?? usable[0]?.id ?? '', categoryId: tx?.categoryId ?? '', date: tx?.date ?? todayLocal(), description: tx?.description ?? '',
+    payWith: tx?.cardId ? 'CARD' : 'ACCOUNT', cardId: tx?.cardId ?? '',
   }));
   const set = (patch: Partial<TxForm>) => setF((prev) => ({ ...prev, ...patch }));
-  const built = buildTxBody(f, reserveId);
+  // Cards load after the modal opens: fall back to the first one instead of an empty pick.
+  const form = { ...f, cardId: f.cardId || cards[0]?.id || '' };
+  const built = buildTxBody(form, reserveId);
+  const onCard = form.kind !== 'RESERVE' && form.payWith === 'CARD';
+  const card = onCard ? cards.find((c) => c.id === form.cardId) : undefined;
   const pending = create.isPending || update.isPending || del.isPending;
   const error = apiMessage(create.error ?? update.error ?? del.error, 'Não deu para salvar. Tente de novo.');
   const remove = async () => { if (tx && await confirm({ title: 'Apagar este lançamento?', confirmLabel: 'Apagar', tone: 'danger' })) del.mutate(tx.id, { onSuccess: onClose }); };
@@ -49,8 +56,8 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
     e.preventDefault();
     if (!('body' in built)) return;
     if (tx) {
-      const { kind, amount, accountId, date, description, categoryId } = built.body;
-      update.mutate({ id: tx.id, kind, amount, accountId, date, description, categoryId }, { onSuccess: onClose });
+      const { kind, amount, accountId, cardId, date, description, categoryId } = built.body;
+      update.mutate({ id: tx.id, kind, amount, accountId, cardId, date, description, categoryId }, { onSuccess: onClose });
     } else {
       create.mutate(built.body, { onSuccess: (res) => { celebrate(res); onClose(); } });
     }
@@ -72,10 +79,21 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
           </Field>
           <Field label="Data"><DatePicker value={f.date} onChange={(date) => set({ date })} /></Field>
         </div>
-        <Field label="Conta">
-          <Select value={f.accountId} onChange={(accountId) => set({ accountId })} placeholder="Escolha a conta"
-            options={usable.map((a) => ({ value: a.id, label: a.name }))} />
-        </Field>
+        {f.kind !== 'RESERVE' && (cards.length > 0 || onCard) && (
+          <SegmentedControl label={f.kind === 'INCOME' ? 'Receber em (estorno no cartão)' : 'Pagar com'} size="sm" fullWidth value={f.payWith ?? 'ACCOUNT'}
+            onChange={(payWith) => set({ payWith })} options={[{ value: 'ACCOUNT', label: 'Conta' }, { value: 'CARD', label: 'Cartão' }]} />
+        )}
+        {onCard ? (
+          <Field label="Cartão" hint={card && form.date ? `${f.kind === 'INCOME' ? 'Estorno na' : 'Cai na'} fatura de ${monthTitle(invoiceMonthFor(form.date, card.closingDay))}` : undefined}>
+            <Select value={form.cardId} onChange={(cardId) => set({ cardId })} placeholder="Escolha o cartão"
+              options={cards.map((c) => ({ value: c.id, label: c.name }))} />
+          </Field>
+        ) : (
+          <Field label="Conta">
+            <Select value={f.accountId} onChange={(accountId) => set({ accountId })} placeholder="Escolha a conta"
+              options={usable.map((a) => ({ value: a.id, label: a.name }))} />
+          </Field>
+        )}
         {f.kind !== 'RESERVE' && (
           <Field label="Categoria">
             <Select value={f.categoryId} onChange={(categoryId) => set({ categoryId })} placeholder="Sem categoria"
