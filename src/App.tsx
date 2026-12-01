@@ -5,6 +5,7 @@ import { queryClient } from './lib/queryClient';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { ToastProvider } from './context/ToastContext';
 import { ConfettiProvider } from './context/ConfettiContext';
+import { DialogProvider } from './components/ui/Dialogs';
 import AppLayout from './layout/AppLayout';
 import LoginPage from './pages/LoginPage';
 
@@ -27,6 +28,7 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <ConfettiProvider>
+          <DialogProvider>
             <BrowserRouter>
               <Suspense fallback={null}>
                 <Routes>
@@ -44,6 +46,7 @@ export default function App() {
                 </Routes>
               </Suspense>
             </BrowserRouter>
+          </DialogProvider>
           </ConfettiProvider>
         </ToastProvider>
       </AuthProvider>

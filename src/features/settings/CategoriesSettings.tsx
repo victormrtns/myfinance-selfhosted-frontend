@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Card, Field, Input, SectionHeader, SegmentedControl, Skeleton } from '../../components/ui';
+import { Button, Card, Field, Input, SectionHeader, SegmentedControl, Skeleton, usePrompt } from '../../components/ui';
 import type { CategoryKind } from '../../api/types';
 import { apiMessage, useCategories, useCreateCategory, useUpdateCategory } from '../transactions/api';
 
@@ -9,6 +9,7 @@ export function CategoriesSettings() {
   const cats = useCategories();
   const create = useCreateCategory();
   const update = useUpdateCategory();
+  const prompt = usePrompt();
   const [kind, setKind] = useState<CategoryKind>('EXPENSE');
   const [name, setName] = useState('');
   const [color, setColor] = useState('#6B7280');
@@ -32,7 +33,7 @@ export function CategoriesSettings() {
             <input type="color" aria-label={`Cor de ${c.name}`} className={swatch} defaultValue={c.color}
               onBlur={(e) => e.target.value.toUpperCase() !== c.color.toUpperCase() && update.mutate({ id: c.id, color: e.target.value.toUpperCase() })} />
             <button type="button" className="min-h-[44px] min-w-0 flex-1 truncate text-left font-medium" title="Renomear"
-              onClick={() => { const n = window.prompt('Novo nome', c.name)?.trim(); if (n && n !== c.name) update.mutate({ id: c.id, name: n }); }}>
+              onClick={async () => { const n = (await prompt({ title: 'Renomear categoria', label: 'Novo nome', defaultValue: c.name, confirmLabel: 'Salvar' }))?.trim(); if (n && n !== c.name) update.mutate({ id: c.id, name: n }); }}>
               {c.name}
             </button>
             <Button size="sm" variant="ghost" className="min-h-[44px]" onClick={() => update.mutate({ id: c.id, archived: !c.archived })}>

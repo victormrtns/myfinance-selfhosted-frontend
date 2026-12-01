@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Field, Input, Modal, SegmentedControl } from '../../components/ui';
+import { Button, Field, Input, Modal, SegmentedControl, useConfirm } from '../../components/ui';
 import { ApiError } from '../../api/client';
 import type { GoalAggregation, GoalDto } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
@@ -12,6 +12,7 @@ export function GoalFormModal({ goal, onClose }: { goal?: GoalDto; onClose(): vo
   const create = useCreateGoal();
   const update = useUpdateGoal();
   const remove = useDeleteGoal();
+  const confirm = useConfirm();
   const isCustom = !goal || goal.kind === 'CUSTOM';
   const [f, setF] = useState({
     title: goal?.title ?? '', unit: goal?.unit ?? '', target: goal ? String(goal.target).replace('.', ',') : '',
@@ -60,7 +61,7 @@ export function GoalFormModal({ goal, onClose }: { goal?: GoalDto; onClose(): vo
         <Button type="submit" fullWidth isLoading={create.isPending || update.isPending} disabled={!valid}>Salvar</Button>
         {goal && isCustom && (
           <Button type="button" variant="destructive" fullWidth isLoading={remove.isPending}
-            onClick={() => window.confirm('Apagar esta meta e todos os registros?') && remove.mutate(goal.id, { onSuccess: onClose })}>
+            onClick={async () => { if (await confirm({ title: 'Apagar esta meta?', message: 'Todos os registros dela também serão apagados.', confirmLabel: 'Apagar', tone: 'danger' })) remove.mutate(goal.id, { onSuccess: onClose }); }}>
             Apagar meta
           </Button>
         )}

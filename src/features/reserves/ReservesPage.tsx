@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
-import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea } from '../../components/ui';
+import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea, useConfirm } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
@@ -59,6 +59,7 @@ export default function ReservesPage() {
   const moves = useMoves(spain?.id);
   const goal = useGoals().data?.goals.find((g) => g.id === spain?.goalId);
   const del = useDeleteMove();
+  const confirm = useConfirm();
   const [open, setOpen] = useState(false);
 
   if (reserves.isError && !reserves.data) {
@@ -106,7 +107,7 @@ export default function ReservesPage() {
                 </div>
                 <span className={`font-semibold ${dep ? 'text-positive' : 'text-negative'}`}>{dep ? '+' : '−'}{formatBRL(m.amount)}</span>
                 <Button size="sm" variant="ghost" aria-label="Apagar movimentação" isLoading={del.isPending && del.variables?.moveId === m.id}
-                  onClick={() => window.confirm('Apagar esta movimentação?') && del.mutate({ reserveId: spain.id, moveId: m.id })}>
+                  onClick={async () => { if (await confirm({ title: 'Apagar esta movimentação?', confirmLabel: 'Apagar', tone: 'danger' })) del.mutate({ reserveId: spain.id, moveId: m.id }); }}>
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </Button>
               </li>

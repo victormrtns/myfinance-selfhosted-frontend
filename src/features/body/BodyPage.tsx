@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Badge, Button, Card, EmptyState, ErrorState, Modal, SectionHeader, Skeleton } from '../../components/ui';
+import { Badge, Button, Card, EmptyState, ErrorState, Modal, SectionHeader, Skeleton, useConfirm } from '../../components/ui';
 import { useBodySummary, useCheckIns, useCreateCheckIn, useDeleteCheckIn, useDeleteWeighIn, useWeighIns } from './api';
 import { QuickWeighIn } from './QuickWeighIn';
 import { CheckInForm } from './CheckInForm';
@@ -16,6 +16,7 @@ export default function BodyPage() {
   const weighIns = useWeighIns();
   const removeWeighIn = useDeleteWeighIn();
   const toast = useToastContext();
+  const confirm = useConfirm();
   const [open, setOpen] = useState(false);
 
   if (summary.isLoading) return <Skeleton className="h-64" />;
@@ -62,7 +63,7 @@ export default function BodyPage() {
                 </p>
               </div>
               <Button variant="ghost" size="sm" disabled={removeWeighIn.isPending} aria-label={`Excluir pesagem de ${formatDay(w.date)}`}
-                onClick={() => { if (confirm('Excluir esta pesagem?')) removeWeighIn.mutate(w.date, { onError: (e) => toast.error(e.message) }); }}>
+                onClick={async () => { if (await confirm({ title: 'Excluir esta pesagem?', confirmLabel: 'Excluir', tone: 'danger' })) removeWeighIn.mutate(w.date, { onError: (e) => toast.error(e.message) }); }}>
                 Excluir
               </Button>
             </Card>
@@ -84,7 +85,7 @@ export default function BodyPage() {
                 </p>
               </div>
               <Button variant="ghost" size="sm" disabled={remove.isPending}
-                onClick={() => { if (confirm('Excluir esta consulta?')) remove.mutate(c.id, { onError: (e) => toast.error(e.message) }); }}>
+                onClick={async () => { if (await confirm({ title: 'Excluir esta consulta?', confirmLabel: 'Excluir', tone: 'danger' })) remove.mutate(c.id, { onError: (e) => toast.error(e.message) }); }}>
                 Excluir
               </Button>
             </Card>

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
-import { Button, Field, Input, Modal, SegmentedControl, Select } from '../../components/ui';
+import { Button, Field, Input, Modal, SegmentedControl, Select, useConfirm } from '../../components/ui';
 import type { AccountDto, CategoryDto, TransactionDto, TxKind } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
@@ -20,6 +20,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
   const update = useUpdateTx();
   const del = useDeleteTx();
   const celebrate = useCelebrate();
+  const confirm = useConfirm();
   const usable = accounts.filter((a) => !a.archived || a.id === tx?.accountId);
   const [f, setF] = useState<TxForm>(() => ({
     kind: tx?.kind ?? 'EXPENSE', reserveKind: tx?.reserveKind ?? 'DEPOSIT', amount: tx ? toInput(tx.amount) : '',
@@ -29,7 +30,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
   const built = buildTxBody(f, reserveId);
   const pending = create.isPending || update.isPending || del.isPending;
   const error = apiMessage(create.error ?? update.error ?? del.error, 'Não deu para salvar. Tente de novo.');
-  const remove = () => tx && window.confirm('Apagar este lançamento?') && del.mutate(tx.id, { onSuccess: onClose });
+  const remove = async () => { if (tx && await confirm({ title: 'Apagar este lançamento?', confirmLabel: 'Apagar', tone: 'danger' })) del.mutate(tx.id, { onSuccess: onClose }); };
 
   if (tx?.kind === 'RESERVE') {
     return (
