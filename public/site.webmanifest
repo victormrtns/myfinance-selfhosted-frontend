@@ -27,22 +27,9 @@
       "type": "image/png"
     }
   ],
-  "categories": ["finance", "productivity"],
-  "screenshots": [],
-  "shortcuts": [
-    {
-      "name": "Dashboard",
-      "short_name": "Dashboard",
-      "description": "Ver seu dashboard financeiro",
-      "url": "/app",
-      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Transações",
-      "short_name": "Transações",
-      "description": "Gerenciar transações",
-      "url": "/app/transactions",
-      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
-    }
-  ]
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "screenshots": []
 }

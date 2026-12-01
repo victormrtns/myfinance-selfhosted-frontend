@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mailaife-v1';
+const CACHE_NAME = 'mailaife-v2';
 const urlsToCache = [
   '/',
   '/index.html'
