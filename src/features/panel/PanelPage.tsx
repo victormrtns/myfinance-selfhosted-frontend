@@ -7,6 +7,7 @@ import { todayLocal } from '../../lib/dates';
 import { useDietDay, useDietStreak } from '../diet/api';
 import { StreakCalendar } from '../diet/StreakCalendar';
 import { DebtsCard } from '../cards/DebtsCard';
+import { ContributionsCard } from '../contributions/ContributionsCard';
 import { formatNum } from '../body/format';
 import { useGoals, useSettings } from '../goals/api';
 import { useAchievements } from '../achievements/api';
@@ -92,6 +93,8 @@ export default function PanelPage() {
       ) : !goals.data ? (
         <Skeleton className="h-48" />
       ) : card(byKind('SPAIN_RESERVE'))}
+
+      <ContributionsCard />
 
       <DietCard today={today} />
 

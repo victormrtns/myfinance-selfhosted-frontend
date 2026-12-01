@@ -140,20 +140,21 @@ function SpainReserve() {
 
 const BitcoinPage = lazy(() => import('../bitcoin/BitcoinPage'));
 const EuroPage = lazy(() => import('./EuroPage'));
-const TABS = { spain: '/reservas', euro: '/reservas/euro', btc: '/reservas/bitcoin' } as const;
+const ContributionsPage = lazy(() => import('../contributions/ContributionsPage'));
+const TABS = { spain: '/reservas', euro: '/reservas/euro', btc: '/reservas/bitcoin', aportes: '/reservas/aportes' } as const;
 type Tab = keyof typeof TABS;
 
-/** "Espanha | Euro | Bitcoin" tabs: /reservas, /reservas/euro and /reservas/bitcoin (keeps the bottom bar at its size). */
+/** "Espanha | Euro | Bitcoin | Aportes" tabs: /reservas, /reservas/euro, /reservas/bitcoin and /reservas/aportes (keeps the bottom bar at its size). */
 export default function ReservesPage() {
   const path = useLocation().pathname;
-  const tab: Tab = path.endsWith('/bitcoin') ? 'btc' : path.endsWith('/euro') ? 'euro' : 'spain';
+  const tab: Tab = path.endsWith('/bitcoin') ? 'btc' : path.endsWith('/euro') ? 'euro' : path.endsWith('/aportes') ? 'aportes' : 'spain';
   const navigate = useNavigate();
   return (
     <div className="space-y-4">
       <SegmentedControl label="Reserva" fullWidth value={tab} onChange={(v: Tab) => navigate(TABS[v], { replace: true })}
-        options={[{ value: 'spain', label: 'Espanha' }, { value: 'euro', label: 'Euro' }, { value: 'btc', label: 'Bitcoin' }]} />
+        options={[{ value: 'spain', label: 'Espanha' }, { value: 'euro', label: 'Euro' }, { value: 'btc', label: 'Bitcoin' }, { value: 'aportes', label: 'Aportes' }]} />
       {tab === 'spain' ? <SpainReserve /> : (
-        <Suspense fallback={<Skeleton className="h-48" />}>{tab === 'btc' ? <BitcoinPage /> : <EuroPage />}</Suspense>
+        <Suspense fallback={<Skeleton className="h-48" />}>{tab === 'btc' ? <BitcoinPage /> : tab === 'aportes' ? <ContributionsPage /> : <EuroPage />}</Suspense>
       )}
     </div>
   );
