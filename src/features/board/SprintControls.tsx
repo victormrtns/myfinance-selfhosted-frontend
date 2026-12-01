@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Field, Input, Modal, DatePicker } from '../../components/ui';
+import { Button, Field, Input, Modal, DatePicker, useConfirm } from '../../components/ui';
 import type { SprintDto } from '../../api/types';
 import { addDays, todayLocal } from '../../lib/dates';
-import { useCreateSprint, useSprintAction } from './api';
+import { useCreateSprint, useSprintAction, useTasks } from './api';
 
 function NewSprintModal({ next, onClose }: { next: number; onClose(): void }) {
   const create = useCreateSprint();
@@ -30,32 +30,33 @@ function NewSprintModal({ next, onClose }: { next: number; onClose(): void }) {
 
 export function SprintControls({ sprints }: { sprints: SprintDto[] }) {
   const action = useSprintAction();
-  const [closing, setClosing] = useState(false);
+  const confirm = useConfirm();
   const [creating, setCreating] = useState(false);
   const active = sprints.find((s) => s.status === 'ACTIVE');
   const planned = sprints.filter((s) => s.status === 'PLANNED');
+  const tasks = useTasks(active?.id);
   const next = Math.max(0, ...sprints.map((s) => s.number)) + 1;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       {active ? (
-        <Button size="sm" variant="secondary" onClick={() => setClosing(true)}>Encerrar sprint</Button>
+        <Button size="sm" variant="secondary" onClick={async () => {
+          const list = tasks.data ?? [];
+          const review = list.filter((t) => t.status === 'REVIEW').length;
+          const back = list.filter((t) => t.status !== 'DONE' && t.status !== 'REVIEW').length;
+          const ok = await confirm({
+            title: `Encerrar a sprint ${active.number}?`,
+            message: `${review} ${review === 1 ? 'card em Revisão continua' : 'cards em Revisão continuam'} nesta sprint; ${back} ${back === 1 ? 'volta' : 'voltam'} ao Backlog.`,
+            confirmLabel: 'Encerrar',
+          });
+          if (ok) action.mutate({ id: active.id, action: 'close' });
+        }}>Encerrar sprint</Button>
       ) : planned.map((s) => (
         <Button key={s.id} size="sm" isLoading={action.isPending && action.variables?.id === s.id}
           onClick={() => action.mutate({ id: s.id, action: 'start' })}>Iniciar sprint {s.number}</Button>
       ))}
       <Button size="sm" variant="ghost" onClick={() => setCreating(true)}>Nova sprint</Button>
       {action.isError && <p role="alert" className="w-full text-sm text-negative">{action.error.message}</p>}
-      {closing && active && (
-        <Modal isOpen onClose={() => setClosing(false)} title={`Encerrar a sprint ${active.number}?`}
-          description="As tasks que não estão em Feito voltam para o Backlog, sem sprint."
-          footer={
-            <div className="flex justify-end gap-2">
-              <Button variant="ghost" onClick={() => setClosing(false)}>Cancelar</Button>
-              <Button isLoading={action.isPending} onClick={() => action.mutate({ id: active.id, action: 'close' }, { onSuccess: () => setClosing(false) })}>Encerrar</Button>
-            </div>
-          } />
-      )}
       {creating && <NewSprintModal next={next} onClose={() => setCreating(false)} />}
     </div>
   );
