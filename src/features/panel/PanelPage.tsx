@@ -14,6 +14,7 @@ import { unlockedCount } from '../achievements/logic';
 import { EntryModal } from '../goals/EntryModal';
 import { GoalCard } from '../goals/GoalCard';
 import { GoalFormModal } from '../goals/GoalFormModal';
+import { DayRings } from './DayRings';
 import { daysUntil, longDate, monthLabel } from '../goals/format';
 
 function DietCard({ today }: { today: string }) {
@@ -71,6 +72,8 @@ export default function PanelPage() {
 
   return (
     <div className="space-y-4">
+      <DayRings today={today} />
+
       <BrandCard className="space-y-1">
         <p className="text-sm opacity-90">Faltam para a Espanha</p>
         <p className="text-5xl font-bold tracking-tight">{days === null ? '…' : `${days} ${days === 1 ? 'dia' : 'dias'}`}</p>
