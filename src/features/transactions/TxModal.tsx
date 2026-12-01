@@ -1,0 +1,94 @@
+import { useState, type FormEvent } from 'react';
+import { Trash2 } from 'lucide-react';
+import { Button, Field, Input, Modal, SegmentedControl, Select } from '../../components/ui';
+import type { AccountDto, CategoryDto, TransactionDto, TxKind } from '../../api/types';
+import { todayLocal } from '../../lib/dates';
+import { formatBRL, parseMoneyInput } from '../../lib/money';
+import { formatDay } from '../body/format';
+import { apiMessage, useCelebrate, useCreateTx, useDeleteTx, useUpdateTx } from './api';
+import { buildTxBody, categoriesFor, type TxForm } from './logic';
+
+const KINDS: { value: TxKind; label: string }[] = [
+  { value: 'EXPENSE', label: 'Despesa' }, { value: 'INCOME', label: 'Receita' }, { value: 'RESERVE', label: 'Reserva' },
+];
+const toInput = (amount: string) => Number(amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+type Props = { tx?: TransactionDto; accounts: AccountDto[]; categories: CategoryDto[]; reserveId?: string; onClose(): void };
+
+export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props) {
+  const create = useCreateTx();
+  const update = useUpdateTx();
+  const del = useDeleteTx();
+  const celebrate = useCelebrate();
+  const usable = accounts.filter((a) => !a.archived || a.id === tx?.accountId);
+  const [f, setF] = useState<TxForm>(() => ({
+    kind: tx?.kind ?? 'EXPENSE', reserveKind: tx?.reserveKind ?? 'DEPOSIT', amount: tx ? toInput(tx.amount) : '',
+    accountId: tx?.accountId ?? usable[0]?.id ?? '', categoryId: tx?.categoryId ?? '', date: tx?.date ?? todayLocal(), description: tx?.description ?? '',
+  }));
+  const set = (patch: Partial<TxForm>) => setF((prev) => ({ ...prev, ...patch }));
+  const built = buildTxBody(f, reserveId);
+  const pending = create.isPending || update.isPending || del.isPending;
+  const error = apiMessage(create.error ?? update.error ?? del.error, 'Não deu para salvar. Tente de novo.');
+  const remove = () => tx && window.confirm('Apagar este lançamento?') && del.mutate(tx.id, { onSuccess: onClose });
+
+  if (tx?.kind === 'RESERVE') {
+    return (
+      <Modal isOpen onClose={onClose} title="Movimento da reserva" dismissible={!pending}>
+        <div className="space-y-4">
+          <p className="text-sm">{tx.reserveKind === 'WITHDRAW' ? 'Retirada' : 'Depósito'} de <strong className="text-gold">{formatBRL(tx.amount)}</strong> · {tx.accountName} · {formatDay(tx.date)}</p>
+          <p className="text-sm text-content-secondary">Movimentos da reserva não são editados: apague e lance de novo.</p>
+          {error && <p role="alert" className="text-sm text-negative">{error}</p>}
+          <Button variant="destructive" icon={Trash2} fullWidth isLoading={del.isPending} onClick={remove}>Apagar</Button>
+        </div>
+      </Modal>
+    );
+  }
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!('body' in built)) return;
+    if (tx) {
+      const { kind, amount, accountId, date, description, categoryId } = built.body;
+      update.mutate({ id: tx.id, kind, amount, accountId, date, description, categoryId }, { onSuccess: onClose });
+    } else {
+      create.mutate(built.body, { onSuccess: (res) => { celebrate(res); onClose(); } });
+    }
+  };
+  const cats = categoriesFor(categories, f.kind);
+
+  return (
+    <Modal isOpen onClose={onClose} title={tx ? 'Editar lançamento' : 'Novo lançamento'} dismissible={!pending}>
+      <form className="space-y-4" onSubmit={submit}>
+        <SegmentedControl label="Tipo" fullWidth value={f.kind} onChange={(kind) => set({ kind, categoryId: '' })}
+          options={tx ? KINDS.filter((k) => k.value !== 'RESERVE') : KINDS} />
+        {f.kind === 'RESERVE' && (
+          <SegmentedControl label="Movimento" size="sm" fullWidth value={f.reserveKind} onChange={(reserveKind) => set({ reserveKind })}
+            options={[{ value: 'DEPOSIT', label: 'Depósito' }, { value: 'WITHDRAW', label: 'Retirada' }]} />
+        )}
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Valor (R$)" error={f.amount && !parseMoneyInput(f.amount) ? 'Valor inválido' : undefined}>
+            <Input inputMode="decimal" placeholder="0,00" value={f.amount} onChange={(e) => set({ amount: e.target.value })} />
+          </Field>
+          <Field label="Data"><Input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} required /></Field>
+        </div>
+        <Field label="Conta">
+          <Select value={f.accountId} onChange={(accountId) => set({ accountId })} placeholder="Escolha a conta"
+            options={usable.map((a) => ({ value: a.id, label: a.name }))} />
+        </Field>
+        {f.kind !== 'RESERVE' && (
+          <Field label="Categoria">
+            <Select value={f.categoryId} onChange={(categoryId) => set({ categoryId })} placeholder="Sem categoria"
+              options={[{ value: '', label: 'Sem categoria' }, ...cats.map((c) => ({ value: c.id, label: c.name, color: c.color }))]} />
+          </Field>
+        )}
+        <Field label="Descrição">
+          <Input value={f.description} maxLength={120} placeholder={f.kind === 'RESERVE' ? 'Reserva Espanha' : 'Ex.: mercado da semana'}
+            onChange={(e) => set({ description: e.target.value })} />
+        </Field>
+        {error && <p role="alert" className="text-sm text-negative">{error}</p>}
+        <Button type="submit" fullWidth isLoading={create.isPending || update.isPending} disabled={!('body' in built) || del.isPending}>Salvar</Button>
+        {tx && <Button variant="ghost" icon={Trash2} fullWidth isLoading={del.isPending} onClick={remove}>Apagar</Button>}
+      </form>
+    </Modal>
+  );
+}
