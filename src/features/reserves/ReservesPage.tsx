@@ -8,6 +8,7 @@ import { formatDay } from '../body/format';
 import { useGoals } from '../goals/api';
 import { paceText } from '../goals/format';
 import { apiMessage, useAccounts, useCelebrate } from '../transactions/api';
+import { PortfolioCard } from '../portfolio/PortfolioCard';
 import { useAddMove, useDeleteMove, useMoves, useReserves, useReservesSummary, type MoveInput } from './api';
 
 function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void }) {
@@ -151,6 +152,7 @@ export default function ReservesPage() {
   const navigate = useNavigate();
   return (
     <div className="space-y-4">
+      <PortfolioCard />
       <SegmentedControl label="Reserva" fullWidth value={tab} onChange={(v: Tab) => navigate(TABS[v], { replace: true })}
         options={[{ value: 'spain', label: 'Espanha' }, { value: 'euro', label: 'Euro' }, { value: 'btc', label: 'Bitcoin' }, { value: 'aportes', label: 'Aportes' }]} />
       {tab === 'spain' ? <SpainReserve /> : (

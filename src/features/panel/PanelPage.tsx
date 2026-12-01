@@ -9,6 +9,7 @@ import { StreakCalendar } from '../diet/StreakCalendar';
 import { DebtsCard } from '../cards/DebtsCard';
 import { BudgetCard } from '../budget/BudgetCard';
 import { ContributionsCard } from '../contributions/ContributionsCard';
+import { PortfolioCard } from '../portfolio/PortfolioCard';
 import { formatNum } from '../body/format';
 import { useGoals, useSettings } from '../goals/api';
 import { useAchievements } from '../achievements/api';
@@ -96,6 +97,8 @@ export default function PanelPage() {
       ) : card(byKind('SPAIN_RESERVE'))}
 
       <ContributionsCard />
+
+      <PortfolioCard to="/reservas/bitcoin" />
 
       <DietCard today={today} />
 
