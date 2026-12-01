@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
-import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea, useConfirm } from '../../components/ui';
+import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea, useConfirm, DatePicker } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
@@ -34,7 +34,7 @@ function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void 
         <SegmentedControl label="Tipo" fullWidth value={kind} onChange={setKind}
           options={[{ value: 'DEPOSIT', label: 'Depósito' }, { value: 'WITHDRAW', label: 'Retirada' }]} />
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Data"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} required /></Field>
+          <Field label="Data"><DatePicker value={date} onChange={setDate} /></Field>
           <Field label="Valor (R$)" error={amount && !parsed ? 'Valor inválido' : undefined}>
             <Input inputMode="decimal" placeholder="0,00" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </Field>

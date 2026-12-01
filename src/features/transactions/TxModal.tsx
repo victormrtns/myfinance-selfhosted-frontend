@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
-import { Button, Field, Input, Modal, SegmentedControl, Select, useConfirm } from '../../components/ui';
+import { Button, Field, Input, Modal, SegmentedControl, Select, useConfirm, DatePicker } from '../../components/ui';
 import type { AccountDto, CategoryDto, TransactionDto, TxKind } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
@@ -70,7 +70,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
           <Field label="Valor (R$)" error={f.amount && !parseMoneyInput(f.amount) ? 'Valor inválido' : undefined}>
             <Input inputMode="decimal" placeholder="0,00" value={f.amount} onChange={(e) => set({ amount: e.target.value })} />
           </Field>
-          <Field label="Data"><Input type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} required /></Field>
+          <Field label="Data"><DatePicker value={f.date} onChange={(date) => set({ date })} /></Field>
         </div>
         <Field label="Conta">
           <Select value={f.accountId} onChange={(accountId) => set({ accountId })} placeholder="Escolha a conta"

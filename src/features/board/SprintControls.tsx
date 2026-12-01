@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Field, Input, Modal } from '../../components/ui';
+import { Button, Field, Input, Modal, DatePicker } from '../../components/ui';
 import type { SprintDto } from '../../api/types';
 import { addDays, todayLocal } from '../../lib/dates';
 import { useCreateSprint, useSprintAction } from './api';
@@ -18,8 +18,8 @@ function NewSprintModal({ next, onClose }: { next: number; onClose(): void }) {
         <Field label="Nome"><Input value={f.name} onChange={set('name')} maxLength={120} required /></Field>
         <Field label="Objetivo"><Input value={f.goal} onChange={set('goal')} maxLength={500} /></Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Início"><Input type="date" value={f.startDate} onChange={set('startDate')} required /></Field>
-          <Field label="Fim"><Input type="date" value={f.endDate} min={f.startDate} onChange={set('endDate')} required /></Field>
+          <Field label="Início"><DatePicker value={f.startDate} onChange={(v) => setF({ ...f, startDate: v })} /></Field>
+          <Field label="Fim"><DatePicker value={f.endDate} min={f.startDate} onChange={(v) => setF({ ...f, endDate: v })} /></Field>
         </div>
         {create.isError && <p role="alert" className="text-sm text-negative">{create.error.message}</p>}
         <Button type="submit" fullWidth isLoading={create.isPending} disabled={!f.name.trim()}>Criar sprint</Button>

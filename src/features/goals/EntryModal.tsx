@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
-import { Button, Field, Input, Modal, Skeleton } from '../../components/ui';
+import { Button, Field, Input, Modal, Skeleton, DatePicker } from '../../components/ui';
 import type { GoalDto } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
 import { formatDay } from '../body/format';
@@ -27,7 +27,7 @@ export function EntryModal({ goal, onClose }: { goal: GoalDto; onClose(): void }
     <Modal isOpen onClose={onClose} title={goal.title} description={goal.aggregation === 'SUM' ? 'Cada registro soma ao total.' : 'O registro mais recente é o valor atual.'}>
       <form className="space-y-3" onSubmit={submit}>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Data"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} required /></Field>
+          <Field label="Data"><DatePicker value={date} onChange={setDate} /></Field>
           <Field label={goal.aggregation === 'SUM' ? `Quanto somar (${goal.unit})` : `Valor (${goal.unit})`}>
             <Input inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} required />
           </Field>

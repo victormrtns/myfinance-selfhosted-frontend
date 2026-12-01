@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Field, Input, Modal, SegmentedControl, useConfirm } from '../../components/ui';
+import { Button, Field, Input, Modal, SegmentedControl, useConfirm, DatePicker } from '../../components/ui';
 import { ApiError } from '../../api/client';
 import type { GoalAggregation, GoalDto } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
@@ -49,9 +49,9 @@ export function GoalFormModal({ goal, onClose }: { goal?: GoalDto; onClose(): vo
             <Input value={f.unit} onChange={set('unit')} maxLength={20} disabled={!isCustom} required />
           </Field>
           <Field label="Valor inicial"><Input inputMode="decimal" value={f.startValue} onChange={set('startValue')} /></Field>
-          <Field label="Início"><Input type="date" value={f.startDate} onChange={set('startDate')} required /></Field>
-          <Field label="Prazo (ideal)"><Input type="date" value={f.deadline} onChange={set('deadline')} required /></Field>
-          <Field label="Data limite" hint="Opcional"><Input type="date" value={f.deadlineMax} onChange={set('deadlineMax')} /></Field>
+          <Field label="Início"><DatePicker value={f.startDate} onChange={(v) => setF({ ...f, startDate: v })} /></Field>
+          <Field label="Prazo (ideal)"><DatePicker value={f.deadline} min={f.startDate} onChange={(v) => setF({ ...f, deadline: v })} /></Field>
+          <Field label="Data limite" hint="Opcional"><DatePicker value={f.deadlineMax} min={f.deadline || f.startDate} clearable onChange={(v) => setF({ ...f, deadlineMax: v })} /></Field>
         </div>
         {isCustom && (
           <SegmentedControl label="Como o progresso conta" fullWidth value={f.aggregation} onChange={(v) => setF({ ...f, aggregation: v })}

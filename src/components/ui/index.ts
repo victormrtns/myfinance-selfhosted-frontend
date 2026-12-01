@@ -15,3 +15,4 @@ export { Switch } from './Switch';
 export { ListRow, ListGroup, IconBadge } from './ListRow';
 export { Skeleton, SkeletonRow, EmptyState, ErrorState } from './States';
 export { DialogProvider, useConfirm, usePrompt } from './Dialogs';
+export { DatePicker } from './DatePicker';

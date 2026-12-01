@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, Field, Input, SectionHeader } from '../../components/ui';
+import { Button, Card, Field, Input, SectionHeader, DatePicker } from '../../components/ui';
 import { useAuth } from '../../auth/AuthProvider';
 import { useDietSettings, useSaveDietSettings } from '../diet/api';
 import { useToastContext } from '../../context/ToastContext';
@@ -34,7 +34,7 @@ export default function SettingsPage() {
       <Card className="space-y-3">
         <SectionHeader title="Espanha" />
         <Field label="Data da mudança" hint="Usada na contagem regressiva do painel">
-          <Input type="date" value={spainDate} onChange={(e) => setSpainDate(e.target.value)} />
+          <DatePicker value={spainDate} onChange={setSpainDate} />
         </Field>
         <Button onClick={() => saveSpain.mutate(spainDate)} isLoading={saveSpain.isPending} disabled={!spainDate}>Salvar data</Button>
         {saveSpain.isSuccess && <p role="status" className="text-sm text-positive">Data salva.</p>}

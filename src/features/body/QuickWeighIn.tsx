@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Flame } from 'lucide-react';
-import { Badge, Button, Card, Field, Input } from '../../components/ui';
+import { Badge, Button, Card, Field, Input, DatePicker } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { useToastContext } from '../../context/ToastContext';
 import { useSaveWeighIn } from './api';
@@ -49,7 +49,7 @@ export function QuickWeighIn({ summary }: { summary: BodySummary }) {
             <Input inputMode="decimal" placeholder="82,4" suffix="kg" value={weight} onChange={(e) => setWeight(e.target.value)} />
           </Field>
           <Field label="Data">
-            <Input type="date" value={date} max={todayLocal()} onChange={(e) => setDate(e.target.value)} />
+            <DatePicker value={date} max={todayLocal()} onChange={setDate} />
           </Field>
         </div>
         <label className="flex min-h-11 items-center gap-3 text-[15px]">

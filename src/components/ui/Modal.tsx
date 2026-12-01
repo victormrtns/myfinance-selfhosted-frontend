@@ -60,6 +60,9 @@ export const Modal = ({
     first?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
+      // Stacked modals (e.g. a date picker inside a form sheet): only the topmost one reacts.
+      const stack = document.querySelectorAll('[aria-modal="true"]');
+      if (panel && stack[stack.length - 1] !== panel) return;
       if (e.key === 'Escape' && dismissible) {
         e.stopPropagation();
         onCloseRef.current();
