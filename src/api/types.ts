@@ -92,6 +92,15 @@ export type SummaryDto = {
   byCategory: { categoryId: string | null; name: string; color: string; total: string }[]; positiveMonthsStreak: number;
 };
 
+export type BudgetStatus = 'OK' | 'NEAR' | 'OVER';
+/** GET /budget?month: `inheritedFrom` = month whose budget is copied into this one (null = its own or none). */
+export type BudgetDto = {
+  month: string; inheritedFrom: string | null; limit: string | null; spent: string; pct: number | null; status: BudgetStatus | null;
+  uncategorized: string;
+  lines: { categoryId: string; name: string; color: string; amount: string | null; spent: string; pct: number | null; status: BudgetStatus | null }[];
+  budgetStreak: number; bestBudgetStreak: number; lastClosed: { month: string; within: boolean } | null;
+};
+
 export type SprintHistoryDto = {
   sprint: SprintDto;
   delivered: Record<Difficulty, number> & { total: number };

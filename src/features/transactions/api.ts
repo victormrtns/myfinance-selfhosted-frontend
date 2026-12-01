@@ -6,10 +6,10 @@ import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
 import { celebrate, type TxBody } from './logic';
 
-/** Any money write can move balances, the month summary, the Spain reserve and its goal, and card debts/invoices. */
+/** Any money write can move balances, the month summary and budget, the Spain reserve and its goal, and card debts/invoices. */
 export const useInvalidateMoney = () => {
   const qc = useQueryClient();
-  return () => Promise.all(['accounts', 'transactions', 'summary', 'reserves', 'goals', 'cards', 'debts', 'invoices'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
+  return () => Promise.all(['accounts', 'transactions', 'summary', 'budget', 'reserves', 'goals', 'cards', 'debts', 'invoices'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 };
 
 /** Business-rule errors (409/422) carry a message for the user; anything else gets the fallback. */
@@ -46,7 +46,7 @@ export const useUpdateAccount = () => useMoneyMutation(({ id, ...b }: { id: stri
 
 const useCategoryMutation = <V, R>(fn: (v: V) => Promise<R>) => {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: fn, onSuccess: () => Promise.all(['categories', 'transactions', 'summary'].map((k) => qc.invalidateQueries({ queryKey: [k] }))) });
+  return useMutation({ mutationFn: fn, onSuccess: () => Promise.all(['categories', 'transactions', 'summary', 'budget'].map((k) => qc.invalidateQueries({ queryKey: [k] }))) });
 };
 export const useCreateCategory = () => useCategoryMutation((b: { name: string; kind: CategoryKind; color?: string }) => apiFetch<CategoryDto>('/categories', { method: 'POST', body: b }));
 export const useUpdateCategory = () => useCategoryMutation(({ id, ...b }: { id: string; name?: string; color?: string; archived?: boolean }) => apiFetch<CategoryDto>(`/categories/${id}`, { method: 'PATCH', body: b }));

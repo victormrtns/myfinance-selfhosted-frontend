@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
-import { Card, EmptyState, ErrorState, IconButton, Skeleton } from '../../components/ui';
+import { Card, EmptyState, ErrorState, IconButton, SegmentedControl, Skeleton } from '../../components/ui';
+import { BudgetView } from '../budget/BudgetView';
 import type { TransactionDto } from '../../api/types';
 import { CardsSection } from '../cards/CardsSection';
 import { useUndoPayment } from '../cards/api';
@@ -25,10 +27,15 @@ export default function TransactionsPage() {
   const hasAccount = !!accounts.data?.some((a) => !a.archived);
   const undoPayment = useUndoPayment();
   const open = (t: TransactionDto) => (t.kind === 'CARD_PAYMENT' ? undoPayment(t) : setModal({ tx: t }));
+  const budget = useLocation().pathname.endsWith('/orcamento');
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-4 pb-20 md:pb-0">{/* room for the FAB over the last account row */}
       <h1 className="text-2xl font-bold">Movimentações</h1>
+      <SegmentedControl label="Visão" fullWidth value={budget ? 'budget' : 'list'}
+        onChange={(v) => navigate(v === 'budget' ? '/movimentacoes/orcamento' : '/movimentacoes', { replace: true })}
+        options={[{ value: 'list', label: 'Extrato' }, { value: 'budget', label: 'Orçamento' }]} />
 
       <div className="flex items-center justify-between rounded-2xl bg-surface-sunken p-1">
         <IconButton icon={ChevronLeft} label="Mês anterior" onClick={() => setMonth(shiftMonth(month, -1))} />
@@ -36,6 +43,7 @@ export default function TransactionsPage() {
         <IconButton icon={ChevronRight} label="Próximo mês" onClick={() => setMonth(shiftMonth(month, 1))} />
       </div>
 
+      {budget ? <BudgetView month={month} /> : <>
       {summary.data ? <Summary s={summary.data} /> : summary.isError ? null : <Skeleton className="h-36" />}
 
       <Card className="space-y-2">
@@ -54,6 +62,7 @@ export default function TransactionsPage() {
 
       {accounts.data && <AccountsSection accounts={accounts.data} />}
       <CardsSection />
+      </>}
 
       {hasAccount && (
         <button type="button" aria-label="Novo lançamento" onClick={() => setModal({})}

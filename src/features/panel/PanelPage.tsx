@@ -7,6 +7,7 @@ import { todayLocal } from '../../lib/dates';
 import { useDietDay, useDietStreak } from '../diet/api';
 import { StreakCalendar } from '../diet/StreakCalendar';
 import { DebtsCard } from '../cards/DebtsCard';
+import { BudgetCard } from '../budget/BudgetCard';
 import { ContributionsCard } from '../contributions/ContributionsCard';
 import { formatNum } from '../body/format';
 import { useGoals, useSettings } from '../goals/api';
@@ -99,6 +100,8 @@ export default function PanelPage() {
       <DietCard today={today} />
 
       <MedalsCard />
+
+      <BudgetCard month={today.slice(0, 7)} />
 
       <DebtsCard />
 

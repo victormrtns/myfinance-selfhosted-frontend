@@ -39,6 +39,7 @@ export default function App() {
                   <Route element={<Private><AppLayout /></Private>}>
                     <Route path="/painel" element={<PanelPage />} />
                     <Route path="/movimentacoes" element={<TransactionsPage />} />
+                    <Route path="/movimentacoes/orcamento" element={<TransactionsPage />} />
                     <Route path="/cartoes/:id" element={<InvoicePage />} />
                     <Route path="/reservas" element={<ReservesPage />} />
                     <Route path="/reservas/bitcoin" element={<ReservesPage />} />
