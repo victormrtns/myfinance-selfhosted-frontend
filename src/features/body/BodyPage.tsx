@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Button, Card, EmptyState, ErrorState, Modal, SectionHeader, Skeleton } from '../../components/ui';
-import { useBodySummary, useCheckIns, useCreateCheckIn, useDeleteCheckIn } from './api';
+import { Badge, Button, Card, EmptyState, ErrorState, Modal, SectionHeader, Skeleton } from '../../components/ui';
+import { useBodySummary, useCheckIns, useCreateCheckIn, useDeleteCheckIn, useDeleteWeighIn, useWeighIns } from './api';
+import { QuickWeighIn } from './QuickWeighIn';
 import { CheckInForm } from './CheckInForm';
 import { WeightChart } from './WeightChart';
 import { formatDay, formatKg, formatNum, formatPace } from './format';
@@ -12,6 +13,8 @@ export default function BodyPage() {
   const checkIns = useCheckIns();
   const create = useCreateCheckIn();
   const remove = useDeleteCheckIn();
+  const weighIns = useWeighIns();
+  const removeWeighIn = useDeleteWeighIn();
   const toast = useToastContext();
   const [open, setOpen] = useState(false);
 
@@ -32,15 +35,40 @@ export default function BodyPage() {
         <Button icon={Plus} onClick={() => setOpen(true)}>Nova consulta</Button>
       </div>
 
+      <QuickWeighIn summary={s} />
+
       <Card className="space-y-2">
         <p className="text-sm text-content-secondary">Peso · meta {formatKg(s.goal.targetKg)} até {formatDay(s.goal.deadline)}</p>
-        <p className="text-[40px] leading-none font-bold tabular-nums">{formatKg(l?.weightKg ?? null)}</p>
+        <p className="text-[40px] leading-none font-bold tabular-nums">{formatKg(s.currentKg)}</p>
         <p className="text-sm font-medium text-positive">
           {s.remainingKg !== null && s.remainingKg > 0 ? `Faltam ${formatKg(s.remainingKg)} · ` : ''}{formatPace(s.monthlyPaceKg)}
         </p>
         {s.history.length > 0 && <WeightChart summary={s} />}
         {details && <p className="text-sm text-content-secondary">{details}</p>}
       </Card>
+
+      <section>
+        <SectionHeader title="Pesagens recentes" />
+        {weighIns.isError && <ErrorState title="Não deu para carregar as pesagens" onRetry={() => weighIns.refetch()} retryLabel="Tentar de novo" />}
+        {weighIns.data?.length === 0 && <EmptyState title="Nenhuma pesagem ainda" description="Pese-se pelo menos 3 vezes por semana, de preferência em jejum." />}
+        <div className="space-y-2">
+          {weighIns.data?.slice(0, 10).map((w) => (
+            <Card key={w.id} padding="sm" className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-semibold">{formatDay(w.date)}</p>
+                <p className="flex items-center gap-2 text-sm text-content-secondary">
+                  <span className="tabular-nums">{formatKg(w.weightKg)}</span>
+                  {w.fasting ? <Badge tone="positive">Jejum</Badge> : <Badge>Sem jejum</Badge>}
+                </p>
+              </div>
+              <Button variant="ghost" size="sm" disabled={removeWeighIn.isPending} aria-label={`Excluir pesagem de ${formatDay(w.date)}`}
+                onClick={() => { if (confirm('Excluir esta pesagem?')) removeWeighIn.mutate(w.date, { onError: (e) => toast.error(e.message) }); }}>
+                Excluir
+              </Button>
+            </Card>
+          ))}
+        </div>
+      </section>
 
       <section>
         <SectionHeader title="Consultas" />

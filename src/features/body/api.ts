@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
-import type { BodySummary, CheckIn } from '../../api/types';
+import type { CheckIn } from '../../api/types';
+import type { BodySummary, WeighIn, WeighInInput } from './types';
 
 export type CheckInInput = Omit<CheckIn, 'id'>;
 
@@ -26,4 +27,14 @@ export const useUpdateCheckIn = () => {
 export const useDeleteCheckIn = () => {
   const invalidate = useInvalidate();
   return useMutation({ mutationFn: (id: string) => apiFetch<void>(`/body/check-ins/${id}`, { method: 'DELETE' }), onSuccess: invalidate });
+};
+
+export const useWeighIns = () => useQuery({ queryKey: ['body', 'weigh-ins'], queryFn: () => apiFetch<WeighIn[]>('/body/weigh-ins') });
+export const useSaveWeighIn = () => {
+  const invalidate = useInvalidate();
+  return useMutation({ mutationFn: ({ date, ...b }: WeighInInput) => apiFetch<WeighIn>(`/body/weigh-ins/${date}`, { method: 'PUT', body: b }), onSuccess: invalidate });
+};
+export const useDeleteWeighIn = () => {
+  const invalidate = useInvalidate();
+  return useMutation({ mutationFn: (date: string) => apiFetch<void>(`/body/weigh-ins/${date}`, { method: 'DELETE' }), onSuccess: invalidate });
 };
