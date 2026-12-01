@@ -45,7 +45,7 @@ export default function TransactionsPage() {
   const hasAccount = !!accounts.data?.some((a) => !a.archived);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pb-20 md:pb-0">{/* room for the FAB over the last account row */}
       <h1 className="text-2xl font-bold">Movimentações</h1>
 
       <div className="flex items-center justify-between rounded-2xl bg-surface-sunken p-1">
