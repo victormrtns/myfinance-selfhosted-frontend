@@ -10,6 +10,7 @@ const useInvalidate = () => {
   return () => Promise.all([
     qc.invalidateQueries({ queryKey: ['body'] }),
     qc.invalidateQueries({ queryKey: ['diet'] }), // kcal target feeds the diet day and streak
+    qc.invalidateQueries({ queryKey: ['goals'] }), // the WEIGHT goal reads the weight series
   ]);
 };
 
