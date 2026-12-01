@@ -99,7 +99,7 @@ function SpainReserve() {
         {goal && <p className="text-sm">{paceText(goal, todayLocal())}</p>}
         {streak > 0 && (
           <p className="flex items-center gap-2 text-sm font-semibold text-gold">
-            <Flame className="h-5 w-5" aria-hidden /> {streak} {streak === 1 ? 'mês' : 'meses'} seguidos guardando
+            <Flame className="h-5 w-5" aria-hidden /> {streak === 1 ? '1 mês guardando' : `${streak} meses seguidos guardando`}
           </p>
         )}
       </Card>
