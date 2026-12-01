@@ -23,7 +23,7 @@ export function QuickWeighIn({ summary }: { summary: BodySummary }) {
     if (weightKg === null) return setError('Informe um peso entre 30 e 300 kg');
     setError(undefined);
     save.mutate({ date, weightKg, fasting }, {
-      onSuccess: () => { setWeight(''); toast.success('Peso registrado'); },
+      onSuccess: () => { setWeight(''); setDate(todayLocal()); toast.success('Peso registrado'); },
       onError: (err) => toast.error(err.message),
     });
   };
