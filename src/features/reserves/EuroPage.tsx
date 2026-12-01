@@ -119,12 +119,12 @@ export default function EuroPage() {
         <p className="text-3xl font-bold tracking-tight">{formatEUR(s.eurBalance)}</p>
         <p className="text-lg font-semibold">{s.valueBrl === null ? 'R$ —' : formatBRL(s.valueBrl)} <span className="text-sm font-normal text-content-secondary">hoje</span></p>
         {gain !== null && Number(s.eurBalance) > 0 && (
-          <p className={`text-sm font-semibold ${tone}`}>{gain >= 0 ? 'Ganho' : 'Perda'} de {formatSignedBRL(s.gainBrl!)}{pct}</p>
+          <p className={`text-sm font-semibold ${tone}`}>{gain >= 0 ? 'Ganho' : 'Perda'} {formatSignedBRL(s.gainBrl!)}{pct}</p>
         )}
         <p className="text-sm text-content-secondary">
           Pago {formatBRL(s.brlPaid)}
           {s.avgRate && <> · custo médio {formatRate(s.avgRate)}</>}
-          {s.todayRate && <> × hoje {formatRate(s.todayRate)}</>}
+          {s.todayRate && <>{s.avgRate ? ' × ' : ' · cotação '}hoje {formatRate(s.todayRate)}</>}
         </p>
         {s.stale && (
           <p className="flex items-center gap-2 text-xs text-warning" role="status">
@@ -144,9 +144,8 @@ export default function EuroPage() {
               <ArrowDownLeft className="h-5 w-5 shrink-0 text-positive" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{formatEUR(b.eurAmount)} · {formatDay(b.date)}</p>
-                <p className="truncate text-content-secondary">
-                  {b.brlAmount && formatBRL(b.brlAmount)}{b.rate && ` · ${formatRate(b.rate)}`} · {b.source === 'BRL_RESERVE' ? 'da reserva' : accountName(b.accountId) ?? 'de fora'}
-                </p>
+                <p className="truncate text-content-secondary">{b.brlAmount && formatBRL(b.brlAmount)}{b.rate && ` · ${formatRate(b.rate)}`}</p>
+                <p className="truncate text-content-secondary">{b.source === 'BRL_RESERVE' ? 'Da reserva em reais' : accountName(b.accountId) ?? 'Dinheiro de fora'}</p>
                 {b.note && <p className="truncate text-content-secondary">{b.note}</p>}
               </div>
               <Button size="sm" variant="ghost" aria-label="Apagar compra" isLoading={del.isPending && del.variables?.moveId === b.id}
