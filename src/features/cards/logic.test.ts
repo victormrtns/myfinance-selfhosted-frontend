@@ -25,8 +25,10 @@ describe('cards logic', () => {
     expect(parseMoneyInput(paymentDefault({ amountDue: '1234.5' }))).toBe('1234.50');
     expect(paymentDefault({ amountDue: '0.00' })).toBe('0,00');
   });
-  it('paidOnTime: due day itself counts', () => {
-    expect(paidOnTime('2026-12-15', '2026-12-15')).toBe(true);
-    expect(paidOnTime('2026-12-16', '2026-12-15')).toBe(false);
+  it('paidOnTime: due day itself counts, and only a payment that settles the invoice', () => {
+    const inv = { dueDate: '2026-12-15', amountDue: '100.00' };
+    expect(paidOnTime('2026-12-15', '100.00', inv)).toBe(true);
+    expect(paidOnTime('2026-12-16', '100.00', inv)).toBe(false);
+    expect(paidOnTime('2026-12-10', '40.00', inv)).toBe(false);
   });
 });

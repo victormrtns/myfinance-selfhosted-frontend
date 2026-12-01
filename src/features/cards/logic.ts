@@ -24,4 +24,6 @@ export const toMoneyInput = (amount: string) => Number(amount).toLocaleString('p
 /** The pay modal starts with what is left to pay. */
 export const paymentDefault = (inv: Pick<InvoiceDto, 'amountDue'>) => toMoneyInput(inv.amountDue);
 
-export const paidOnTime = (date: string, dueDate: string) => date <= dueDate;
+/** "Paga em dia" only when this payment settles what is left, on or before the due day (a partial payment is not "paga"). */
+export const paidOnTime = (date: string, amount: string, inv: Pick<InvoiceDto, 'dueDate' | 'amountDue'>) =>
+  date <= inv.dueDate && Number(amount) >= Number(inv.amountDue);

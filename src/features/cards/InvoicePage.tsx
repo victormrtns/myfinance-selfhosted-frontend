@@ -29,7 +29,7 @@ function PayModal({ cardId, invoice, onClose }: { cardId: string; invoice: Invoi
     if (!parsed || !from) return;
     pay.mutate({ cardId, month: invoice.month, fromAccountId: from, amount: parsed, date }, {
       onSuccess: () => {
-        toast.success(paidOnTime(date, invoice.dueDate) ? 'Fatura paga em dia!' : 'Pagamento registrado');
+        toast.success(paidOnTime(date, parsed, invoice) ? 'Fatura paga em dia!' : 'Pagamento registrado');
         onClose();
       },
     });
