@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
 
-export type BtcEntryDto = { id: string; date: string; sats: number; note: string | null };
+export type BtcEntryDto = { id: string; date: string; sats: number; note: string | null; brlPaid: string | null };
 export type BtcSummaryDto = {
   totalSats: number; btc: string; priceBrl: string | null; valueBrl: string | null; quoteAt: string | null;
   stale: boolean; goalSats: number; progressPct: number; entries: number;
+  avgPriceBrl: string | null; paidBrl: string | null; pricedValueBrl: string | null; gainBrl: string | null; gainPct: string | null;
 };
-export type BtcEntryInput = { date: string; sats: number; note: string | null };
+export type BtcEntryInput = { date: string; sats: number; note: string | null; brlPaid?: string | null };
 
 const useInvalidate = () => {
   const qc = useQueryClient();

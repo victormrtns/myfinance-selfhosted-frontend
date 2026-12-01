@@ -4,7 +4,7 @@ import { Button, Card, DatePicker, EmptyState, ErrorState, Field, Input, Modal, 
 import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
 import { todayLocal } from '../../lib/dates';
-import { formatBRL } from '../../lib/money';
+import { formatBRL, formatSignedBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
 import { useGoals } from '../goals/api';
 import { monthLabel } from '../goals/format';
@@ -20,13 +20,15 @@ function EntryModal({ onClose }: { onClose(): void }) {
   const [date, setDate] = useState(todayLocal());
   const [sats, setSats] = useState('');
   const [note, setNote] = useState('');
+  const [paid, setPaid] = useState('');
+  const brlPaid = side === 'BUY' && paid.trim() ? parseMoneyInput(paid) : null;
   const parsed = parseSatsInput(sats);
   const error = apiMessage(add.error, 'Não deu para salvar. Tente de novo.');
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!parsed) return;
-    add.mutate({ date, sats: side === 'BUY' ? parsed : -parsed, note: note.trim() || null }, {
+    if (!parsed || (side === 'BUY' && paid.trim() && !brlPaid)) return;
+    add.mutate({ date, sats: side === 'BUY' ? parsed : -parsed, note: note.trim() || null, ...(brlPaid && { brlPaid }) }, {
       onSuccess: (res) => {
         if (res.milestone) { showConfetti(); toast.success(`${formatSats(res.milestone)} sats! Mais um milhão empilhado.`); }
         onClose();
@@ -46,6 +48,11 @@ function EntryModal({ onClose }: { onClose(): void }) {
           </Field>
         </div>
         {parsed && <p className="text-sm text-content-secondary">{formatBtc(parsed)} BTC</p>}
+        {side === 'BUY' && (
+          <Field label="R$ pago (opcional)" error={paid.trim() && !brlPaid ? 'Valor inválido' : undefined}>
+            <Input inputMode="decimal" placeholder="Sem preço: vale pela cotação atual" value={paid} onChange={(e) => setPaid(e.target.value)} />
+          </Field>
+        )}
         <Field label="Nota"><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
         {error && <p role="alert" className="text-sm text-negative">{error}</p>}
         <Button type="submit" fullWidth isLoading={add.isPending} disabled={!parsed || !date}>Salvar</Button>
@@ -101,6 +108,14 @@ export default function BitcoinPage() {
             </div>
             <Ring pct={s.progressPct} />
           </div>
+          {s.avgPriceBrl && s.gainBrl && (
+            <p className="text-sm text-white/70">
+              Preço médio {formatBRL(s.avgPriceBrl, { cents: false })}/BTC ·{' '}
+              <span className={`font-semibold ${Number(s.gainBrl) < 0 ? 'text-negative' : Number(s.gainBrl) > 0 ? 'text-positive' : ''}`}>
+                {formatSignedBRL(s.gainBrl)}{s.gainPct && ` (${Number(s.gainPct) > 0 ? '+' : Number(s.gainPct) < 0 ? '−' : ''}${Math.abs(Number(s.gainPct)).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%)`}
+              </span>
+            </p>
+          )}
           {s.stale && (
             <p className="flex items-center gap-2 text-xs text-warning" role="status">
               <AlertTriangle className="h-4 w-4" aria-hidden />
@@ -134,6 +149,7 @@ export default function BitcoinPage() {
                 <Icon className={`h-5 w-5 shrink-0 ${buy ? 'text-positive' : 'text-negative'}`} aria-hidden />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{buy ? 'Compra' : 'Venda'} · {formatDay(e.date)}</p>
+                  {buy && <p className="text-content-secondary">{e.brlPaid ? `Pago ${formatBRL(e.brlPaid)}` : 'cotação atual'}</p>}
                   {e.note && <p className="truncate text-content-secondary">{e.note}</p>}
                 </div>
                 <span className={`font-semibold ${buy ? 'text-positive' : 'text-negative'}`}>{buy ? '+' : '−'}{formatSats(Math.abs(e.sats))}</span>
