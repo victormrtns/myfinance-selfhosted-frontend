@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Badge, BrandCard, ErrorState, Modal, Skeleton } from '../../components/ui';
 import { useAchievements, type Achievement } from './api';
 import { Medal } from './Medal';
-import { TIER_LABEL, byGroup, medalState, progressLabel, progressPct, unlockedCount, unlockedOn } from './logic';
+import { TIER_LABEL, byGroup, countLabel, isHidden, medalState, progressLabel, progressPct, unlockedCount, unlockedOn } from './logic';
 
 export { Medal } from './Medal';
 
@@ -19,7 +19,16 @@ function Detail({ medal, onClose }: { medal: Achievement; onClose(): void }) {
       <div className="flex flex-col items-center gap-4 pt-2 text-center">
         <Medal medal={medal} size="lg" />
         <p className="text-[15px] text-content">{medal.rule}</p>
-        {state === 'UNLOCKED' && <Badge tone="positive">Conquistada em {unlockedOn(medal.unlockedAt!)}</Badge>}
+        {state === 'UNLOCKED' && (
+          <Badge tone="positive">{medal.count > 1 ? `Conquistada ${medal.count} vezes · a primeira em` : 'Conquistada em'} {unlockedOn(medal.unlockedAt!)}</Badge>
+        )}
+        {medal.repeatable && <p className="text-sm text-content-secondary">Medalha mensal: dá para ganhar de novo todo mês.</p>}
+        {state === 'UNLOCKED' && medal.repeatable && medal.progress && (
+          <div className="w-full space-y-1.5">
+            <Bar medal={medal} className="h-2" />
+            <p className="text-sm text-content-secondary">Este mês: {progressLabel(medal.progress)}</p>
+          </div>
+        )}
         {state === 'SOON' && <Badge>Em breve</Badge>}
         {state === 'LOCKED' && (
           medal.progress ? (
@@ -36,10 +45,11 @@ function Detail({ medal, onClose }: { medal: Achievement; onClose(): void }) {
 
 function Tile({ medal, onOpen }: { medal: Achievement; onOpen(): void }) {
   const state = medalState(medal);
-  const status = state === 'UNLOCKED' ? 'conquistada' : state === 'SOON' ? 'em breve' : 'bloqueada';
+  const times = countLabel(medal);
+  const status = state === 'UNLOCKED' ? `conquistada${times ? ` ${medal.count} vezes` : ''}` : state === 'SOON' ? 'em breve' : 'bloqueada';
   return (
     <button
-      type="button" onClick={onOpen} aria-label={`${medal.name}, ${TIER_LABEL[medal.tier]}, ${status}`}
+      type="button" onClick={onOpen} aria-label={`${isHidden(medal) ? 'Medalha surpresa' : medal.name}, ${TIER_LABEL[medal.tier]}, ${status}`}
       className="flex min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
     >
       <Medal medal={medal} />

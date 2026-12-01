@@ -5,7 +5,7 @@ import { useConfetti } from '../../context/ConfettiContext';
 import { useMarkAchievementsSeen, useUnseenAchievements, type Achievement } from './api';
 import { Medal } from './Medal';
 import { TIER_LABEL } from './logic';
-import { enqueue } from './queue';
+import { enqueue, showingKey } from './queue';
 
 /**
  * "Medalha nova!" (A-02). Mounted once in the authenticated layout. Unseen medals (on app open and
@@ -30,7 +30,7 @@ export function NewMedalModal() {
 
   const close = (to?: string) => {
     const codes = queue.map((m) => m.code);
-    codes.forEach((c) => handled.current.add(c));
+    queue.forEach((m) => handled.current.add(showingKey(m)));
     markSeen.mutate(codes);
     setQueue([]);
     setIndex(0);
@@ -53,7 +53,7 @@ export function NewMedalModal() {
     >
       <div key={current.code} className="flex flex-col items-center gap-4 pt-2 text-center">
         <p className="text-xs font-semibold uppercase tracking-wide text-gold">
-          Medalha nova!{queue.length > 1 && ` · ${index + 1} de ${queue.length}`}
+          {current.count > 1 ? `De novo! x${current.count}` : 'Medalha nova!'}{queue.length > 1 && ` · ${index + 1} de ${queue.length}`}
         </p>
         <span className="medal-glow relative rounded-full">
           <span className="block animate-medal-pop"><Medal medal={current} size="lg" /></span>

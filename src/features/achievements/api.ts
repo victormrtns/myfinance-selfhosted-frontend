@@ -8,6 +8,11 @@ export type Achievement = {
   progress: { current: number; target: number } | null;
   /** false = no data source yet ("em breve"). */
   available: boolean;
+  /** Times earned: months for a `repeatable` (monthly) medal, else 0 or 1. */
+  count: number;
+  repeatable: boolean;
+  /** A surprise: while locked the API sends "???" for the name, "?" for the glyph and no rule. */
+  secret: boolean;
 };
 
 // Every successful mutation invalidates ['achievements'] (see lib/queryClient), so both lists follow any write.

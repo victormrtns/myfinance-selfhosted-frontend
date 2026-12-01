@@ -22,6 +22,11 @@ export function byGroup(list: Achievement[]): { group: string; medals: Achieveme
   return out;
 }
 
+/** "x3" on a medal earned more than once. */
+export const countLabel = (a: Achievement) => (a.count > 1 ? `x${a.count}` : null);
+/** A surprise still locked: nothing to read but "???". */
+export const isHidden = (a: Achievement) => a.secret && !a.unlockedAt;
+
 export const unlockedCount = (list: Achievement[]) => list.filter((a) => a.unlockedAt).length;
 
 /** Bar width, 0–100. */
