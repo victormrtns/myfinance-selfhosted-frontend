@@ -20,27 +20,29 @@ export function groupByDay(txs: TransactionDto[]): { day: string; items: Transac
   return groups;
 }
 
-/** Categories offered in the modal: active ones of the entry's kind; a reserve move has none. */
+/** Categories offered in the modal: active ones of the entry's kind; reserve moves and transfers have none. */
 export const categoriesFor = (cats: CategoryDto[], kind: TxKind) =>
-  kind === 'RESERVE' ? [] : cats.filter((c) => c.kind === kind && !c.archived);
+  kind === 'RESERVE' || kind === 'TRANSFER' ? [] : cats.filter((c) => c.kind === kind && !c.archived);
 
 export type TxForm = {
   kind: TxKind; reserveKind: 'DEPOSIT' | 'WITHDRAW'; amount: string; accountId: string;
   categoryId: string; date: string; description: string;
   /** Expense = purchase, income = refund on a card. Absent on old callers = account. */
   payWith?: 'ACCOUNT' | 'CARD'; cardId?: string;
+  /** TRANSFER: destination account (accountId = origin). */
+  toAccountId?: string;
 };
 /** Exactly one of accountId / cardId. */
 export type TxBody = {
   kind: TxKind; amount: string; accountId?: string; cardId?: string; date: string; description?: string;
-  categoryId?: string | null; reserveId?: string; reserveKind?: 'DEPOSIT' | 'WITHDRAW';
+  categoryId?: string | null; reserveId?: string; reserveKind?: 'DEPOSIT' | 'WITHDRAW'; toAccountId?: string;
 };
 
 /** Form → POST body, or the first problem to show. */
 export function buildTxBody(f: TxForm, reserveId?: string): { body: TxBody } | { error: string } {
   const amount = parseMoneyInput(f.amount);
   if (!amount) return { error: 'Valor inválido' };
-  const card = f.kind !== 'RESERVE' && f.payWith === 'CARD';
+  const card = (f.kind === 'INCOME' || f.kind === 'EXPENSE') && f.payWith === 'CARD';
   if (card && !f.cardId) return { error: 'Escolha o cartão' };
   if (!card && !f.accountId) return { error: 'Escolha a conta' };
   if (!f.date) return { error: 'Informe a data' };
@@ -48,6 +50,11 @@ export function buildTxBody(f: TxForm, reserveId?: string): { body: TxBody } | {
   if (f.kind === 'RESERVE') {
     if (!reserveId) return { error: 'Reserva não encontrada' };
     return { body: { kind: 'RESERVE', amount, accountId: f.accountId, date: f.date, reserveId, reserveKind: f.reserveKind, ...(description && { description }) } };
+  }
+  if (f.kind === 'TRANSFER') {
+    if (!f.toAccountId) return { error: 'Escolha a conta de destino' };
+    if (f.toAccountId === f.accountId) return { error: 'Escolha contas diferentes' };
+    return { body: { kind: 'TRANSFER', amount, accountId: f.accountId, toAccountId: f.toAccountId, date: f.date, ...(description && { description }) } };
   }
   if (!description) return { error: 'Informe a descrição' };
   const source = card ? { cardId: f.cardId } : { accountId: f.accountId };

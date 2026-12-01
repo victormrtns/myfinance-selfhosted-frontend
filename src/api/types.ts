@@ -62,13 +62,15 @@ export type AccountType = 'CHECKING' | 'SAVINGS' | 'CASH' | 'INVESTMENT' | 'OTHE
 export type AccountDto = { id: string; name: string; type: AccountType; initialBalance: string; archived: boolean; balance: string };
 export type CategoryKind = 'INCOME' | 'EXPENSE';
 export type CategoryDto = { id: string; name: string; kind: CategoryKind; color: string; archived: boolean };
-export type TxKind = CategoryKind | 'RESERVE';
+export type TxKind = CategoryKind | 'RESERVE' | 'TRANSFER';
 /** accountId/accountName are null on card purchases/refunds; cardId/cardName/invoiceMonth only on card rows and CARD_PAYMENT. */
 export type TransactionDto = {
   id: string; accountId: string | null; accountName: string | null; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
   kind: TxKind | 'CARD_PAYMENT'; amount: string; date: string; description: string; note: string | null;
   reserveMoveId: string | null; reserveKind: ReserveMoveKind | null;
   cardId?: string | null; cardName?: string | null; invoiceMonth?: string | null;
+  /** TRANSFER only: destination (accountId = origin). */
+  toAccountId?: string | null; toAccountName?: string | null;
 };
 export type CardDto = {
   id: string; name: string; closingDay: number; dueDay: number; limit: string | null; initialDebt: string;

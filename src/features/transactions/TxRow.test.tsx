@@ -38,4 +38,11 @@ describe('TxRow', () => {
     expect(t).toContain('Euros · Nubank');
     expect(t).not.toContain('depósito');
   });
+  it('transfer shows "Transferência", origin → destination and no sign', () => {
+    const t = text({ ...base, kind: 'TRANSFER', description: 'Transferência', categoryName: null, accountName: 'Nubank', toAccountId: 'i', toAccountName: 'Inter' });
+    expect(t).toContain('Transferência');
+    expect(t).toContain('Nubank → Inter');
+    expect(t).not.toContain('−');
+    expect(t).not.toContain('Sem categoria');
+  });
 });

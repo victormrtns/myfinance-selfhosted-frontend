@@ -1,4 +1,4 @@
-import { CreditCard, PiggyBank, Receipt } from 'lucide-react';
+import { ArrowLeftRight, CreditCard, PiggyBank, Receipt } from 'lucide-react';
 import type { TransactionDto } from '../../api/types';
 import { formatBRL } from '../../lib/money';
 
@@ -9,10 +9,13 @@ const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).
 export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveName: string; onOpen(): void }) {
   const reserve = t.kind === 'RESERVE';
   const payment = t.kind === 'CARD_PAYMENT';
+  const transfer = t.kind === 'TRANSFER';
   const onCard = !!t.cardId && !payment;
   const sign = t.kind === 'INCOME' ? '+' : t.kind === 'EXPENSE' || payment ? '−' : '';
-  const title = payment ? join('Pagamento da fatura', t.cardName) : t.description;
-  const subtitle = reserve && t.reserveKind === 'FX_BUY'
+  const title = payment ? join('Pagamento da fatura', t.cardName) : transfer && t.description !== 'Transferência' ? join('Transferência', t.description) : t.description;
+  const subtitle = transfer
+    ? `${t.accountName ?? ''} → ${t.toAccountName ?? ''}`
+    : reserve && t.reserveKind === 'FX_BUY'
     ? join('Euros', t.accountName)
     : reserve
     ? join(`${t.description === reserveName ? '' : `${reserveName} · `}${t.reserveKind === 'WITHDRAW' ? 'retirada' : 'depósito'}`, t.accountName)
@@ -27,6 +30,8 @@ export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveNa
           ? <PiggyBank className="h-5 w-5 shrink-0 text-gold" aria-hidden />
           : payment
             ? <Receipt className="h-5 w-5 shrink-0 text-info" aria-hidden />
+            : transfer
+            ? <ArrowLeftRight className="h-5 w-5 shrink-0 text-content-secondary" aria-hidden />
             : <span className="mx-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-line" style={t.categoryColor ? { backgroundColor: t.categoryColor } : undefined} aria-hidden />}
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{title}</span>

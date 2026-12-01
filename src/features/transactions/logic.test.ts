@@ -32,6 +32,14 @@ describe('transactions logic', () => {
     expect(buildTxBody(r, 'res')).toEqual({ body: { kind: 'RESERVE', amount: '1234.56', accountId: 'acc', date: '2026-12-01', reserveId: 'res', reserveKind: 'WITHDRAW' } });
     expect(buildTxBody(r)).toEqual({ error: 'Reserva não encontrada' });
   });
+  it('buildTxBody for a transfer: origin and destination, no category, description optional', () => {
+    const t = { ...form, kind: 'TRANSFER' as const, toAccountId: 'acc2', description: '' };
+    expect(buildTxBody(t)).toEqual({ body: { kind: 'TRANSFER', amount: '1234.56', accountId: 'acc', toAccountId: 'acc2', date: '2026-12-01' } });
+    expect(buildTxBody({ ...t, payWith: 'CARD', cardId: 'card' })).toMatchObject({ body: { accountId: 'acc', toAccountId: 'acc2' } });
+    expect(buildTxBody({ ...t, toAccountId: '' })).toEqual({ error: 'Escolha a conta de destino' });
+    expect(buildTxBody({ ...t, toAccountId: 'acc' })).toEqual({ error: 'Escolha contas diferentes' });
+    expect(categoriesFor([cat('food', 'EXPENSE')], 'TRANSFER')).toEqual([]);
+  });
   it('categoriesFor filters by kind and hides archived', () => {
     const cats = [cat('food', 'EXPENSE'), cat('old', 'EXPENSE', true), cat('salary', 'INCOME')];
     expect(categoriesFor(cats, 'EXPENSE').map((c) => c.id)).toEqual(['food']);
