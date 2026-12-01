@@ -6,6 +6,7 @@ import type { GoalDto, GoalKind } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
 import { useDietDay, useDietStreak } from '../diet/api';
 import { StreakCalendar } from '../diet/StreakCalendar';
+import { DebtsCard } from '../cards/DebtsCard';
 import { formatNum } from '../body/format';
 import { useGoals, useSettings } from '../goals/api';
 import { EntryModal } from '../goals/EntryModal';
@@ -72,6 +73,8 @@ export default function PanelPage() {
       ) : card(byKind('SPAIN_RESERVE'))}
 
       <DietCard today={today} />
+
+      <DebtsCard />
 
       {goals.data && (
         <>

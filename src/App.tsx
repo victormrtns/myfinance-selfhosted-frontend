@@ -16,6 +16,7 @@ const DietPage = lazy(() => import('./features/diet/DietPage'));
 const BodyPage = lazy(() => import('./features/body/BodyPage'));
 const BoardPage = lazy(() => import('./features/board/BoardPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
+const InvoicePage = lazy(() => import('./features/cards/InvoicePage'));
 
 function Private({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -36,6 +37,7 @@ export default function App() {
                   <Route element={<Private><AppLayout /></Private>}>
                     <Route path="/painel" element={<PanelPage />} />
                     <Route path="/movimentacoes" element={<TransactionsPage />} />
+                    <Route path="/cartoes/:id" element={<InvoicePage />} />
                     <Route path="/reservas" element={<ReservesPage />} />
                     <Route path="/dieta" element={<DietPage />} />
                     <Route path="/corpo" element={<BodyPage />} />
