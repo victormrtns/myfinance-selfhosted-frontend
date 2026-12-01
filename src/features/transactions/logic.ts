@@ -1,0 +1,62 @@
+import type { CategoryDto, Milestone, TransactionDto, TxKind } from '../../api/types';
+import { parseMoneyInput } from '../../lib/money';
+import { monthLabel } from '../goals/format';
+
+export const shiftMonth = (month: string, n: number): string => {
+  const d = new Date(`${month}-01T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  return d.toISOString().slice(0, 7);
+};
+export const monthTitle = (month: string) => `${monthLabel(month)} ${month.slice(0, 4)}`;
+
+/** The list comes newest first; keeps that order and starts a group at each new day. */
+export function groupByDay(txs: TransactionDto[]): { day: string; items: TransactionDto[] }[] {
+  const groups: { day: string; items: TransactionDto[] }[] = [];
+  for (const t of txs) {
+    const last = groups[groups.length - 1];
+    if (last?.day === t.date) last.items.push(t);
+    else groups.push({ day: t.date, items: [t] });
+  }
+  return groups;
+}
+
+/** Categories offered in the modal: active ones of the entry's kind; a reserve move has none. */
+export const categoriesFor = (cats: CategoryDto[], kind: TxKind) =>
+  kind === 'RESERVE' ? [] : cats.filter((c) => c.kind === kind && !c.archived);
+
+export type TxForm = {
+  kind: TxKind; reserveKind: 'DEPOSIT' | 'WITHDRAW'; amount: string; accountId: string;
+  categoryId: string; date: string; description: string;
+};
+export type TxBody = {
+  kind: TxKind; amount: string; accountId: string; date: string; description?: string;
+  categoryId?: string | null; reserveId?: string; reserveKind?: 'DEPOSIT' | 'WITHDRAW';
+};
+
+/** Form → POST body, or the first problem to show. */
+export function buildTxBody(f: TxForm, reserveId?: string): { body: TxBody } | { error: string } {
+  const amount = parseMoneyInput(f.amount);
+  if (!amount) return { error: 'Valor inválido' };
+  if (!f.accountId) return { error: 'Escolha a conta' };
+  if (!f.date) return { error: 'Informe a data' };
+  const description = f.description.trim();
+  if (f.kind === 'RESERVE') {
+    if (!reserveId) return { error: 'Reserva não encontrada' };
+    return { body: { kind: 'RESERVE', amount, accountId: f.accountId, date: f.date, reserveId, reserveKind: f.reserveKind, ...(description && { description }) } };
+  }
+  if (!description) return { error: 'Informe a descrição' };
+  return { body: { kind: f.kind, amount, accountId: f.accountId, date: f.date, description, categoryId: f.categoryId || null } };
+}
+
+export const savingsText = (rate: number | null) =>
+  rate === null || rate <= 0 ? null : `Você guardou ${Math.round(rate * 100)}% da renda`;
+export const streakText = (n: number) => (n === 1 ? '1 mês no azul' : `${n} meses no azul`);
+export const milestoneMessage = (pct: number) => `Você passou de ${pct}% da reserva da Espanha!`;
+
+/** Confetti + toast when a response says a reserve milestone was crossed. */
+export function celebrate(res: { milestone?: Milestone } | undefined, fx: { confetti(): void; toast(msg: string): void }) {
+  if (!res?.milestone) return;
+  fx.confetti();
+  fx.toast(milestoneMessage(res.milestone.pct));
+}
+

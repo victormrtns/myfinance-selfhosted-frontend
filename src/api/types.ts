@@ -40,7 +40,23 @@ export type GoalEntryDto = { id: string; date: string; value: number; note: stri
 export type SettingsDto = { spainDate: string };
 
 export type ReserveDto = { id: string; name: string; currency: 'BRL' | 'EUR'; goalId: string | null; balance: string };
-export type ReserveMoveDto = { id: string; date: string; kind: 'DEPOSIT' | 'WITHDRAW'; amount: string; note: string | null };
+export type ReserveMoveDto = { id: string; date: string; kind: 'DEPOSIT' | 'WITHDRAW'; amount: string; note: string | null; accountId?: string | null };
+export type Milestone = { pct: number } | null;
+
+export type AccountType = 'CHECKING' | 'SAVINGS' | 'CASH' | 'INVESTMENT' | 'OTHER';
+export type AccountDto = { id: string; name: string; type: AccountType; initialBalance: string; archived: boolean; balance: string };
+export type CategoryKind = 'INCOME' | 'EXPENSE';
+export type CategoryDto = { id: string; name: string; kind: CategoryKind; color: string; archived: boolean };
+export type TxKind = CategoryKind | 'RESERVE';
+export type TransactionDto = {
+  id: string; accountId: string; accountName: string; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
+  kind: TxKind; amount: string; date: string; description: string; note: string | null;
+  reserveMoveId: string | null; reserveKind: 'DEPOSIT' | 'WITHDRAW' | null;
+};
+export type SummaryDto = {
+  income: string; expense: string; reserved: string; net: string; savingsRate: number | null;
+  byCategory: { categoryId: string | null; name: string; color: string; total: string }[]; positiveMonthsStreak: number;
+};
 
 export type SprintHistoryDto = {
   sprint: SprintDto;
