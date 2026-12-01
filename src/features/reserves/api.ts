@@ -1,16 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
-import type { ReserveDto, ReserveMoveDto } from '../../api/types';
+import type { Milestone, ReserveDto, ReserveMoveDto } from '../../api/types';
+import { useInvalidateMoney as useInvalidate } from '../transactions/api';
 
-export type MoveInput = { date: string; kind: ReserveMoveDto['kind']; amount: string; note: string | null };
-
-const useInvalidate = () => {
-  const qc = useQueryClient();
-  return () => Promise.all([
-    qc.invalidateQueries({ queryKey: ['reserves'] }),
-    qc.invalidateQueries({ queryKey: ['goals'] }), // the Spain reserve feeds the Spain goal
-  ]);
-};
+export type MoveInput = { date: string; kind: ReserveMoveDto['kind']; amount: string; note: string | null; accountId?: string };
 
 export const useReserves = () => useQuery({ queryKey: ['reserves'], queryFn: () => apiFetch<ReserveDto[]>('/reserves') });
 export const useMoves = (reserveId?: string) =>
@@ -18,7 +11,7 @@ export const useMoves = (reserveId?: string) =>
 export const useAddMove = () => {
   const invalidate = useInvalidate();
   return useMutation({
-    mutationFn: ({ reserveId, ...b }: MoveInput & { reserveId: string }) => apiFetch<ReserveMoveDto>(`/reserves/${reserveId}/moves`, { method: 'POST', body: b }),
+    mutationFn: ({ reserveId, ...b }: MoveInput & { reserveId: string }) => apiFetch<ReserveMoveDto & { milestone: Milestone }>(`/reserves/${reserveId}/moves`, { method: 'POST', body: b }),
     onSuccess: invalidate,
   });
 };

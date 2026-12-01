@@ -1,16 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
-import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Skeleton, Textarea } from '../../components/ui';
-import { ApiError } from '../../api/client';
+import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
 import { useGoals } from '../goals/api';
 import { paceText } from '../goals/format';
+import { apiMessage, useAccounts, useCelebrate } from '../transactions/api';
 import { useAddMove, useDeleteMove, useMoves, useReserves, type MoveInput } from './api';
-
-const balanceError = (e: unknown, fallback: string) =>
-  e instanceof ApiError && e.code === 'INSUFFICIENT_BALANCE' ? e.message : e ? fallback : null;
 
 function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void }) {
   const add = useAddMove();
@@ -18,13 +15,17 @@ function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void 
   const [date, setDate] = useState(todayLocal());
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
+  const [accountId, setAccountId] = useState('');
+  const accounts = useAccounts().data?.filter((a) => !a.archived) ?? [];
+  const celebrate = useCelebrate();
   const parsed = parseMoneyInput(amount);
-  const error = balanceError(add.error, 'Não deu para salvar. Tente de novo.');
+  const error = apiMessage(add.error, 'Não deu para salvar. Tente de novo.');
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!parsed) return;
-    add.mutate({ reserveId, kind, date, amount: parsed, note: note.trim() || null }, { onSuccess: onClose });
+    add.mutate({ reserveId, kind, date, amount: parsed, note: note.trim() || null, ...(accountId && { accountId }) },
+      { onSuccess: (res) => { celebrate(res); onClose(); } });
   };
 
   return (
@@ -38,6 +39,12 @@ function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void 
             <Input inputMode="decimal" placeholder="0,00" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </Field>
         </div>
+        {accounts.length > 0 && (
+          <Field label="Conta (opcional)" hint={kind === 'DEPOSIT' ? 'O valor sai desta conta' : 'O valor volta para esta conta'}>
+            <Select value={accountId} onChange={setAccountId} placeholder="Nenhuma"
+              options={[{ value: '', label: 'Nenhuma' }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]} />
+          </Field>
+        )}
         <Field label="Nota"><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
         {error && <p role="alert" className="text-sm text-negative">{error}</p>}
         <Button type="submit" fullWidth isLoading={add.isPending} disabled={!parsed || !date}>Salvar</Button>
@@ -61,7 +68,7 @@ export default function ReservesPage() {
 
   const target = goal?.target ?? 70000;
   const pct = Math.min(100, Math.max(0, (Number(spain.balance) / target) * 100));
-  const delError = balanceError(del.error, 'Não deu para apagar. Tente de novo.');
+  const delError = apiMessage(del.error, 'Não deu para apagar. Tente de novo.');
 
   return (
     <div className="space-y-4">
