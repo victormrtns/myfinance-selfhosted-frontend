@@ -570,3 +570,34 @@ input[type="month"] {
     animation: none;
   }
 }
+
+/* A-02 new medal: scale in with a slight overshoot plus one gold glow pulse, both under 1.2 s. */
+@keyframes medalPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes medalGlow {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.animate-medal-pop { animation: medalPop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.medal-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--gold) / 0.7) 0%, transparent 70%);
+  animation: medalGlow 1s ease-out 0.15s both;
+  pointer-events: none;
+}
+
+/* A-02 day rings: the arc fills from empty on mount. */
+.day-ring-arc { transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-medal-pop, .medal-glow::before { animation: none; }
+  .medal-glow::before { opacity: 0; }
+  .day-ring-arc { transition: none; }
+}

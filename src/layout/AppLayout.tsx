@@ -8,6 +8,7 @@ import { dietDayQuery, dietStreakQuery } from '../features/diet/api';
 import { bodySummaryQuery } from '../features/body/api';
 import { ArrowLeftRight, Award, Dumbbell, Flame, Home, Scale, KanbanSquare, MoreHorizontal, PiggyBank, Settings } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { NewMedalModal } from '../features/achievements/NewMedalModal';
 
 // `more`: on phones these live behind "Mais" so the bottom bar keeps 6 readable slots.
 const NAV: { to: string; label: string; short?: string; icon: typeof Home; more?: boolean }[] = [
@@ -58,6 +59,7 @@ export default function AppLayout() {
         {NAV.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={link}><Icon className="h-5 w-5" aria-hidden />{label}</NavLink>)}
       </nav>
       <main id="main-content" className={`mx-auto w-full ${wide ? 'max-w-7xl' : 'max-w-3xl'} min-w-0 flex-1 px-4 pb-28 pt-6 md:pb-10`}><Outlet /></main>
+      <NewMedalModal />
       {moreOpen && (
         <>
           <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-30 bg-black/20 md:hidden" onClick={() => setMoreOpen(false)} />
