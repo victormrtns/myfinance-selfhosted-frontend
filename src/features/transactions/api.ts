@@ -6,10 +6,10 @@ import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
 import { celebrate, type TxBody } from './logic';
 
-/** Any money write can move balances, the month summary, the Spain reserve and its goal. */
+/** Any money write can move balances, the month summary, the Spain reserve and its goal, and card debts/invoices. */
 export const useInvalidateMoney = () => {
   const qc = useQueryClient();
-  return () => Promise.all(['accounts', 'transactions', 'summary', 'reserves', 'goals'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
+  return () => Promise.all(['accounts', 'transactions', 'summary', 'reserves', 'goals', 'cards', 'debts', 'invoices'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 };
 
 /** Business-rule errors (409/422) carry a message for the user; anything else gets the fallback. */
@@ -32,7 +32,7 @@ export const summaryQuery = (month: string) =>
 export const useTransactions = (month: string) => useQuery({ ...transactionsQuery(month), placeholderData: keepPreviousData });
 export const useSummary = (month: string) => useQuery({ ...summaryQuery(month), placeholderData: keepPreviousData });
 
-const useMoneyMutation = <V, R>(fn: (v: V) => Promise<R>) => {
+export const useMoneyMutation = <V, R>(fn: (v: V) => Promise<R>) => {
   const invalidate = useInvalidateMoney();
   return useMutation({ mutationFn: fn, onSuccess: invalidate });
 };

@@ -27,9 +27,12 @@ export const categoriesFor = (cats: CategoryDto[], kind: TxKind) =>
 export type TxForm = {
   kind: TxKind; reserveKind: 'DEPOSIT' | 'WITHDRAW'; amount: string; accountId: string;
   categoryId: string; date: string; description: string;
+  /** Expense = purchase, income = refund on a card. Absent on old callers = account. */
+  payWith?: 'ACCOUNT' | 'CARD'; cardId?: string;
 };
+/** Exactly one of accountId / cardId. */
 export type TxBody = {
-  kind: TxKind; amount: string; accountId: string; date: string; description?: string;
+  kind: TxKind; amount: string; accountId?: string; cardId?: string; date: string; description?: string;
   categoryId?: string | null; reserveId?: string; reserveKind?: 'DEPOSIT' | 'WITHDRAW';
 };
 
@@ -37,7 +40,9 @@ export type TxBody = {
 export function buildTxBody(f: TxForm, reserveId?: string): { body: TxBody } | { error: string } {
   const amount = parseMoneyInput(f.amount);
   if (!amount) return { error: 'Valor inválido' };
-  if (!f.accountId) return { error: 'Escolha a conta' };
+  const card = f.kind !== 'RESERVE' && f.payWith === 'CARD';
+  if (card && !f.cardId) return { error: 'Escolha o cartão' };
+  if (!card && !f.accountId) return { error: 'Escolha a conta' };
   if (!f.date) return { error: 'Informe a data' };
   const description = f.description.trim();
   if (f.kind === 'RESERVE') {
@@ -45,7 +50,8 @@ export function buildTxBody(f: TxForm, reserveId?: string): { body: TxBody } | {
     return { body: { kind: 'RESERVE', amount, accountId: f.accountId, date: f.date, reserveId, reserveKind: f.reserveKind, ...(description && { description }) } };
   }
   if (!description) return { error: 'Informe a descrição' };
-  return { body: { kind: f.kind, amount, accountId: f.accountId, date: f.date, description, categoryId: f.categoryId || null } };
+  const source = card ? { cardId: f.cardId } : { accountId: f.accountId };
+  return { body: { kind: f.kind, amount, ...source, date: f.date, description, categoryId: f.categoryId || null } };
 }
 
 export const savingsText = (rate: number | null) =>

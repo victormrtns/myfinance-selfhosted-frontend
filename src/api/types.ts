@@ -48,11 +48,28 @@ export type AccountDto = { id: string; name: string; type: AccountType; initialB
 export type CategoryKind = 'INCOME' | 'EXPENSE';
 export type CategoryDto = { id: string; name: string; kind: CategoryKind; color: string; archived: boolean };
 export type TxKind = CategoryKind | 'RESERVE';
+/** accountId/accountName are null on card purchases/refunds; cardId/cardName/invoiceMonth only on card rows and CARD_PAYMENT. */
 export type TransactionDto = {
-  id: string; accountId: string; accountName: string; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
-  kind: TxKind; amount: string; date: string; description: string; note: string | null;
+  id: string; accountId: string | null; accountName: string | null; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
+  kind: TxKind | 'CARD_PAYMENT'; amount: string; date: string; description: string; note: string | null;
   reserveMoveId: string | null; reserveKind: 'DEPOSIT' | 'WITHDRAW' | null;
+  cardId?: string | null; cardName?: string | null; invoiceMonth?: string | null;
 };
+export type CardDto = {
+  id: string; name: string; closingDay: number; dueDay: number; limit: string | null; initialDebt: string;
+  archived: boolean; currentDebt: string; availableLimit: string | null;
+};
+export type InvoiceStatus = 'OPEN' | 'CLOSED' | 'PAID' | 'PARTIAL' | 'OVERDUE';
+export type InvoiceDto = {
+  month: string; periodStart: string; periodEnd: string; closingDate: string; dueDate: string;
+  previousBalance: string; purchases: string; total: string; payments: string; amountDue: string; status: InvoiceStatus;
+};
+export type InvoiceDetailDto = InvoiceDto & { cardId: string; cardName: string; items: TransactionDto[] };
+export type DebtDto = {
+  cardId: string; name: string; archived: boolean; initialDebt: string; currentDebt: string;
+  nextDue: { date: string; amount: string } | null;
+};
+export type DebtsDto = { total: string; cards: DebtDto[] };
 export type SummaryDto = {
   income: string; expense: string; reserved: string; net: string; savingsRate: number | null;
   byCategory: { categoryId: string | null; name: string; color: string; total: string }[]; positiveMonthsStreak: number;

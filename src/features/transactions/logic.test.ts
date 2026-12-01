@@ -20,6 +20,13 @@ describe('transactions logic', () => {
     expect(buildTxBody({ ...form, accountId: '' })).toEqual({ error: 'Escolha a conta' });
     expect(buildTxBody({ ...form, description: '  ' })).toEqual({ error: 'Informe a descrição' });
   });
+  it('buildTxBody on a card sends cardId instead of accountId', () => {
+    const c = { ...form, payWith: 'CARD' as const, cardId: 'card' };
+    expect(buildTxBody(c)).toEqual({ body: { kind: 'EXPENSE', amount: '1234.56', cardId: 'card', date: '2026-12-01', description: 'Mercado', categoryId: 'cat' } });
+    expect(buildTxBody({ ...c, kind: 'INCOME' })).toMatchObject({ body: { kind: 'INCOME', cardId: 'card' } });
+    expect(buildTxBody({ ...c, cardId: '' })).toEqual({ error: 'Escolha o cartão' });
+    expect(buildTxBody({ ...c, accountId: '' })).toMatchObject({ body: { cardId: 'card' } });
+  });
   it('buildTxBody for a reserve move: no category, description optional, needs the reserve', () => {
     const r = { ...form, kind: 'RESERVE' as const, reserveKind: 'WITHDRAW' as const, description: '' };
     expect(buildTxBody(r, 'res')).toEqual({ body: { kind: 'RESERVE', amount: '1234.56', accountId: 'acc', date: '2026-12-01', reserveId: 'res', reserveKind: 'WITHDRAW' } });

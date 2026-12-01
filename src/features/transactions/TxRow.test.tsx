@@ -1,0 +1,35 @@
+import { describe, it, expect } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { TransactionDto } from '../../api/types';
+import { TxRow } from './TxRow';
+
+const base: TransactionDto = {
+  id: 't', date: '2026-12-01', accountId: 'acc', accountName: 'Nubank', categoryId: null, categoryName: 'Mercado', categoryColor: null,
+  kind: 'EXPENSE', amount: '10.00', description: 'Feira', note: null, reserveMoveId: null, reserveKind: null,
+};
+const html = (t: TransactionDto) => renderToStaticMarkup(<ul><TxRow t={t} reserveName="Reserva Espanha" onOpen={() => {}} /></ul>);
+const text = (t: TransactionDto) => html(t).replace(/<[^>]+>/g, ' ');
+
+describe('TxRow', () => {
+  it('old-style account row still shows the account (no card fields at all)', () => {
+    expect(text(base)).toContain('Mercado · Nubank');
+    expect(html(base)).not.toContain('aria-label="Cartão"');
+  });
+  it('card purchase with null account shows the card name and icon, never "null"', () => {
+    const t = { ...base, accountId: null, accountName: null, cardId: 'c', cardName: 'Visa', invoiceMonth: '2026-12' };
+    expect(text(t)).toContain('Mercado · Visa');
+    expect(html(t)).toContain('aria-label="Cartão"');
+    expect(html(t)).not.toContain('null');
+  });
+  it('null account and no card renders without a dangling separator', () => {
+    const t = text({ ...base, accountId: null, accountName: null });
+    expect(t).toContain('Mercado');
+    expect(t).not.toContain('·');
+    expect(t).not.toContain('null');
+  });
+  it('card payment row is distinct', () => {
+    const t = text({ ...base, kind: 'CARD_PAYMENT', cardId: 'c', cardName: 'Visa', invoiceMonth: '2026-11', description: 'x' });
+    expect(t).toContain('Pagamento da fatura · Visa');
+    expect(t).toContain('Nubank');
+  });
+});
