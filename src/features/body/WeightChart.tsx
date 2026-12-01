@@ -57,7 +57,7 @@ export function WeightChart({ summary }: { summary: BodySummary }) {
       <SegmentedControl options={RANGES} value={range} onChange={setRange} label="Período do gráfico" size="sm" />
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ left: -16, right: 12, top: 8 }}>
+          <LineChart data={data} margin={{ left: -16, right: 24, top: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--border))" vertical={false} />
             <XAxis dataKey="t" type="number" scale="time" domain={win} ticks={xTicks(win)} tickFormatter={label} fontSize={12} allowDataOverflow />
             <YAxis domain={y.domain} ticks={y.ticks} interval={0} fontSize={12} tickFormatter={(v: number) => formatNum(v)} allowDataOverflow />

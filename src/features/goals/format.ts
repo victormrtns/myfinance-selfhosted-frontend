@@ -3,6 +3,7 @@ import type { Tone } from '../../components/ui';
 import { formatBRL } from '../../lib/money';
 
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
 const longFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -12,7 +13,7 @@ export const STATUS_LABEL: Record<GoalStatus, string> = { AHEAD: 'Adiantado', ON
 export const STATUS_TONE: Record<GoalStatus, Tone> = { AHEAD: 'positive', ON_TRACK: 'positive', BEHIND: 'warning' };
 
 /** `cents`: a balance ("R$ 1.234,56"); targets and paces stay whole. */
-export const formatGoalValue = (v: number, unit: string, cents = false) => (unit === 'BRL' ? formatBRL(v, { cents }) : `${nf.format(v)} ${unit}`);
+export const formatGoalValue = (v: number, unit: string, cents = false) => (unit === 'BRL' ? formatBRL(v, { cents }) : `${(unit === 'sats' ? nf0 : nf).format(v)} ${unit}`);
 
 export function paceText(g: Pick<GoalDto, 'kind' | 'unit' | 'target' | 'startValue' | 'current' | 'monthlyPace'>, today: string): string {
   if (g.current === null) return 'registre a primeira consulta';
@@ -20,7 +21,7 @@ export function paceText(g: Pick<GoalDto, 'kind' | 'unit' | 'target' | 'startVal
   if (g.kind === 'WEIGHT') return `perca ~${nf1.format(g.monthlyPace)} kg este mês`;
   const month = monthName.format(utc(`${today.slice(0, 7)}-01`));
   if (g.unit === 'BRL') return `guarde ${formatBRL(g.monthlyPace, { cents: false })} em ${month}`;
-  return `${g.target < g.startValue ? '−' : '+'}${nf.format(g.monthlyPace)} ${g.unit} em ${month}`;
+  return `${g.target < g.startValue ? '−' : '+'}${(g.unit === 'sats' ? nf0 : nf).format(g.monthlyPace)} ${g.unit} em ${month}`;
 }
 
 export const monthLabel = (month: string) => {
