@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
 import type { GoalAggregation, GoalDto, GoalEntryDto, GoalsResponse, SettingsDto } from '../../api/types';
 
@@ -16,7 +16,8 @@ const useInvalidate = () => {
   ]);
 };
 
-export const useGoals = () => useQuery({ queryKey: ['goals'], queryFn: () => apiFetch<GoalsResponse>('/goals') });
+export const goalsQuery = queryOptions({ queryKey: ['goals'], queryFn: () => apiFetch<GoalsResponse>('/goals') });
+export const useGoals = () => useQuery(goalsQuery);
 export const useCreateGoal = () => {
   const invalidate = useInvalidate();
   return useMutation({ mutationFn: (b: GoalInput) => apiFetch<GoalDto>('/goals', { method: 'POST', body: b }), onSuccess: invalidate });
@@ -48,7 +49,8 @@ export const useDeleteEntry = () => {
   });
 };
 
-export const useSettings = () => useQuery({ queryKey: ['settings'], queryFn: () => apiFetch<SettingsDto>('/settings') });
+export const settingsQuery = queryOptions({ queryKey: ['settings'], queryFn: () => apiFetch<SettingsDto>('/settings') });
+export const useSettings = () => useQuery(settingsQuery);
 export const useSaveSettings = () => {
   const qc = useQueryClient();
   return useMutation({

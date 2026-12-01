@@ -1,4 +1,11 @@
+import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { todayLocal } from '../lib/dates';
+import { goalsQuery, settingsQuery } from '../features/goals/api';
+import { summaryQuery, transactionsQuery } from '../features/transactions/api';
+import { dietDayQuery, dietStreakQuery } from '../features/diet/api';
+import { bodySummaryQuery } from '../features/body/api';
 import { ArrowLeftRight, Flame, Home, Scale, KanbanSquare, PiggyBank, Settings } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
@@ -15,7 +22,26 @@ const NAV: { to: string; label: string; short?: string; icon: typeof Home }[] = 
 const link = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-soft text-brand-on-soft' : 'text-content-secondary hover:bg-surface-sunken'}`;
 
+/** Right after login: warm the main tabs' data and code so switching tabs is instant. */
+function usePrefetchMainTabs() {
+  const qc = useQueryClient();
+  useEffect(() => {
+    const today = todayLocal();
+    const month = today.slice(0, 7);
+    [goalsQuery, settingsQuery, summaryQuery(month), transactionsQuery(month), dietDayQuery(today), dietStreakQuery(), bodySummaryQuery]
+      .forEach((q) => void qc.prefetchQuery(q as Parameters<typeof qc.prefetchQuery>[0]));
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
+    idle(() => {
+      void import('../features/transactions/TransactionsPage');
+      void import('../features/diet/DietPage');
+      void import('../features/body/BodyPage');
+      void import('../features/reserves/ReservesPage');
+    });
+  }, [qc]);
+}
+
 export default function AppLayout() {
+  usePrefetchMainTabs();
   const wide = useLocation().pathname === '/board'; // the board needs room for five columns
   return (
     <div className="min-h-screen bg-surface md:flex">

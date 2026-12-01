@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
 import type { DietDay, DietStreak, FoodDto, LogEntry, Meal } from '../../api/types';
 
@@ -7,10 +7,11 @@ const useInvalidateDiet = () => {
   return () => qc.invalidateQueries({ queryKey: ['diet'] });
 };
 
-export const useDietDay = (date: string) =>
-  useQuery({ queryKey: ['diet', 'day', date], queryFn: () => apiFetch<DietDay>(`/diet/days/${date}`), placeholderData: keepPreviousData });
-export const useDietStreak = (month?: string) =>
-  useQuery({ queryKey: ['diet', 'streak', month ?? 'current'], queryFn: () => apiFetch<DietStreak>(`/diet/streak${month ? `?month=${month}` : ''}`) });
+export const dietDayQuery = (date: string) => queryOptions({ queryKey: ['diet', 'day', date], queryFn: () => apiFetch<DietDay>(`/diet/days/${date}`) });
+export const dietStreakQuery = (month?: string) =>
+  queryOptions({ queryKey: ['diet', 'streak', month ?? 'current'], queryFn: () => apiFetch<DietStreak>(`/diet/streak${month ? `?month=${month}` : ''}`) });
+export const useDietDay = (date: string) => useQuery({ ...dietDayQuery(date), placeholderData: keepPreviousData });
+export const useDietStreak = (month?: string) => useQuery(dietStreakQuery(month));
 export const useFoodSearch = (q: string) =>
   useQuery({ queryKey: ['diet', 'foods', q], queryFn: () => apiFetch<FoodDto[]>(`/diet/foods?q=${encodeURIComponent(q)}`), placeholderData: keepPreviousData });
 

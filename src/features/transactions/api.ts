@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, apiFetch } from '../../api/client';
 import type { AccountDto, AccountType, CategoryDto, CategoryKind, Milestone, SummaryDto, TransactionDto } from '../../api/types';
 import { useConfetti } from '../../context/ConfettiContext';
@@ -24,10 +24,13 @@ export const useCelebrate = () => {
 
 export const useAccounts = () => useQuery({ queryKey: ['accounts'], queryFn: () => apiFetch<AccountDto[]>('/accounts') });
 export const useCategories = () => useQuery({ queryKey: ['categories'], queryFn: () => apiFetch<CategoryDto[]>('/categories') });
-export const useTransactions = (month: string) =>
-  useQuery({ queryKey: ['transactions', month], queryFn: () => apiFetch<TransactionDto[]>(`/transactions?month=${month}`) });
-export const useSummary = (month: string) =>
-  useQuery({ queryKey: ['summary', month], queryFn: () => apiFetch<SummaryDto>(`/transactions/summary?month=${month}`) });
+export const transactionsQuery = (month: string) =>
+  queryOptions({ queryKey: ['transactions', month], queryFn: () => apiFetch<TransactionDto[]>(`/transactions?month=${month}`) });
+export const summaryQuery = (month: string) =>
+  queryOptions({ queryKey: ['summary', month], queryFn: () => apiFetch<SummaryDto>(`/transactions/summary?month=${month}`) });
+// keepPreviousData: switching months keeps the old list on screen instead of flashing a skeleton.
+export const useTransactions = (month: string) => useQuery({ ...transactionsQuery(month), placeholderData: keepPreviousData });
+export const useSummary = (month: string) => useQuery({ ...summaryQuery(month), placeholderData: keepPreviousData });
 
 const useMoneyMutation = <V, R>(fn: (v: V) => Promise<R>) => {
   const invalidate = useInvalidateMoney();

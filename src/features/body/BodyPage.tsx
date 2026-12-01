@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, ErrorState, Modal, SectionHeader, Skeleton, useConfirm } from '../../components/ui';
 import { useBodySummary, useCheckIns, useCreateCheckIn, useDeleteCheckIn, useDeleteWeighIn, useWeighIns } from './api';
 import { QuickWeighIn } from './QuickWeighIn';
 import { CheckInForm } from './CheckInForm';
-import { WeightChart } from './WeightChart';
 import { formatDay, formatKg, formatNum, formatPace } from './format';
 import { useToastContext } from '../../context/ToastContext';
+
+// Recharts is heavy: load it only when a chart is shown.
+const WeightChart = lazy(() => import('./WeightChart').then((m) => ({ default: m.WeightChart })));
 
 export default function BodyPage() {
   const summary = useBodySummary();
@@ -44,7 +46,7 @@ export default function BodyPage() {
         <p className="text-sm font-medium text-positive">
           {s.remainingKg !== null && s.remainingKg > 0 ? `Faltam ${formatKg(s.remainingKg)} · ` : ''}{formatPace(s.monthlyPaceKg)}
         </p>
-        {s.history.length > 0 && <WeightChart summary={s} />}
+        {s.history.length > 0 && <Suspense fallback={<Skeleton className="h-48" />}><WeightChart summary={s} /></Suspense>}
         {details && <p className="text-sm text-content-secondary">{details}</p>}
       </Card>
 
