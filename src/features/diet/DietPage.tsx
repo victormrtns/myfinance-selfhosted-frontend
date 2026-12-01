@@ -71,6 +71,15 @@ export default function DietPage() {
             <div>
               <p className="text-2xl font-bold leading-tight">{s.current} {s.current === 1 ? 'dia seguido' : 'dias seguidos'}</p>
               <p className="text-sm text-white/70">recorde {s.record}{s.monthPct !== null ? ` · ${s.monthPct}% de ${monthName(s.month)}` : ''}</p>
+              {(() => {
+                const out = s.days.filter((x) => x.status === 'OUT').length;
+                const inn = s.days.filter((x) => x.status === 'IN').length;
+                return inn + out > 0 && (
+                  <p className="text-sm text-white/70">
+                    em {monthName(s.month)}: {inn} {inn === 1 ? 'dia' : 'dias'} na dieta · <span className={out ? 'text-red-300' : ''}>{out} fora</span>
+                  </p>
+                );
+              })()}
             </div>
           </div>
           <Card><StreakCalendar days={s.days} /></Card>
