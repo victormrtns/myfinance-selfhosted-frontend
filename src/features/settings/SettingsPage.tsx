@@ -6,6 +6,7 @@ import { useToastContext } from '../../context/ToastContext';
 import { parseMargin } from '../diet/nutrition';
 import { GoalSettings } from '../goals/GoalSettings';
 import { useSaveSettings, useSettings } from '../goals/api';
+import { CategoriesSettings } from './CategoriesSettings';
 import { useCreateToken, useRevokeToken, useTokens } from './tokens-api';
 
 export default function SettingsPage() {
@@ -40,6 +41,8 @@ export default function SettingsPage() {
       </Card>
 
       <GoalSettings />
+
+      <CategoriesSettings />
 
       <Card className="space-y-3">
         <SectionHeader title="Dieta" />
