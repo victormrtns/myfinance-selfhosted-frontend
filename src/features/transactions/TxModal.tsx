@@ -25,7 +25,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
   const usable = accounts.filter((a) => !a.archived || a.id === tx?.accountId);
   const cards = (useCards().data ?? []).filter((c) => !c.archived || c.id === tx?.cardId);
   const [f, setF] = useState<TxForm>(() => ({
-    kind: tx && tx.kind !== 'CARD_PAYMENT' ? tx.kind : 'EXPENSE', reserveKind: tx?.reserveKind ?? 'DEPOSIT', amount: tx ? toMoneyInput(tx.amount) : '',
+    kind: tx && tx.kind !== 'CARD_PAYMENT' ? tx.kind : 'EXPENSE', reserveKind: tx?.reserveKind === 'WITHDRAW' ? 'WITHDRAW' : 'DEPOSIT', amount: tx ? toMoneyInput(tx.amount) : '',
     accountId: tx?.accountId ?? usable[0]?.id ?? '', categoryId: tx?.categoryId ?? '', date: tx?.date ?? todayLocal(), description: tx?.description ?? '',
     payWith: tx?.cardId ? 'CARD' : 'ACCOUNT', cardId: tx?.cardId ?? '',
   }));
@@ -43,7 +43,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
     return (
       <Modal isOpen onClose={onClose} title="Movimento da reserva" dismissible={!pending}>
         <div className="space-y-4">
-          <p className="text-sm">{tx.reserveKind === 'WITHDRAW' ? 'Retirada' : 'Depósito'} de <strong className="text-gold">{formatBRL(tx.amount)}</strong> · {tx.accountName} · {formatDay(tx.date)}</p>
+          <p className="text-sm">{tx.reserveKind === 'WITHDRAW' ? 'Retirada' : tx.reserveKind === 'FX_BUY' ? 'Compra de euro' : 'Depósito'} de <strong className="text-gold">{formatBRL(tx.amount)}</strong> · {tx.accountName} · {formatDay(tx.date)}</p>
           <p className="text-sm text-content-secondary">Movimentos da reserva não são editados: apague e lance de novo.</p>
           {error && <p role="alert" className="text-sm text-negative">{error}</p>}
           <Button variant="destructive" icon={Trash2} fullWidth isLoading={del.isPending} onClick={remove}>Apagar</Button>

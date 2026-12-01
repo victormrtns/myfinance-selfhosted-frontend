@@ -66,7 +66,7 @@ export default function InvoicePage() {
   const invoices = useInvoices(id);
   const accounts = useAccounts();
   const categories = useCategories();
-  const spain = useReserves().data?.[0];
+  const spain = useReserves().data?.find((r) => r.currency === 'BRL');
   const undoPayment = useUndoPayment();
   const [picked, setPicked] = useState<string>();
   const [paying, setPaying] = useState(false);

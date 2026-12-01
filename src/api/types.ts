@@ -34,13 +34,28 @@ export type GoalDto = {
   target: number; startValue: number; startDate: string; deadline: string; deadlineMax: string | null;
   current: number | null; expected: number; status: GoalStatus; progressPct: number;
   monthlyPace: number; monthsLeft: number; activeDeadline: string;
+  /** Only on SPAIN_RESERVE: BRL reserves + EUR × today's quote (stale = euros left out or valued at an old quote). */
+  reserve?: { brl: string; eur: string; eurRate: string | null; eurInBrl: string | null; stale: boolean };
 };
 export type GoalsResponse = { month: string; onPace: number; total: number; goals: GoalDto[] };
 export type GoalEntryDto = { id: string; date: string; value: number; note: string | null };
 export type SettingsDto = { spainDate: string };
 
 export type ReserveDto = { id: string; name: string; currency: 'BRL' | 'EUR'; goalId: string | null; balance: string };
-export type ReserveMoveDto = { id: string; date: string; kind: 'DEPOSIT' | 'WITHDRAW'; amount: string; note: string | null; accountId?: string | null };
+export type ReserveMoveKind = 'DEPOSIT' | 'WITHDRAW' | 'FX_BUY';
+/** `pairedMoveId`: an euro buy paid from the BRL reserve ↔ its withdrawal there. */
+export type ReserveMoveDto = {
+  id: string; date: string; kind: ReserveMoveKind; amount: string; note: string | null; accountId?: string | null;
+  brlAmount?: string | null; rate?: string | null; pairedMoveId?: string | null;
+};
+export type FxBuyDto = {
+  id: string; reserveId: string; date: string; eurAmount: string; brlAmount: string | null; rate: string | null;
+  source: 'BRL_RESERVE' | 'EXTERNAL'; fromReserveId: string | null; accountId: string | null; note: string | null;
+};
+export type FxSummaryDto = {
+  reserveId: string | null; eurBalance: string; brlPaid: string; avgRate: string | null; todayRate: string | null;
+  valueBrl: string | null; gainBrl: string | null; gainPct: number | null; stale: boolean; buys: FxBuyDto[];
+};
 export type Milestone = { pct: number } | null;
 
 export type AccountType = 'CHECKING' | 'SAVINGS' | 'CASH' | 'INVESTMENT' | 'OTHER';
@@ -52,7 +67,7 @@ export type TxKind = CategoryKind | 'RESERVE';
 export type TransactionDto = {
   id: string; accountId: string | null; accountName: string | null; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
   kind: TxKind | 'CARD_PAYMENT'; amount: string; date: string; description: string; note: string | null;
-  reserveMoveId: string | null; reserveKind: 'DEPOSIT' | 'WITHDRAW' | null;
+  reserveMoveId: string | null; reserveKind: ReserveMoveKind | null;
   cardId?: string | null; cardName?: string | null; invoiceMonth?: string | null;
 };
 export type CardDto = {

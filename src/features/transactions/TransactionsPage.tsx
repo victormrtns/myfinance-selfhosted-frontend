@@ -20,7 +20,7 @@ export default function TransactionsPage() {
   const txs = useTransactions(month);
   const accounts = useAccounts();
   const categories = useCategories();
-  const spain = useReserves().data?.[0];
+  const spain = useReserves().data?.find((r) => r.currency === 'BRL');
   const [modal, setModal] = useState<{ tx?: TransactionDto } | null>(null);
   const hasAccount = !!accounts.data?.some((a) => !a.archived);
   const undoPayment = useUndoPayment();

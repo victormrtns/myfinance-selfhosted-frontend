@@ -12,7 +12,9 @@ export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveNa
   const onCard = !!t.cardId && !payment;
   const sign = t.kind === 'INCOME' ? '+' : t.kind === 'EXPENSE' || payment ? '−' : '';
   const title = payment ? join('Pagamento da fatura', t.cardName) : t.description;
-  const subtitle = reserve
+  const subtitle = reserve && t.reserveKind === 'FX_BUY'
+    ? join('Euros', t.accountName)
+    : reserve
     ? join(`${t.description === reserveName ? '' : `${reserveName} · `}${t.reserveKind === 'WITHDRAW' ? 'retirada' : 'depósito'}`, t.accountName)
     : payment
       ? join(t.accountName, 'toque para desfazer')

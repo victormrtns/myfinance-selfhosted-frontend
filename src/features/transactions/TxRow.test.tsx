@@ -32,4 +32,10 @@ describe('TxRow', () => {
     expect(t).toContain('Pagamento da fatura · Visa');
     expect(t).toContain('Nubank');
   });
+  it('euro buy paid from an account is labelled as euros, not a Spain deposit', () => {
+    const t = text({ ...base, kind: 'RESERVE', amount: '6150.00', description: 'Compra de euro', reserveMoveId: 'm', reserveKind: 'FX_BUY', categoryName: null });
+    expect(t).toContain('Compra de euro');
+    expect(t).toContain('Euros · Nubank');
+    expect(t).not.toContain('depósito');
+  });
 });

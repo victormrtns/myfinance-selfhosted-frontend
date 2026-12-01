@@ -1,4 +1,5 @@
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const eur = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'EUR' });
 const brlWhole = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 /** The API sends money as "1234.50"; numbers are accepted for derived values (goal pace). */
@@ -25,3 +26,12 @@ export function parseMoneyInput(s: string): string | null {
   const n = Number(normalized);
   return n > 0 ? n.toFixed(2) : null;
 }
+
+/** "1234.5" → "€ 1.234,50" (pt-BR digits, symbol first like R$). */
+export const formatEUR = (v: string | number) => eur.format(Number(v)).replace(/^(-?)\s*([\d.,]+)\s*€$/, '$1€ $2');
+
+/** Gains with an explicit sign: "+R$ 300,00", "−R$ 12,50", "R$ 0,00". */
+export const formatSignedBRL = (v: string | number) => {
+  const n = Number(v);
+  return `${n > 0 ? '+' : n < 0 ? '−' : ''}${brl.format(Math.abs(n))}`;
+};
