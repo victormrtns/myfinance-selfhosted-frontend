@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, Plus } from 'lucide-react';
+import { Award, ChevronRight, Flame, Plus } from 'lucide-react';
 import { BrandCard, Button, Card, ErrorState, Skeleton } from '../../components/ui';
 import type { GoalDto, GoalKind } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
@@ -9,6 +9,8 @@ import { StreakCalendar } from '../diet/StreakCalendar';
 import { DebtsCard } from '../cards/DebtsCard';
 import { formatNum } from '../body/format';
 import { useGoals, useSettings } from '../goals/api';
+import { useAchievements } from '../achievements/api';
+import { unlockedCount } from '../achievements/logic';
 import { EntryModal } from '../goals/EntryModal';
 import { GoalCard } from '../goals/GoalCard';
 import { GoalFormModal } from '../goals/GoalFormModal';
@@ -33,6 +35,22 @@ function DietCard({ today }: { today: string }) {
             <StreakCalendar days={streak.data.days} compact />
           </>
         ) : <Skeleton className="h-24" />}
+      </Card>
+    </Link>
+  );
+}
+
+function MedalsCard() {
+  const { data } = useAchievements();
+  return (
+    <Link to="/medalhas" className="block">
+      <Card interactive className="flex items-center gap-3">
+        <Award className="h-8 w-8 shrink-0 text-gold" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-content-secondary">Medalhas</p>
+          <p className="font-rounded text-xl font-bold">{data ? `${unlockedCount(data)} de ${data.length}` : '…'}</p>
+        </div>
+        <ChevronRight className="h-5 w-5 text-content-tertiary" aria-hidden />
       </Card>
     </Link>
   );
@@ -73,6 +91,8 @@ export default function PanelPage() {
       ) : card(byKind('SPAIN_RESERVE'))}
 
       <DietCard today={today} />
+
+      <MedalsCard />
 
       <DebtsCard />
 

@@ -15,6 +15,7 @@ const ReservesPage = lazy(() => import('./features/reserves/ReservesPage'));
 const DietPage = lazy(() => import('./features/diet/DietPage'));
 const BodyPage = lazy(() => import('./features/body/BodyPage'));
 const TrainingPage = lazy(() => import('./features/training/TrainingPage'));
+const AchievementsPage = lazy(() => import('./features/achievements/AchievementsPage'));
 const BoardPage = lazy(() => import('./features/board/BoardPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
 const InvoicePage = lazy(() => import('./features/cards/InvoicePage'));
@@ -46,6 +47,7 @@ export default function App() {
                     <Route path="/dieta" element={<DietPage />} />
                     <Route path="/corpo" element={<BodyPage />} />
                     <Route path="/treinos" element={<TrainingPage />} />
+                    <Route path="/medalhas" element={<AchievementsPage />} />
                     <Route path="/board" element={<BoardPage />} />
                     <Route path="/config" element={<SettingsPage />} />
                   </Route>
