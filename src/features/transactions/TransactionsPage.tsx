@@ -3,12 +3,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { Card, EmptyState, ErrorState, IconButton, SegmentedControl, Skeleton } from '../../components/ui';
 import { BudgetView } from '../budget/BudgetView';
-import type { TransactionDto } from '../../api/types';
+import type { RecurrenceFrequency, TransactionDto } from '../../api/types';
 import { CardsSection } from '../cards/CardsSection';
 import { useUndoPayment } from '../cards/api';
 import { formatDayLabel, todayLocal } from '../../lib/dates';
 import { useReserves } from '../reserves/api';
 import { AccountsSection } from './AccountsSection';
+import { RecurrencesSection } from './RecurrencesSection';
 import { Summary } from './Summary';
 import { TxModal } from './TxModal';
 import { TxRow } from './TxRow';
@@ -23,7 +24,7 @@ export default function TransactionsPage() {
   const accounts = useAccounts();
   const categories = useCategories();
   const spain = useReserves().data?.find((r) => r.currency === 'BRL');
-  const [modal, setModal] = useState<{ tx?: TransactionDto } | null>(null);
+  const [modal, setModal] = useState<{ tx?: TransactionDto; repeat?: RecurrenceFrequency } | null>(null);
   const hasAccount = !!accounts.data?.some((a) => !a.archived);
   const undoPayment = useUndoPayment();
   const open = (t: TransactionDto) => (t.kind === 'CARD_PAYMENT' ? undoPayment(t) : setModal({ tx: t }));
@@ -60,6 +61,7 @@ export default function TransactionsPage() {
         ))}
       </Card>
 
+      {hasAccount && <RecurrencesSection onNew={() => setModal({ repeat: 'MONTHLY' })} />}
       {accounts.data && <AccountsSection accounts={accounts.data} />}
       <CardsSection />
       </>}
@@ -72,7 +74,7 @@ export default function TransactionsPage() {
       )}
 
       {modal && (
-        <TxModal tx={modal.tx} accounts={accounts.data ?? []} categories={categories.data ?? []} reserveId={spain?.id} onClose={() => setModal(null)} />
+        <TxModal tx={modal.tx} accounts={accounts.data ?? []} categories={categories.data ?? []} reserveId={spain?.id} repeat={modal.repeat} onClose={() => setModal(null)} />
       )}
     </div>
   );

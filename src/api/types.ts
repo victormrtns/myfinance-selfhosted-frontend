@@ -71,6 +71,16 @@ export type TransactionDto = {
   cardId?: string | null; cardName?: string | null; invoiceMonth?: string | null;
   /** TRANSFER only: destination (accountId = origin). */
   toAccountId?: string | null; toAccountName?: string | null;
+  /** Card purchase in installments: one row per invoice, "3/10". */
+  installmentGroupId?: string | null; installmentNumber?: number | null; installmentCount?: number | null;
+  /** Posted by a recurrence (null once the rule is deleted). */
+  recurrenceId?: string | null;
+};
+export type RecurrenceFrequency = 'MONTHLY' | 'WEEKLY';
+export type RecurrenceDto = {
+  id: string; accountId: string | null; cardId: string | null; accountName: string; categoryId: string | null; categoryName: string | null; categoryColor: string | null;
+  kind: 'INCOME' | 'EXPENSE'; amount: string; description: string; note: string | null; frequency: RecurrenceFrequency;
+  startDate: string; endDate: string | null; nextDate: string | null; paused: boolean;
 };
 export type CardDto = {
   id: string; name: string; closingDay: number; dueDay: number; limit: string | null; initialDebt: string;

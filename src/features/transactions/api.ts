@@ -1,15 +1,15 @@
 import { useCallback } from 'react';
 import { keepPreviousData, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, apiFetch } from '../../api/client';
-import type { AccountDto, AccountType, CategoryDto, CategoryKind, Milestone, SummaryDto, TransactionDto } from '../../api/types';
+import type { AccountDto, AccountType, CategoryDto, CategoryKind, Milestone, RecurrenceDto, SummaryDto, TransactionDto } from '../../api/types';
 import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
-import { celebrate, type TxBody } from './logic';
+import { celebrate, type RecurrenceBody, type TxBody } from './logic';
 
 /** Any money write can move balances, the month summary and budget, the Spain reserve and its goal, and card debts/invoices. */
 export const useInvalidateMoney = () => {
   const qc = useQueryClient();
-  return () => Promise.all(['accounts', 'transactions', 'summary', 'budget', 'reserves', 'goals', 'cards', 'debts', 'invoices'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
+  return () => Promise.all(['accounts', 'transactions', 'summary', 'budget', 'reserves', 'goals', 'cards', 'debts', 'invoices', 'recurrences'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 };
 
 /** Business-rule errors (409/422) carry a message for the user; anything else gets the fallback. */
@@ -50,3 +50,9 @@ const useCategoryMutation = <V, R>(fn: (v: V) => Promise<R>) => {
 };
 export const useCreateCategory = () => useCategoryMutation((b: { name: string; kind: CategoryKind; color?: string }) => apiFetch<CategoryDto>('/categories', { method: 'POST', body: b }));
 export const useUpdateCategory = () => useCategoryMutation(({ id, ...b }: { id: string; name?: string; color?: string; archived?: boolean }) => apiFetch<CategoryDto>(`/categories/${id}`, { method: 'PATCH', body: b }));
+
+export const useRecurrences = () => useQuery({ queryKey: ['recurrences'], queryFn: () => apiFetch<RecurrenceDto[]>('/recurrences') });
+// Creating/resuming posts what is already due, so they touch the money keys too.
+export const useCreateRecurrence = () => useMoneyMutation((b: RecurrenceBody) => apiFetch<RecurrenceDto>('/recurrences', { method: 'POST', body: b }));
+export const useUpdateRecurrence = () => useMoneyMutation(({ id, ...b }: { id: string; paused?: boolean }) => apiFetch<RecurrenceDto>(`/recurrences/${id}`, { method: 'PATCH', body: b }));
+export const useDeleteRecurrence = () => useMoneyMutation((id: string) => apiFetch<void>(`/recurrences/${id}`, { method: 'DELETE' }));

@@ -1,6 +1,7 @@
 import { ArrowLeftRight, CreditCard, PiggyBank, Receipt } from 'lucide-react';
 import type { TransactionDto } from '../../api/types';
 import { formatBRL } from '../../lib/money';
+import { txTitle } from './logic';
 
 /** Where the money came from/went: the card for card rows, else the account (null-safe for old/odd rows). */
 export const sourceLabel = (t: TransactionDto) => t.cardName ?? t.accountName ?? '';
@@ -12,7 +13,7 @@ export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveNa
   const transfer = t.kind === 'TRANSFER';
   const onCard = !!t.cardId && !payment;
   const sign = t.kind === 'INCOME' ? '+' : t.kind === 'EXPENSE' || payment ? '−' : '';
-  const title = payment ? join('Pagamento da fatura', t.cardName) : transfer && t.description !== 'Transferência' ? join('Transferência', t.description) : t.description;
+  const title = payment ? join('Pagamento da fatura', t.cardName) : transfer && t.description !== 'Transferência' ? join('Transferência', t.description) : txTitle(t);
   const subtitle = transfer
     ? `${t.accountName ?? ''} → ${t.toAccountName ?? ''}`
     : reserve && t.reserveKind === 'FX_BUY'

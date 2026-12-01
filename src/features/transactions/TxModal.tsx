@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
 import { Button, Field, Input, Modal, SegmentedControl, Select, useConfirm, DatePicker } from '../../components/ui';
-import type { AccountDto, CategoryDto, TransactionDto, TxKind } from '../../api/types';
+import type { AccountDto, CategoryDto, RecurrenceFrequency, TransactionDto, TxKind } from '../../api/types';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL, parseMoneyInput } from '../../lib/money';
 import { formatDay } from '../body/format';
-import { apiMessage, useCelebrate, useCreateTx, useDeleteTx, useUpdateTx } from './api';
-import { buildTxBody, categoriesFor, monthTitle, type TxForm } from './logic';
+import { apiMessage, useCelebrate, useCreateRecurrence, useCreateTx, useDeleteTx, useUpdateTx } from './api';
+import { buildTxBody, categoriesFor, monthTitle, splitInstallments, toRecurrenceBody, type TxForm } from './logic';
 import { useCards } from '../cards/api';
 import { invoiceMonthFor, toMoneyInput } from '../cards/logic';
 
@@ -14,10 +14,14 @@ const KINDS: { value: TxKind; label: string }[] = [
   { value: 'EXPENSE', label: 'Despesa' }, { value: 'INCOME', label: 'Receita' }, { value: 'RESERVE', label: 'Reserva' }, { value: 'TRANSFER', label: 'Transferir' },
 ];
 
-type Props = { tx?: TransactionDto; accounts: AccountDto[]; categories: CategoryDto[]; reserveId?: string; onClose(): void };
+const INSTALLMENTS = Array.from({ length: 24 }, (_, i) => i + 1);
 
-export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props) {
+/** `repeat`: open as a new recurrence (Recorrentes → Nova). */
+type Props = { tx?: TransactionDto; accounts: AccountDto[]; categories: CategoryDto[]; reserveId?: string; repeat?: RecurrenceFrequency; onClose(): void };
+
+export function TxModal({ tx, accounts, categories, reserveId, repeat, onClose }: Props) {
   const create = useCreateTx();
+  const createRule = useCreateRecurrence();
   const update = useUpdateTx();
   const del = useDeleteTx();
   const celebrate = useCelebrate();
@@ -29,6 +33,7 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
     accountId: tx?.accountId ?? usable[0]?.id ?? '', categoryId: tx?.categoryId ?? '', date: tx?.date ?? todayLocal(), description: tx?.description ?? '',
     payWith: tx?.cardId ? 'CARD' : 'ACCOUNT', cardId: tx?.cardId ?? '',
     toAccountId: tx?.toAccountId ?? usable.find((a) => a.id !== (tx?.accountId ?? usable[0]?.id))?.id ?? '',
+    installments: 1, repeat: repeat ?? 'NONE',
   }));
   const set = (patch: Partial<TxForm>) => setF((prev) => ({ ...prev, ...patch }));
   // Cards load after the modal opens: fall back to the first one instead of an empty pick.
@@ -37,9 +42,20 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
   const transfer = form.kind === 'TRANSFER';
   const onCard = (form.kind === 'INCOME' || form.kind === 'EXPENSE') && form.payWith === 'CARD';
   const card = onCard ? cards.find((c) => c.id === form.cardId) : undefined;
-  const pending = create.isPending || update.isPending || del.isPending;
-  const error = apiMessage(create.error ?? update.error ?? del.error, 'Não deu para salvar. Tente de novo.');
-  const remove = async () => { if (tx && await confirm({ title: tx.kind === 'TRANSFER' ? 'Apagar esta transferência?' : 'Apagar este lançamento?', confirmLabel: 'Apagar', tone: 'danger' })) del.mutate(tx.id, { onSuccess: onClose }); };
+  const installment = !!tx?.installmentGroupId;
+  const canSplit = !tx && onCard && form.kind === 'EXPENSE' && form.repeat === 'NONE';
+  const canRepeat = !tx && (form.kind === 'INCOME' || form.kind === 'EXPENSE') && (form.installments ?? 1) === 1;
+  const repeating = canRepeat && form.repeat !== 'NONE';
+  const parts = canSplit && (form.installments ?? 1) > 1 && 'body' in built ? splitInstallments(built.body.amount, form.installments!) : null;
+  const pending = create.isPending || createRule.isPending || update.isPending || del.isPending;
+  const error = apiMessage(create.error ?? createRule.error ?? update.error ?? del.error, 'Não deu para salvar. Tente de novo.');
+  const remove = async () => {
+    if (!tx) return;
+    const ok = await confirm(installment
+      ? { title: `Apagar as parcelas futuras de ${tx.description}?`, message: 'Saem as parcelas das faturas ainda abertas. As de faturas já fechadas ficam.', confirmLabel: 'Apagar futuras', tone: 'danger' }
+      : { title: tx.kind === 'TRANSFER' ? 'Apagar esta transferência?' : 'Apagar este lançamento?', confirmLabel: 'Apagar', tone: 'danger' });
+    if (ok) del.mutate(tx.id, { onSuccess: onClose });
+  };
 
   if (tx?.kind === 'RESERVE') {
     return (
@@ -63,14 +79,16 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
     } else if (tx) {
       const { kind, amount, accountId, cardId, date, description, categoryId } = built.body;
       update.mutate({ id: tx.id, kind, amount, accountId, cardId, date, description, categoryId }, { onSuccess: onClose });
+    } else if (repeating) {
+      createRule.mutate(toRecurrenceBody(built.body, form.repeat as RecurrenceFrequency), { onSuccess: onClose });
     } else {
-      create.mutate(built.body, { onSuccess: (res) => { celebrate(res); onClose(); } });
+      create.mutate({ ...built.body, ...(!canSplit && { installments: undefined }) }, { onSuccess: (res) => { celebrate(res); onClose(); } });
     }
   };
   const cats = categoriesFor(categories, f.kind);
 
   return (
-    <Modal isOpen onClose={onClose} title={tx?.kind === 'TRANSFER' ? 'Editar transferência' : tx ? 'Editar lançamento' : 'Novo lançamento'} dismissible={!pending}>
+    <Modal isOpen onClose={onClose} title={tx?.kind === 'TRANSFER' ? 'Editar transferência' : installment ? `Editar parcela ${tx!.installmentNumber}/${tx!.installmentCount}` : tx ? 'Editar lançamento' : repeat ? 'Nova recorrência' : 'Novo lançamento'} dismissible={!pending}>
       <form className="space-y-4" onSubmit={submit}>
         <SegmentedControl label="Tipo" fullWidth value={f.kind} onChange={(kind) => set({ kind, categoryId: '' })}
           options={tx?.kind === 'TRANSFER' ? KINDS.filter((k) => k.value === 'TRANSFER') : tx ? KINDS.filter((k) => k.value === 'INCOME' || k.value === 'EXPENSE') : KINDS} />
@@ -105,6 +123,16 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
               options={usable.map((a) => ({ value: a.id, label: a.name }))} />
           </Field>
         )}
+        {canSplit && (
+          <Field label="Parcelas" hint={parts ? `${parts.length}x de R$ ${parts[parts.length - 1].replace('.', ',')}${parts[0] !== parts[1] ? ` (1ª de R$ ${parts[0].replace('.', ',')})` : ''}, uma por fatura` : undefined}>
+            <Select value={String(form.installments ?? 1)} onChange={(v) => set({ installments: Number(v) })}
+              options={INSTALLMENTS.map((n) => ({ value: String(n), label: n === 1 ? 'À vista' : `${n}x` }))} />
+          </Field>
+        )}
+        {canRepeat && (
+          <SegmentedControl label="Repetir" size="sm" fullWidth value={form.repeat ?? 'NONE'} onChange={(r) => set({ repeat: r })}
+            options={[{ value: 'NONE', label: 'Não' }, { value: 'MONTHLY', label: 'Todo mês' }, { value: 'WEEKLY', label: 'Toda semana' }]} />
+        )}
         {(f.kind === 'INCOME' || f.kind === 'EXPENSE') && (
           <Field label="Categoria">
             <Select value={f.categoryId} onChange={(categoryId) => set({ categoryId })} placeholder="Sem categoria"
@@ -116,7 +144,8 @@ export function TxModal({ tx, accounts, categories, reserveId, onClose }: Props)
             onChange={(e) => set({ description: e.target.value })} />
         </Field>
         {error && <p role="alert" className="text-sm text-negative">{error}</p>}
-        <Button type="submit" fullWidth isLoading={create.isPending || update.isPending} disabled={!('body' in built) || del.isPending}>Salvar</Button>
+        {repeating && <p className="text-xs text-content-secondary">A partir de {formatDay(form.date)}, {form.repeat === 'MONTHLY' ? 'todo mês' : 'toda semana'}. Os lançamentos aparecem sozinhos no dia.</p>}
+        <Button type="submit" fullWidth isLoading={create.isPending || createRule.isPending || update.isPending} disabled={!('body' in built) || del.isPending}>Salvar</Button>
         {tx && <Button variant="ghost" icon={Trash2} fullWidth isLoading={del.isPending} onClick={remove}>Apagar</Button>}
       </form>
     </Modal>
