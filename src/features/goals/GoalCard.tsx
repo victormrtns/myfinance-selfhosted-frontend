@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useBtcSummary } from '../bitcoin/api';
+import { formatSats } from '../bitcoin/logic';
+import { formatBRL } from '../../lib/money';
 import { Button, Card } from '../../components/ui';
 import type { GoalDto, GoalKind } from '../../api/types';
 import { formatDay } from '../body/format';
 import { STATUS_LABEL, formatGoalValue, paceText } from './format';
 
-const LINK: Partial<Record<GoalKind, string>> = { SPAIN_RESERVE: '/reservas', WEIGHT: '/corpo' };
-/** Their source modules land in sprints 3 and 4; the API reports 0 until then. */
-const PENDING: GoalKind[] = ['BTC_SATS', 'TRAINING_JIU', 'TRAINING_GYM'];
+const LINK: Partial<Record<GoalKind, string>> = { SPAIN_RESERVE: '/reservas', WEIGHT: '/corpo', BTC_SATS: '/reservas/bitcoin' };
+/** Their source module lands in sprint 4; the API reports 0 until then. */
+const PENDING: GoalKind[] = ['TRAINING_JIU', 'TRAINING_GYM'];
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 
 function Bar({ goal, dark }: { goal: GoalDto; dark?: boolean }) {
@@ -16,6 +19,12 @@ function Bar({ goal, dark }: { goal: GoalDto; dark?: boolean }) {
       <div className={`h-2 rounded-full ${dark ? 'bg-gold' : 'bg-brand-fill'}`} style={{ width: `${pct}%` }} />
     </div>
   );
+}
+
+function BtcValue() {
+  const s = useBtcSummary().data;
+  if (!s?.valueBrl) return null;
+  return <p className="text-sm text-white/70">{formatBRL(s.valueBrl)}{s.stale ? ' · cotação desatualizada' : ''}</p>;
 }
 
 /** `compact`: the small side-by-side training cards ("12/150"). BTC renders on a dark card. */
@@ -47,9 +56,10 @@ export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; 
     <Card interactive={!!to} className={`h-full space-y-2 ${dark ? 'bg-gray-900 text-white' : ''}`}>
       <p className={`text-sm font-semibold ${muted}`}>{goal.title}</p>
       <p className="text-2xl font-bold">
-        {goal.current === null ? '—' : formatGoalValue(goal.current, goal.unit, true)}{' '}
+        {goal.current === null ? '—' : dark ? `${formatSats(goal.current)} sats` : formatGoalValue(goal.current, goal.unit, true)}{' '}
         <span className={`text-sm font-normal ${muted}`}>de {formatGoalValue(goal.target, goal.unit)}</span>
       </p>
+      {dark && <BtcValue />}
       <Bar goal={goal} dark={dark} />
       {statusLine}
       <p className={`text-xs ${dark ? 'text-white/50' : 'text-content-tertiary'}`}>

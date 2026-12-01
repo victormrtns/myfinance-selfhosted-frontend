@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowDownLeft, ArrowUpRight, Trash2 } from 'lucide-react';
 import { Button, Card, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Select, Skeleton, Textarea, useConfirm, DatePicker } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
@@ -53,7 +54,7 @@ function MoveModal({ reserveId, onClose }: { reserveId: string; onClose(): void 
   );
 }
 
-export default function ReservesPage() {
+function SpainReserve() {
   const reserves = useReserves();
   const spain = reserves.data?.[0];
   const moves = useMoves(spain?.id);
@@ -117,6 +118,21 @@ export default function ReservesPage() {
       </Card>
 
       {open && <MoveModal reserveId={spain.id} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
+const BitcoinPage = lazy(() => import('../bitcoin/BitcoinPage'));
+
+/** "Espanha | Bitcoin" tabs: /reservas and /reservas/bitcoin (keeps the bottom bar at its size). */
+export default function ReservesPage() {
+  const btc = useLocation().pathname.endsWith('/bitcoin');
+  const navigate = useNavigate();
+  return (
+    <div className="space-y-4">
+      <SegmentedControl label="Reserva" fullWidth value={btc ? 'btc' : 'spain'} onChange={(v) => navigate(v === 'btc' ? '/reservas/bitcoin' : '/reservas', { replace: true })}
+        options={[{ value: 'spain', label: 'Espanha' }, { value: 'btc', label: 'Bitcoin' }]} />
+      {btc ? <Suspense fallback={<Skeleton className="h-48" />}><BitcoinPage /></Suspense> : <SpainReserve />}
     </div>
   );
 }
