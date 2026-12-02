@@ -1,6 +1,7 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
 import type { CheckIn } from '../../api/types';
+import { TRAINING_PROGRESS_KEY } from '../training/api';
 import type { BodySummary, WeighIn, WeighInInput } from './types';
 
 export type CheckInInput = Omit<CheckIn, 'id'>;
@@ -11,6 +12,7 @@ const useInvalidate = () => {
     qc.invalidateQueries({ queryKey: ['body'] }),
     qc.invalidateQueries({ queryKey: ['diet'] }), // kcal target feeds the diet day and streak
     qc.invalidateQueries({ queryKey: ['goals'] }), // the WEIGHT goal reads the weight series
+    qc.invalidateQueries({ queryKey: TRAINING_PROGRESS_KEY }), // weight line and diet % of the training progress
   ]);
 };
 

@@ -1,10 +1,11 @@
 import { keepPreviousData, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../../api/client';
+import { TRAINING_PROGRESS_KEY } from '../training/api';
 import type { DietDay, DietStreak, FoodDto, LogEntry, Meal } from '../../api/types';
 
 const useInvalidateDiet = () => {
   const qc = useQueryClient();
-  return () => qc.invalidateQueries({ queryKey: ['diet'] });
+  return () => Promise.all([qc.invalidateQueries({ queryKey: ['diet'] }), qc.invalidateQueries({ queryKey: TRAINING_PROGRESS_KEY })]);
 };
 
 export const dietDayQuery = (date: string) => queryOptions({ queryKey: ['diet', 'day', date], queryFn: () => apiFetch<DietDay>(`/diet/days/${date}`) });

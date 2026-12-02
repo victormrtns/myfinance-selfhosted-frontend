@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { closesWeek, monthRange, todaySession, weekStart, weekStreakLabel } from './logic';
+import { closesWeek, dayMonth, diff, monthRange, signed, todaySession, toneOf, weekStart, weekStreakLabel } from './logic';
 
 const s = (date: string, type: 'JIU' | 'GYM') => ({ id: `${date}-${type}`, date, type, durationMin: null, note: null });
 
@@ -25,5 +25,16 @@ describe('training logic', () => {
   });
   it.each([['2026-11-30', '2026-11-30'], ['2026-12-06', '2026-11-30'], ['2027-01-01', '2026-12-28']])('week of %s starts on %s', (d, want) => {
     expect(weekStart(d)).toBe(want);
+  });
+  it.each<[number | null, string | null]>([[2, '+2'], [-1.1, '−1,1'], [0, '0'], [null, null]])('signed(%s) = %s', (n, want) => {
+    expect(signed(n)).toBe(want);
+  });
+  it.each<[number | null, boolean, string]>([[2, false, 'good'], [-2, false, 'bad'], [-0.5, true, 'good'], [0.5, true, 'bad'], [0, true, 'neutral'], [null, false, 'neutral']])(
+    'toneOf(%s, downIsGood=%s) = %s', (n, down, want) => { expect(toneOf(n, down)).toBe(want); });
+  it('diff and dayMonth', () => {
+    expect(diff(5, 3)).toBe(2);
+    expect(diff(80, null)).toBeNull();
+    expect(diff(-1.1, -1)).toBe(-0.1);
+    expect(dayMonth('2026-12-28')).toBe('28/12');
   });
 });

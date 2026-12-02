@@ -1,3 +1,4 @@
+import { formatNum } from '../body/format';
 import type { TrainingCounts, TrainingSession, TrainingType } from './api';
 
 export const WEEKLY_TARGET = 3;
@@ -23,3 +24,13 @@ export const weekStart = (day: string) => {
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d.toISOString().slice(0, 10);
 };
+
+/** "+2", "−1,1" (true minus), "0"; null → null. */
+export const signed = (n: number | null) => (n === null ? null : `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNum(Math.abs(n))}`);
+/** Tone of a change: up is good unless `downIsGood` (weight, fat). */
+export const toneOf = (n: number | null, downIsGood = false) =>
+  n === null || n === 0 ? 'neutral' : (n < 0) === downIsGood ? 'good' : 'bad';
+/** Difference this − prev; null when either side is missing. */
+export const diff = (a: number | null, b: number | null) => (a === null || b === null ? null : Math.round((a - b) * 100) / 100);
+/** "28/12" from "2026-12-28". */
+export const dayMonth = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;

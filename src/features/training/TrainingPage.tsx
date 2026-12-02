@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Dumbbell, Flame, Pencil, Swords, Trash2 } from 'lucide-react';
-import { Badge, Button, Card, DatePicker, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, Skeleton, Textarea, useConfirm } from '../../components/ui';
+import { Badge, Button, Card, DatePicker, EmptyState, ErrorState, Field, Input, Modal, SectionHeader, SegmentedControl, Skeleton, Textarea, useConfirm } from '../../components/ui';
 import { useConfetti } from '../../context/ConfettiContext';
 import { useToastContext } from '../../context/ToastContext';
 import { addDays, todayLocal } from '../../lib/dates';
@@ -8,6 +8,7 @@ import { formatDay } from '../body/format';
 import { monthLabel } from '../goals/format';
 import { apiMessage } from '../transactions/api';
 import { useAddTraining, useDeleteTraining, useTrainingSessions, useTrainingSummary, useUpdateTraining, type TrainingSession, type TrainingType } from './api';
+import { ProgressSection } from './ProgressSection';
 import { TYPE_LABEL, WEEKLY_TARGET, closesWeek, monthRange, todaySession, weekStart, weekStreakLabel } from './logic';
 
 const ICON: Record<TrainingType, typeof Dumbbell> = { JIU: Swords, GYM: Dumbbell };
@@ -77,6 +78,21 @@ export default function TrainingPage() {
   const { showConfetti } = useConfetti();
   const toast = useToastContext();
   const [editing, setEditing] = useState<TrainingSession | null>(null);
+  const [tab, setTab] = useState<'log' | 'progress'>('log');
+  const tabs = (
+    <SegmentedControl label="Seção" fullWidth value={tab} onChange={setTab}
+      options={[{ value: 'log', label: 'Registro' }, { value: 'progress', label: 'Progresso' }]} />
+  );
+
+  if (tab === 'progress') {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-bold">Treinos</h1>
+        {tabs}
+        <ProgressSection />
+      </div>
+    );
+  }
 
   if (summary.isError && !summary.data) {
     return <ErrorState title="Não deu para carregar os treinos" onRetry={() => summary.refetch()} retryLabel="Tentar de novo" />;
@@ -104,6 +120,7 @@ export default function TrainingPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Treinos</h1>
+      {tabs}
 
       <Field label="Dia do treino"><DatePicker value={day} max={today} label="Escolher o dia do treino" onChange={(v) => setDay(v || today)} /></Field>
 
