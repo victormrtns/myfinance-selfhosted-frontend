@@ -13,6 +13,8 @@ const ROUTES: [name: string, path: string][] = [
   ['dieta', '/dieta'],
   ['corpo', '/corpo'],
   ['relatorios', '/relatorios'],
+  ['relatorios-mes', '/relatorios?tab=mes'],
+  ['relatorios-metas', '/relatorios?tab=metas'],
   ['medalhas', '/medalhas'],
   ['ajustes', '/config'],
   ['board', '/board'],

@@ -1,15 +1,42 @@
 import { lazy, Suspense, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Card, EmptyState, ErrorState, IconButton, Skeleton } from '../../components/ui';
+import { Card, EmptyState, ErrorState, IconButton, SegmentedControl, Skeleton } from '../../components/ui';
 import { todayLocal } from '../../lib/dates';
 import { formatBRL } from '../../lib/money';
 import { monthTitle, shiftMonth } from '../transactions/logic';
 import { useMonthlyReport } from './api';
 
 const ReportsChart = lazy(() => import('./ReportsChart').then((m) => ({ default: m.ReportsChart })));
+const MonthClose = lazy(() => import('./MonthClose'));
+const GoalsReport = lazy(() => import('./GoalsReport'));
+const DietHistory = lazy(() => import('./DietHistory'));
 
-/** Monthly report: everything is computed by GET /reports/monthly (transfers, reserves and invoice payments stay out). */
+const TABS = [
+  { value: 'mes', label: 'Mês' },
+  { value: 'metas', label: 'Metas' },
+  { value: 'dieta', label: 'Dieta' },
+  { value: 'financas', label: 'Finanças' },
+] as const;
+type Tab = (typeof TABS)[number]['value'];
+
+/** /relatorios: tabs Mês (REL-01) | Metas (REL-02) | Dieta | Finanças, the tab in ?tab= so it survives reloads and links. */
 export default function ReportsPage() {
+  const [params, setParams] = useSearchParams();
+  const tab: Tab = TABS.find((t) => t.value === params.get('tab'))?.value ?? 'mes';
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Relatórios</h1>
+      <SegmentedControl options={[...TABS]} value={tab} onChange={(t) => setParams({ tab: t }, { replace: true })} label="Relatório" fullWidth />
+      <Suspense fallback={<Skeleton className="h-96" />}>
+        {tab === 'mes' ? <MonthClose /> : tab === 'metas' ? <GoalsReport /> : tab === 'dieta' ? <DietHistory /> : <FinanceReport />}
+      </Suspense>
+    </div>
+  );
+}
+
+/** FIN-09: everything is computed by GET /reports/monthly (transfers, reserves and invoice payments stay out). */
+function FinanceReport() {
   const [month, setMonth] = useState(todayLocal().slice(0, 7));
   const q = useMonthlyReport(month);
   const r = q.data;
@@ -21,7 +48,6 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Relatórios</h1>
       <div className="flex items-center justify-between rounded-2xl bg-surface-sunken p-1">
         <IconButton icon={ChevronLeft} label="Mês anterior" onClick={() => setMonth(shiftMonth(month, -1))} />
         <span className="font-semibold" aria-live="polite">{monthTitle(month)}</span>
