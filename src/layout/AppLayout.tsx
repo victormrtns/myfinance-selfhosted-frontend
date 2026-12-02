@@ -6,7 +6,7 @@ import { goalsQuery, settingsQuery } from '../features/goals/api';
 import { summaryQuery, transactionsQuery } from '../features/transactions/api';
 import { dietDayQuery, dietStreakQuery } from '../features/diet/api';
 import { bodySummaryQuery } from '../features/body/api';
-import { ArrowLeftRight, Award, Dumbbell, Flame, Home, Scale, KanbanSquare, MoreHorizontal, PiggyBank, Settings } from 'lucide-react';
+import { ArrowLeftRight, Award, ChartColumn, Dumbbell, Flame, Home, Scale, KanbanSquare, MoreHorizontal, PiggyBank, Settings } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NewMedalModal } from '../features/achievements/NewMedalModal';
 
@@ -20,6 +20,7 @@ const NAV: { to: string; label: string; short?: string; icon: typeof Home; more?
   { to: '/treinos', label: 'Treinos', icon: Dumbbell, more: true },
   { to: '/medalhas', label: 'Medalhas', icon: Award, more: true },
   { to: '/board', label: 'Board', icon: KanbanSquare, more: true },
+  { to: '/relatorios', label: 'Relatórios', icon: ChartColumn, more: true },
   { to: '/config', label: 'Ajustes', icon: Settings, more: true },
 ];
 

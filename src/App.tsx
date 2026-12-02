@@ -19,6 +19,7 @@ const AchievementsPage = lazy(() => import('./features/achievements/Achievements
 const BoardPage = lazy(() => import('./features/board/BoardPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
 const InvoicePage = lazy(() => import('./features/cards/InvoicePage'));
+const ReportsPage = lazy(() => import('./features/reports/ReportsPage'));
 
 function Private({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -51,6 +52,7 @@ export default function App() {
                     <Route path="/treinos" element={<TrainingPage />} />
                     <Route path="/medalhas" element={<AchievementsPage />} />
                     <Route path="/board" element={<BoardPage />} />
+                    <Route path="/relatorios" element={<ReportsPage />} />
                     <Route path="/config" element={<SettingsPage />} />
                   </Route>
                   <Route path="*" element={<Navigate to="/painel" replace />} />
