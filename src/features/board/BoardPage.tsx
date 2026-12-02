@@ -54,7 +54,7 @@ export default function BoardPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
+        <div className="min-w-[15rem] flex-1 space-y-1">{/* min width: on phones the title wraps above the controls instead of shrinking to one word per line */}
           <p className="text-xs font-semibold uppercase tracking-wide text-brand">
             {active ? `Sprint ${active.number} · ${sprintRange(active.startDate, active.endDate)}` : 'Sem sprint ativa'}
           </p>
