@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useCallback, useContext, useRef, useState } from 'react';
+import { createContext, InputHTMLAttributes, ReactNode, useCallback, useContext, useRef, useState } from 'react';
 import { Modal } from './Modal';
 import { Button } from './Button';
 import { Input } from './Field';
@@ -13,6 +13,8 @@ interface ConfirmOptions {
 interface PromptOptions extends Omit<ConfirmOptions, 'tone'> {
   defaultValue?: string;
   label?: string;
+  /** e.g. `{ type: 'password', inputMode: 'numeric' }` for a PIN. */
+  inputProps?: InputHTMLAttributes<HTMLInputElement>;
 }
 
 type Pending =
@@ -73,7 +75,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       >
         {pending?.kind === 'prompt' && (
           <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) close(true); }}>
-            <Input aria-label={pending.opts.label ?? pending.opts.title} value={text} onChange={(e) => setText(e.target.value)} />
+            <Input aria-label={pending.opts.label ?? pending.opts.title} value={text} onChange={(e) => setText(e.target.value)} {...pending.opts.inputProps} />
           </form>
         )}
       </Modal>

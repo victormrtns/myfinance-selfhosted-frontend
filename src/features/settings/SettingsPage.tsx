@@ -7,6 +7,7 @@ import { parseMargin } from '../diet/nutrition';
 import { GoalSettings } from '../goals/GoalSettings';
 import { useSaveSettings, useSettings } from '../goals/api';
 import { CategoriesSettings } from './CategoriesSettings';
+import { PrivacySettings } from './PrivacySettings';
 import { useCreateToken, useRevokeToken, useTokens } from './tokens-api';
 
 export default function SettingsPage() {
@@ -39,6 +40,8 @@ export default function SettingsPage() {
         <Button onClick={() => saveSpain.mutate(spainDate)} isLoading={saveSpain.isPending} disabled={!spainDate}>Salvar data</Button>
         {saveSpain.isSuccess && <p role="status" className="text-sm text-positive">Data salva.</p>}
       </Card>
+
+      <PrivacySettings />
 
       <GoalSettings />
 

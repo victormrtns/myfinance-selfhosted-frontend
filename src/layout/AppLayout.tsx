@@ -9,6 +9,8 @@ import { bodySummaryQuery } from '../features/body/api';
 import { ArrowLeftRight, Award, ChartColumn, Dumbbell, Flame, Home, Scale, KanbanSquare, MoreHorizontal, PiggyBank, Settings } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NewMedalModal } from '../features/achievements/NewMedalModal';
+import { PrivacyToggle } from '../features/privacy/PrivacyToggle';
+import { usePrivacyGuard } from '../features/privacy/api';
 
 // `more`: on phones these live behind "Mais" so the bottom bar keeps 6 readable slots.
 const NAV: { to: string; label: string; short?: string; icon: typeof Home; more?: boolean }[] = [
@@ -47,6 +49,7 @@ function usePrefetchMainTabs() {
 
 export default function AppLayout() {
   usePrefetchMainTabs();
+  usePrivacyGuard();
   const { pathname } = useLocation();
   const wide = pathname === '/board'; // the board needs room for five columns
   const [moreOpen, setMoreOpen] = useState(false);
@@ -56,9 +59,13 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen bg-surface md:flex">
       <nav aria-label="Navegação principal" className="hidden md:flex md:w-56 md:flex-col md:gap-1 md:border-r md:border-line md:p-4">
-        <div className="mb-6 flex items-center gap-2 px-2"><BrandMark className="h-8 w-8" /><span className="text-lg font-bold">MaiLaife</span></div>
+        <div className="mb-6 flex items-center gap-2 px-2"><BrandMark className="h-8 w-8" /><span className="text-lg font-bold">MaiLaife</span><PrivacyToggle className="ms-auto" /></div>
         {NAV.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={link}><Icon className="h-5 w-5" aria-hidden />{label}</NavLink>)}
       </nav>
+      <header className="flex items-center justify-between px-4 pt-[max(0.5rem,env(safe-area-inset-top))] md:hidden">
+        <div className="flex items-center gap-2"><BrandMark className="h-7 w-7" /><span className="font-bold">MaiLaife</span></div>
+        <PrivacyToggle />
+      </header>
       <main id="main-content" className={`mx-auto w-full ${wide ? 'max-w-7xl' : 'max-w-3xl'} min-w-0 flex-1 px-4 pb-28 pt-6 md:pb-10`}><Outlet /></main>
       <NewMedalModal />
       {moreOpen && (

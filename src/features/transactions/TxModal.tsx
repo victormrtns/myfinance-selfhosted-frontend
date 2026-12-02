@@ -124,7 +124,7 @@ export function TxModal({ tx, accounts, categories, reserveId, repeat, onClose }
           </Field>
         )}
         {canSplit && (
-          <Field label="Parcelas" hint={parts ? `${parts.length}x de R$ ${parts[parts.length - 1].replace('.', ',')}${parts[0] !== parts[1] ? ` (1ª de R$ ${parts[0].replace('.', ',')})` : ''}, uma por fatura` : undefined}>
+          <Field label="Parcelas" hint={parts ? `${parts.length}x de ${formatBRL(parts[parts.length - 1])}${parts[0] !== parts[1] ? ` (1ª de ${formatBRL(parts[0])})` : ''}, uma por fatura` : undefined}>
             <Select value={String(form.installments ?? 1)} onChange={(v) => set({ installments: Number(v) })}
               options={INSTALLMENTS.map((n) => ({ value: String(n), label: n === 1 ? 'À vista' : `${n}x` }))} />
           </Field>

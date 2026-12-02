@@ -7,6 +7,7 @@ import { ToastProvider } from './context/ToastContext';
 import { ConfettiProvider } from './context/ConfettiContext';
 import { DialogProvider } from './components/ui/Dialogs';
 import AppLayout from './layout/AppLayout';
+import { useHidden } from './lib/privacy';
 import LoginPage from './pages/LoginPage';
 
 const PanelPage = lazy(() => import('./features/panel/PanelPage'));
@@ -27,6 +28,7 @@ function Private({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useHidden(); // privacy mode: the formatters are read at render, so toggling re-renders the whole tree from here
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

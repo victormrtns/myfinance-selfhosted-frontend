@@ -1,6 +1,7 @@
 import type { GoalDto, GoalStatus } from '../../api/types';
 import type { Tone } from '../../components/ui';
 import { formatBRL } from '../../lib/money';
+import { mask } from '../../lib/privacy';
 
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
@@ -12,8 +13,15 @@ const utc = (day: string) => new Date(`${day}T00:00:00Z`);
 export const STATUS_LABEL: Record<GoalStatus, string> = { AHEAD: 'Adiantado', ON_TRACK: 'No ritmo', BEHIND: 'Atrasado' };
 export const STATUS_TONE: Record<GoalStatus, Tone> = { AHEAD: 'positive', ON_TRACK: 'positive', BEHIND: 'warning' };
 
+/** Goal units that are money or sats (hidden in privacy mode); "kg" and "treinos" are not. */
+const isMoneyUnit = (unit: string) => /^(sats?|btc|brl|r\$|eur|€|usd|us\$|\$)$/i.test(unit.trim());
+const amount = (v: number, unit: string) => {
+  const text = (unit === 'sats' ? nf0 : nf).format(v);
+  return `${isMoneyUnit(unit) ? mask(text) : text} ${unit}`;
+};
+
 /** `cents`: a balance ("R$ 1.234,56"); targets and paces stay whole. */
-export const formatGoalValue = (v: number, unit: string, cents = false) => (unit === 'BRL' ? formatBRL(v, { cents }) : `${(unit === 'sats' ? nf0 : nf).format(v)} ${unit}`);
+export const formatGoalValue = (v: number, unit: string, cents = false) => (unit === 'BRL' ? formatBRL(v, { cents }) : amount(v, unit));
 
 export function paceText(g: Pick<GoalDto, 'kind' | 'unit' | 'target' | 'startValue' | 'current' | 'monthlyPace'>, today: string): string {
   if (g.current === null) return 'registre a primeira consulta';
@@ -21,7 +29,7 @@ export function paceText(g: Pick<GoalDto, 'kind' | 'unit' | 'target' | 'startVal
   if (g.kind === 'WEIGHT') return `perca ~${nf1.format(g.monthlyPace)} kg este mês`;
   const month = monthName.format(utc(`${today.slice(0, 7)}-01`));
   if (g.unit === 'BRL') return `guarde ${formatBRL(g.monthlyPace, { cents: false })} em ${month}`;
-  return `${g.target < g.startValue ? '−' : '+'}${(g.unit === 'sats' ? nf0 : nf).format(g.monthlyPace)} ${g.unit} em ${month}`;
+  return `${g.target < g.startValue ? '−' : '+'}${amount(g.monthlyPace, g.unit)} em ${month}`;
 }
 
 export const monthLabel = (month: string) => {

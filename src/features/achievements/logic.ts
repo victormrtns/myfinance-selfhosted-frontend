@@ -1,4 +1,5 @@
 import type { Achievement, Tier } from './api';
+import { mask } from '../../lib/privacy';
 
 export const TIER_LABEL: Record<Tier, string> = { BRONZE: 'Bronze', PRATA: 'Prata', OURO: 'Ouro', LENDARIA: 'Lendária' };
 /** Medal face, ring and glyph colour per tier (design canvas, artboard Medalhas). */
@@ -34,7 +35,7 @@ export const progressPct = (p: Achievement['progress']) =>
   !p || p.target <= 0 ? 0 : Math.min(100, Math.max(0, (p.current / p.target) * 100));
 
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
-/** "2.500 de 10.000"; never shows more than the target. */
-export const progressLabel = (p: NonNullable<Achievement['progress']>) => `${nf.format(Math.min(p.current, p.target))} de ${nf.format(p.target)}`;
+/** "2.500 de 10.000"; never shows more than the target. Progress carries no unit and is often R$ or sats, so privacy mode hides all of it. */
+export const progressLabel = (p: NonNullable<Achievement['progress']>) => mask(`${nf.format(Math.min(p.current, p.target))} de ${nf.format(p.target)}`);
 
 export const unlockedOn = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });

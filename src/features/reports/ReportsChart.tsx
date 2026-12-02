@@ -1,10 +1,10 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatBRL } from '../../lib/money';
+import { formatBRL, formatCompact } from '../../lib/money';
+import { useHidden } from '../../lib/privacy';
 import type { ReportTotals } from './api';
 
 const short = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
 const label = (m: string) => short.format(new Date(`${m}-01T00:00:00Z`)).replace('.', '');
-const compact = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
 
 type Row = { month: string; income: number; expenses: number; balance: number };
 const Tip = ({ active, payload }: { active?: boolean; payload?: { payload: Row }[] }) => {
@@ -22,15 +22,16 @@ const Tip = ({ active, payload }: { active?: boolean; payload?: { payload: Row }
 
 /** Income and expense bars side by side for the 6 months ending at the chosen one. */
 export function ReportsChart({ evolution }: { evolution: ReportTotals[] }) {
+  const hidden = useHidden();
   const data: Row[] = evolution.map((e) => ({ month: e.month, income: Number(e.income), expenses: Number(e.expenses), balance: Number(e.balance) }));
   return (
     <figure aria-label="Receitas e despesas dos últimos 6 meses" className="space-y-2">
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ left: -8, right: 8, top: 8 }}>
+          <BarChart key={String(hidden)} data={data} margin={{ left: -8, right: 8, top: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--border))" vertical={false} />
             <XAxis dataKey="month" tickFormatter={label} fontSize={11} interval={0} tickLine={false} />
-            <YAxis fontSize={11} tickFormatter={(v: number) => compact.format(v)} width={44} />
+            <YAxis fontSize={11} tickFormatter={formatCompact} width={44} />
             <Tooltip content={<Tip />} cursor={{ fill: 'rgb(var(--border) / 0.3)' }} />
             <Bar dataKey="income" fill="rgb(var(--positive))" radius={[4, 4, 0, 0]} isAnimationActive={false} />
             <Bar dataKey="expenses" fill="rgb(var(--negative))" radius={[4, 4, 0, 0]} isAnimationActive={false} />

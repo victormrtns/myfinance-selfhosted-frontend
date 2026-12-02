@@ -1,3 +1,5 @@
+import { mask } from '../../lib/privacy';
+
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const hhmm = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
 
@@ -5,12 +7,12 @@ export const SATS_PER_BTC = 100_000_000;
 export const MILLION = 1_000_000;
 
 /** 1234567 → "1.234.567" */
-export const formatSats = (sats: number) => nf.format(sats);
+export const formatSats = (sats: number) => mask(nf.format(sats));
 
 /** Sats → "0,01234567" BTC, exact (no float division). */
 export function formatBtc(sats: number): string {
   const abs = Math.abs(Math.trunc(sats));
-  return `${sats < 0 ? '−' : ''}${nf.format(Math.floor(abs / SATS_PER_BTC))},${String(abs % SATS_PER_BTC).padStart(8, '0')}`;
+  return mask(`${sats < 0 ? '−' : ''}${nf.format(Math.floor(abs / SATS_PER_BTC))},${String(abs % SATS_PER_BTC).padStart(8, '0')}`);
 }
 
 /** "1.000.000", "1 000 000", "1000000" → 1000000; null unless a positive whole number. */
@@ -21,10 +23,10 @@ export function parseSatsInput(s: string): number | null {
   return n > 0 && n <= 2_100_000_000_000_000 ? n : null;
 }
 
-/** Live formatting while typing: keeps only digits and adds thousand separators. */
+/** Live formatting while typing: keeps only digits and adds thousand separators. Never masked: it is what the user is typing. */
 export const maskSatsInput = (s: string) => {
   const digits = s.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 16);
-  return digits ? formatSats(Number(digits)) : '';
+  return digits ? nf.format(Number(digits)) : '';
 };
 
 /** ISO timestamp → "14:05" in São Paulo. */
