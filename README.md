@@ -2,7 +2,7 @@
 
 App pessoal (um usuário) de metas de 2027, rumo à Espanha: reserva em reais e euros, bitcoin, finanças, treinos, dieta e corpo, com medalhas. PWA instalável no iPhone e no PC.
 
-Produção: https://mailaife.vercel.app · API: [myfinance-selfhosted-backend](https://github.com/victormrtns/myfinance-selfhosted-backend)
+API: [myfinance-selfhosted-backend](https://github.com/victormrtns/myfinance-selfhosted-backend)
 
 ## O que tem
 
