@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fechamento do mês</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a50f25}a:hover{color:#7a0b1b}
+.ml{--bg:#f6f6fb;--el:#ffffff;--sk:#ededf4;--c1:#14141b;--c2:#5b5b69;--c3:#6b6b78;--br:#a50f25;--brs:#fbe9eb;--bro:#7a0b1b;--brf:#a50f25;--gd:#f2b705;--po:#0c7745;--pos:#e7f8f0;--ne:#de1e11;--nes:#fdecea;--wa:#8f5305;--was:#f4eee6;--bd:#e1e1ea;--sp:#e6e6ee;--sh:0 6px 14px -4px #0000000f,0 1px 2px #00000008;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--c1);background:var(--bg)}
+.ml.dark{--bg:#0d0d12;--el:#17171f;--sk:#0a0a0e;--c1:#f5f5f7;--c2:#a7a7b4;--c3:#7f7f8d;--br:#f06e7d;--brs:#3c1218;--bro:#fa96a0;--brf:#c81e37;--po:#3ddc84;--pos:#0e2a1e;--ne:#ff5648;--nes:#2a1210;--wa:#fdb022;--was:#302818;--bd:#2c2c38;--sp:#262630;--sh:0 0 0 1px #2c2c3899}
+.ml h1,.ml h2,.ml h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.015em;margin:0}
+.card{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:16px}
+.tn{font-variant-numeric:tabular-nums}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.tab{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--c2);background:var(--el);box-shadow:inset 0 0 0 1px var(--bd)}
+.tab.on{background:var(--brf);color:#fff;box-shadow:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:16.5px;color:var(--c3);text-decoration:none;padding-top:10px}
+.ttl{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-0.015em}
+</style>
+</helmet>
+<div class="ml {{theme}}" style="position: relative; width: 390px; height: 1500px; overflow: hidden; box-sizing: border-box">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true"><g stroke="#f2b705" stroke-width="7" stroke-linecap="round"><line x1="22" y1="70" x2="10" y2="70"></line><line x1="32" y1="46" x2="23.5" y2="37.5"></line><line x1="56" y1="36" x2="56" y2="24"></line><line x1="80" y1="46" x2="88.5" y2="37.5"></line><line x1="90" y1="70" x2="102" y2="70"></line></g><path d="M30 70 A26 26 0 0 1 82 70 Z" fill="#f2b705"></path><rect x="8" y="76" width="96" height="10" rx="5" style="fill: var(--br)"></rect><rect x="24" y="92" width="64" height="8" rx="4" style="fill: var(--br)" opacity="0.45"></rect></svg>
+      <span style="font-weight: 700; font-size: 18px">MaiLaife</span>
+    </div>
+    <button class="ib" aria-label="Ocultar valores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </header>
+
+  <div style="padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="font-size: 24px; line-height: 32px">Relatórios</h1>
+    <nav style="display: flex; gap: 6px" aria-label="Relatórios">
+      <a class="tab on" href="Main.dc.html">Mês</a>
+      <a class="tab" href="Metas.dc.html">Metas</a>
+      <a class="tab" href="Dieta.dc.html">Dieta</a>
+      <a class="tab" href="Treino.dc.html">Treino</a>
+      <a class="tab" href="Financas.dc.html">Finanças</a>
+    </nav>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px">
+      <button class="ib" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <h2 style="font-size: 20px; line-height: 28px">Janeiro de 2027</h2>
+      <button class="ib" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">4 de 6 metas no ritmo</p>
+      <div style="display: flex; gap: 4px" aria-hidden="true">
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--po)"></span>
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--po)"></span>
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--po)"></span>
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--po)"></span>
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--wa)"></span>
+        <span style="width: 32px; height: 6px; border-radius: 9999px; background: var(--wa)"></span>
+      </div>
+      <span class="cap">Comparado com dezembro de 2026 · dados de exemplo</span>
+    </div>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl"><span style="width: 10px; height: 10px; border-radius: 9999px; background: var(--gd)"></span>Guardado</h3>
+        <span class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+R$ 400 vs dez</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <span class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em">R$ 3.200</span>
+        <span style="font-size: 14px; color: var(--c2)">de R$ 2.900 de mínimo</span>
+      </div>
+      <div style="position: relative; height: 18px">
+        <div style="position: absolute; left: 0; right: 0; top: 5px; height: 8px; border-radius: 9999px; background: var(--sk)"></div>
+        <div style="position: absolute; left: 0; width: 80%; top: 5px; height: 8px; border-radius: 9999px; background: var(--brf)"></div>
+        <div style="position: absolute; left: 72.5%; top: 0; width: 3px; height: 18px; border-radius: 2px; background: var(--gd); box-shadow: 0 0 0 1px var(--el)"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between" class="cap">
+        <span>110% do mínimo · você guardou 33% da renda</span>
+        <span>mínimo</span>
+      </div>
+    </section>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 4px">
+      <h3 class="ttl" style="margin-bottom: 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>Finanças</h3>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sp)">
+        <span style="font-size: 14px; color: var(--c2)">Receitas</span>
+        <div style="text-align: right"><div class="tn" style="font-weight: 700; font-size: 16px">R$ 9.800</div><div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+R$ 200 vs dez</div></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sp)">
+        <span style="font-size: 14px; color: var(--c2)">Despesas</span>
+        <div style="text-align: right"><div class="tn" style="font-weight: 700; font-size: 16px">R$ 6.120</div><div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">−R$ 340 vs dez · gastou menos</div></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0 0">
+        <span style="font-size: 14px; font-weight: 600">Saldo</span>
+        <div style="text-align: right"><div class="tn" style="font-weight: 700; font-size: 16px; color: var(--po)">+R$ 3.680</div><div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+R$ 540 vs dez</div></div>
+      </div>
+    </section>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 12px">
+      <h3 class="ttl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"></path><path d="m21 21-1-1"></path><path d="m3 3 1 1"></path><path d="m18 22 4-4"></path><path d="m2 6 4-4"></path><path d="m3 10 7-7"></path><path d="m14 21 7-7"></path></svg>Treinos</h3>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--c2)"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--brf)"></span>Jiu-jitsu</div>
+          <div class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 36px; font-weight: 700">9</div>
+          <div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+2 vs dez</div>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--c2)"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--gd)"></span>Academia</div>
+          <div class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 36px; font-weight: 700">6</div>
+          <div class="tn" style="font-size: 12px; font-weight: 600; color: var(--ne)">−1 vs dez</div>
+        </div>
+      </div>
+      <div style="display: flex; height: 8px; border-radius: 9999px; overflow: hidden; gap: 2px" aria-hidden="true">
+        <span style="width: 60%; background: var(--brf)"></span>
+        <span style="width: 40%; background: var(--gd)"></span>
+      </div>
+      <span class="cap">15 treinos · 1.080 minutos no mês</span>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <section class="card" style="display: flex; flex-direction: column; gap: 6px">
+        <h3 class="ttl" style="font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</h3>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="78% dos dias na dieta"><circle cx="22" cy="22" r="18" fill="none" style="stroke: var(--sk)" stroke-width="6"></circle><circle cx="22" cy="22" r="18" fill="none" style="stroke: var(--br)" stroke-width="6" stroke-linecap="round" stroke-dasharray="88.2 113.1" transform="rotate(-90 22 22)"></circle></svg>
+          <span class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">78%</span>
+        </div>
+        <span style="font-size: 13px; color: var(--c2)">dos dias na dieta</span>
+        <span class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+6 p.p. vs dez</span>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; gap: 6px">
+        <h3 class="ttl" style="font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</h3>
+        <span class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 44px; font-weight: 700">−1,4 kg</span>
+        <span class="tn" style="font-size: 13px; color: var(--c2)">88,6 kg em 31/01</span>
+        <span class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">−0,5 kg vs dez</span>
+      </section>
+    </div>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+        <h3 class="ttl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg>Bitcoin e euro</h3>
+        <span class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+R$ 4.380 vs dez</span>
+      </div>
+      <span class="tn" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 36px; font-weight: 700">R$ 22.110</span>
+      <span class="cap" style="margin-bottom: 4px">valor em reais na cotação de 31/01</span>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--sp)">
+        <div><div style="font-size: 14px; font-weight: 600">Bitcoin</div><div class="tn cap">0,0142 BTC · cotação +8,4% no mês</div></div>
+        <div style="text-align: right"><div class="tn" style="font-weight: 700">R$ 8.950</div><div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+0,0021 BTC</div></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0 0; border-top: 1px solid var(--sp)">
+        <div><div style="font-size: 14px; font-weight: 600">Reserva em euro</div><div class="tn cap">€ 1 = R$ 6,12 · −1,1% no mês</div></div>
+        <div style="text-align: right"><div class="tn" style="font-weight: 700">€ 2.150</div><div class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+€ 520</div></div>
+      </div>
+    </section>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>Medalhas do mês</h3>
+        <span style="font-size: 12px; font-weight: 600; color: var(--c2)">3 novas</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="width: 56px; height: 56px; border-radius: 9999px; background: #f2b705; box-shadow: inset 0 0 0 3px #a87c00; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #3a2a00">★</span>
+          <span style="font-size: 12px; line-height: 16px; color: var(--c2)">Mês fechado no ritmo do aporte</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="width: 56px; height: 56px; border-radius: 9999px; background: #d5d6d9; box-shadow: inset 0 0 0 3px #8e9096; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #2a2c31">9</span>
+          <span style="font-size: 12px; line-height: 16px; color: var(--c2)">9 treinos de jiu no mês</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="width: 56px; height: 56px; border-radius: 9999px; background: #c98a55; box-shadow: inset 0 0 0 3px #8a5224; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #2b1806">1º</span>
+          <span style="font-size: 12px; line-height: 16px; color: var(--c2)">Primeiro mês com 75% na dieta</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--el); border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Metas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Extrato</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path></svg>Reservas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</a>
+    <a class="nav" href="#" aria-current="page" style="color: var(--br); font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.dark ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dieta ao longo do tempo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a50f25}a:hover{color:#7a0b1b}
+.ml{--bg:#f6f6fb;--el:#ffffff;--sk:#ededf4;--c1:#14141b;--c2:#5b5b69;--c3:#6b6b78;--br:#a50f25;--brs:#fbe9eb;--bro:#7a0b1b;--brf:#a50f25;--gd:#f2b705;--po:#0c7745;--pos:#e7f8f0;--ne:#de1e11;--nes:#fdecea;--wa:#8f5305;--was:#f4eee6;--bd:#e1e1ea;--sp:#e6e6ee;--sh:0 6px 14px -4px #0000000f,0 1px 2px #00000008;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--c1);background:var(--bg)}
+.ml h1,.ml h2,.ml h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.015em;margin:0}
+.card{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tn{font-variant-numeric:tabular-nums}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.tab{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--c2);background:var(--el);box-shadow:inset 0 0 0 1px var(--bd)}
+.tab.on{background:var(--brf);color:#fff;box-shadow:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:16.5px;color:var(--c3);text-decoration:none;padding-top:10px}
+.ttl{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-0.015em}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--sk)}
+.seg button{height:36px;border:0;border-radius:8px;background:transparent;font:500 14px Inter,sans-serif;color:var(--c2)}
+.seg button.on{background:var(--el);color:var(--c1);font-weight:600;box-shadow:0 1px 2px 0 #0000000d}
+.lg{display:flex;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--c3);text-align:right;padding:0 0 8px}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:10px 0;border-top:1px solid var(--sp);font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div class="ml" style="position: relative; width: 390px; height: 1440px; overflow: hidden; box-sizing: border-box">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true"><g stroke="#f2b705" stroke-width="7" stroke-linecap="round"><line x1="22" y1="70" x2="10" y2="70"></line><line x1="32" y1="46" x2="23.5" y2="37.5"></line><line x1="56" y1="36" x2="56" y2="24"></line><line x1="80" y1="46" x2="88.5" y2="37.5"></line><line x1="90" y1="70" x2="102" y2="70"></line></g><path d="M30 70 A26 26 0 0 1 82 70 Z" fill="#f2b705"></path><rect x="8" y="76" width="96" height="10" rx="5" fill="#a50f25"></rect><rect x="24" y="92" width="64" height="8" rx="4" fill="#a50f25" opacity="0.45"></rect></svg>
+      <span style="font-weight: 700; font-size: 18px">MaiLaife</span>
+    </div>
+    <button class="ib" aria-label="Ocultar valores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </header>
+
+  <div style="padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="font-size: 24px; line-height: 32px">Relatórios</h1>
+    <nav style="display: flex; gap: 6px" aria-label="Relatórios">
+      <a class="tab" href="Main.dc.html">Mês</a>
+      <a class="tab" href="Metas.dc.html">Metas</a>
+      <a class="tab on" href="Dieta.dc.html">Dieta</a>
+      <a class="tab" href="Treino.dc.html">Treino</a>
+      <a class="tab" href="Financas.dc.html">Finanças</a>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
+      <h2 style="font-size: 20px; line-height: 28px">Dieta ao longo do tempo</h2>
+      <div class="seg" role="group" aria-label="Período">
+        <button class="on" aria-pressed="true">12 semanas</button>
+        <button aria-pressed="false">6 meses</button>
+        <button aria-pressed="false">2027</button>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--c2)">De 4 de maio a 26 de julho: média de <b class="tn" style="color: var(--c1)">2.194 kcal</b> por dia (alvo 2.200) e <b class="tn" style="color: var(--c1)">160 g</b> de proteína (alvo 170).</p>
+      <span class="cap">dados de exemplo</span>
+    </div>
+
+    <section class="card">
+      <h3 class="ttl">Calorias por semana</h3>
+      <svg width="326" height="174" viewBox="0 0 326 174" role="img" aria-label="Média diária de calorias em 12 semanas, entre 2.010 e 2.420 kcal, contra o alvo de 2.200" style="display: block; font-family: Inter, sans-serif; font-size: 10px">
+        <g style="stroke: var(--sp)" stroke-width="1"><line x1="34" y1="150" x2="318" y2="150"></line><line x1="34" y1="100" x2="318" y2="100"></line><line x1="34" y1="50" x2="318" y2="50"></line></g>
+        <g style="fill: var(--c3)" text-anchor="end"><text x="29" y="153">0</text><text x="29" y="103">1 mil</text><text x="29" y="53">2 mil</text></g>
+        <g style="fill: var(--brf)">
+          <rect x="38.3" y="32.5" width="15" height="117.5" rx="3"></rect>
+          <rect x="62" y="36" width="15" height="114" rx="3"></rect>
+          <rect x="85.7" y="40.5" width="15" height="109.5" rx="3"></rect>
+          <rect x="109.3" y="29" width="15" height="121" rx="3"></rect>
+          <rect x="133" y="42.5" width="15" height="107.5" rx="3"></rect>
+          <rect x="156.7" y="46" width="15" height="104" rx="3"></rect>
+          <rect x="180.3" y="34.5" width="15" height="115.5" rx="3"></rect>
+          <rect x="204" y="44" width="15" height="106" rx="3"></rect>
+          <rect x="227.7" y="47.5" width="15" height="102.5" rx="3"></rect>
+          <rect x="251.3" y="38" width="15" height="112" rx="3"></rect>
+          <rect x="275" y="49.5" width="15" height="100.5" rx="3"></rect>
+          <rect x="298.7" y="43.5" width="15" height="106.5" rx="3"></rect>
+        </g>
+        <line x1="34" y1="40" x2="318" y2="40" stroke="#f2b705" stroke-width="2.5" stroke-linecap="round"></line>
+        <g style="fill: var(--c3)" text-anchor="middle"><text x="45.8" y="166">04/05</text><text x="116.8" y="166">25/05</text><text x="187.8" y="166">15/06</text><text x="258.8" y="166">06/07</text></g>
+      </svg>
+      <div class="cap" style="display: flex; gap: 14px">
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--brf)"></span>Média diária da semana</span>
+        <span class="lg"><span style="width: 16px; height: 3px; border-radius: 2px; background: var(--gd)"></span>Alvo 2.200 kcal</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="ttl">Proteína por dia</h3>
+      <svg width="326" height="120" viewBox="0 0 326 120" role="img" aria-label="Proteína média por semana subindo de 142 g para 172 g, alvo de 170 g" style="display: block; font-family: Inter, sans-serif; font-size: 10px">
+        <g style="stroke: var(--sp)" stroke-width="1"><line x1="34" y1="100" x2="318" y2="100"></line><line x1="34" y1="58" x2="318" y2="58"></line><line x1="34" y1="16" x2="318" y2="16"></line></g>
+        <g style="fill: var(--c3)" text-anchor="end"><text x="29" y="103">120 g</text><text x="29" y="61">160 g</text><text x="29" y="19">200 g</text></g>
+        <line x1="34" y1="47.5" x2="318" y2="47.5" stroke="#f2b705" stroke-width="2.5" stroke-linecap="round"></line>
+        <polyline points="45.8,76.9 69.5,68.5 93.2,60.1 116.8,84.3 140.5,55.9 164.2,49.6 187.8,70.6 211.5,46.5 235.2,42.3 258.8,58 282.5,39.1 306.2,45.4" fill="none" style="stroke: var(--c1)" stroke-width="2" stroke-linejoin="round"></polyline>
+        <g style="fill: var(--c1); stroke: var(--el)" stroke-width="1.5"><circle cx="45.8" cy="76.9" r="3"></circle><circle cx="69.5" cy="68.5" r="3"></circle><circle cx="93.2" cy="60.1" r="3"></circle><circle cx="116.8" cy="84.3" r="3"></circle><circle cx="140.5" cy="55.9" r="3"></circle><circle cx="164.2" cy="49.6" r="3"></circle><circle cx="187.8" cy="70.6" r="3"></circle><circle cx="211.5" cy="46.5" r="3"></circle><circle cx="235.2" cy="42.3" r="3"></circle><circle cx="258.8" cy="58" r="3"></circle><circle cx="282.5" cy="39.1" r="3"></circle><circle cx="306.2" cy="45.4" r="3"></circle></g>
+        <g style="fill: var(--c3)" text-anchor="middle"><text x="45.8" y="116">04/05</text><text x="116.8" y="116">25/05</text><text x="187.8" y="116">15/06</text><text x="258.8" y="116">06/07</text></g>
+      </svg>
+      <div class="cap" style="display: flex; gap: 14px">
+        <span class="lg"><svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" style="stroke: var(--c1)" stroke-width="2"></line><circle cx="9" cy="4" r="3" style="fill: var(--c1)"></circle></svg>Média da semana</span>
+        <span class="lg"><span style="width: 16px; height: 3px; border-radius: 2px; background: var(--gd)"></span>Alvo 170 g</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="ttl">Por mês</h3>
+      <table>
+        <thead><tr><th>Mês</th><th>Dias na dieta</th><th>Maior streak</th><th>Dias fora</th></tr></thead>
+        <tbody>
+          <tr><td>Maio</td><td>71%</td><td>6 dias</td><td>9</td></tr>
+          <tr><td>Junho</td><td>80%</td><td>11 dias</td><td>6</td></tr>
+          <tr><td style="font-weight: 600">Julho</td><td style="font-weight: 600">84%</td><td style="font-weight: 600">14 dias</td><td style="font-weight: 600">5</td></tr>
+        </tbody>
+      </table>
+      <span class="tn" style="font-size: 12px; font-weight: 600; color: var(--po)">+4 p.p. em julho vs junho</span>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <section class="card" style="gap: 6px">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--po)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>Melhor semana</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 24px; font-weight: 600">13 a 19 de julho</span>
+        <span class="tn" style="font-size: 13px; line-height: 18px; color: var(--c2)">7 de 7 dias na dieta<br>2.010 kcal · 178 g</span>
+      </section>
+      <section class="card" style="gap: 6px">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ne)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Pior semana</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 24px; font-weight: 600">25 a 31 de maio</span>
+        <span class="tn" style="font-size: 13px; line-height: 18px; color: var(--c2)">3 de 7 dias na dieta<br>2.420 kcal · 135 g</span>
+      </section>
+    </div>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--el); border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Metas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Extrato</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path></svg>Reservas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</a>
+    <a class="nav" href="#" aria-current="page" style="color: var(--br); font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

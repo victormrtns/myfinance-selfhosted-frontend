@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Progresso de treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a50f25}a:hover{color:#7a0b1b}
+.ml{--bg:#f6f6fb;--el:#ffffff;--sk:#ededf4;--c1:#14141b;--c2:#5b5b69;--c3:#6b6b78;--br:#a50f25;--brs:#fbe9eb;--bro:#7a0b1b;--brf:#a50f25;--gd:#f2b705;--po:#0c7745;--pos:#e7f8f0;--ne:#de1e11;--nes:#fdecea;--wa:#8f5305;--was:#f4eee6;--bd:#e1e1ea;--sp:#e6e6ee;--sh:0 6px 14px -4px #0000000f,0 1px 2px #00000008;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--c1);background:var(--bg)}
+.ml h1,.ml h2,.ml h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.015em;margin:0}
+.card{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tn{font-variant-numeric:tabular-nums}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.tab{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--c2);background:var(--el);box-shadow:inset 0 0 0 1px var(--bd)}
+.tab.on{background:var(--brf);color:#fff;box-shadow:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:16.5px;color:var(--c3);text-decoration:none;padding-top:10px}
+.ttl{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-0.015em}
+.tile{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:12px;display:flex;flex-direction:column;gap:2px}
+.tl{font-size:12px;font-weight:600;color:var(--c2)}
+.tv{font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.td{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.lg{display:flex;align-items:center;gap:6px}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--sp);font-size:14px}
+.rec span:first-child{display:flex;align-items:center;gap:8px;color:var(--c2)}
+.rec b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.gm{width:8px;height:8px;border-radius:9999px;background:var(--gd);flex:none}
+</style>
+</helmet>
+<div class="ml" style="position: relative; width: 390px; height: 1480px; overflow: hidden; box-sizing: border-box">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true"><g stroke="#f2b705" stroke-width="7" stroke-linecap="round"><line x1="22" y1="70" x2="10" y2="70"></line><line x1="32" y1="46" x2="23.5" y2="37.5"></line><line x1="56" y1="36" x2="56" y2="24"></line><line x1="80" y1="46" x2="88.5" y2="37.5"></line><line x1="90" y1="70" x2="102" y2="70"></line></g><path d="M30 70 A26 26 0 0 1 82 70 Z" fill="#f2b705"></path><rect x="8" y="76" width="96" height="10" rx="5" fill="#a50f25"></rect><rect x="24" y="92" width="64" height="8" rx="4" fill="#a50f25" opacity="0.45"></rect></svg>
+      <span style="font-weight: 700; font-size: 18px">MaiLaife</span>
+    </div>
+    <button class="ib" aria-label="Ocultar valores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </header>
+
+  <div style="padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="font-size: 24px; line-height: 32px">Relatórios</h1>
+    <nav style="display: flex; gap: 6px" aria-label="Relatórios">
+      <a class="tab" href="Main.dc.html">Mês</a>
+      <a class="tab" href="Metas.dc.html">Metas</a>
+      <a class="tab" href="Dieta.dc.html">Dieta</a>
+      <a class="tab on" href="Treino.dc.html">Treino</a>
+      <a class="tab" href="Financas.dc.html">Finanças</a>
+    </nav>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px">
+      <button class="ib" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <div style="text-align: center"><h2 style="font-size: 20px; line-height: 28px">Julho de 2027</h2><span class="cap">treino, peso e dieta · dados de exemplo</span></div>
+      <button class="ib" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div class="tile"><span class="tl">Treinos</span><span class="tv">15</span><span class="td" style="color: var(--po)">+2 vs junho</span></div>
+      <div class="tile"><span class="tl">Minutos</span><span class="tv">1.140</span><span class="td" style="color: var(--po)">+120 vs junho</span></div>
+      <div class="tile"><span class="tl">Dias na dieta</span><span class="tv">84%</span><span class="td" style="color: var(--po)">+4 p.p. vs junho</span></div>
+      <div class="tile"><span class="tl">Peso</span><span class="tv">86,6 kg</span><span class="td" style="color: var(--po)">−0,7 kg vs junho</span></div>
+    </div>
+
+    <section class="card">
+      <h3 class="ttl">Semana a semana</h3>
+      <svg width="326" height="180" viewBox="0 0 326 180" role="img" aria-label="12 semanas: treinos de jiu e academia empilhados, peso caindo de 89,2 para 86,6 kg e percentual de dieta; três semanas boas destacadas" style="display: block; font-family: Inter, sans-serif; font-size: 10px">
+        <g style="fill: var(--pos)"><rect x="118.2" y="12" width="20" height="144" rx="4"></rect><rect x="183.7" y="12" width="20" height="144" rx="4"></rect><rect x="249.2" y="12" width="20" height="144" rx="4"></rect></g>
+        <g style="stroke: var(--sp)" stroke-width="1"><line x1="30" y1="156" x2="292" y2="156"></line><line x1="30" y1="109.3" x2="292" y2="109.3"></line><line x1="30" y1="62.7" x2="292" y2="62.7"></line><line x1="30" y1="16" x2="292" y2="16"></line></g>
+        <g style="fill: var(--c3)" text-anchor="end"><text x="25" y="159">0</text><text x="25" y="112.3">2</text><text x="25" y="65.7">4</text><text x="25" y="19">6</text></g>
+        <g style="fill: var(--c3)" text-anchor="start"><text x="297" y="19">90 kg</text><text x="297" y="89">88</text><text x="297" y="159">86</text></g>
+        <g style="fill: var(--brf)">
+          <rect x="34.4" y="109.3" width="13" height="46.7"></rect><rect x="56.2" y="109.3" width="13" height="46.7"></rect><rect x="78.1" y="109.3" width="13" height="46.7"></rect><rect x="99.9" y="132.7" width="13" height="23.3"></rect><rect x="121.7" y="86" width="13" height="70"></rect><rect x="143.6" y="109.3" width="13" height="46.7"></rect><rect x="165.4" y="109.3" width="13" height="46.7"></rect><rect x="187.2" y="86" width="13" height="70"></rect><rect x="209.1" y="109.3" width="13" height="46.7"></rect><rect x="230.9" y="132.7" width="13" height="23.3"></rect><rect x="252.7" y="86" width="13" height="70"></rect><rect x="274.6" y="109.3" width="13" height="46.7"></rect>
+        </g>
+        <g fill="#f2b705">
+          <rect x="34.4" y="86" width="13" height="21.8" rx="2"></rect><rect x="78.1" y="86" width="13" height="21.8" rx="2"></rect><rect x="99.9" y="109.3" width="13" height="21.8" rx="2"></rect><rect x="121.7" y="39.3" width="13" height="45.2" rx="2"></rect><rect x="143.6" y="86" width="13" height="21.8" rx="2"></rect><rect x="165.4" y="62.7" width="13" height="45.2" rx="2"></rect><rect x="187.2" y="62.7" width="13" height="21.8" rx="2"></rect><rect x="209.1" y="86" width="13" height="21.8" rx="2"></rect><rect x="230.9" y="86" width="13" height="45.2" rx="2"></rect><rect x="252.7" y="39.3" width="13" height="45.2" rx="2"></rect><rect x="274.6" y="86" width="13" height="21.8" rx="2"></rect>
+        </g>
+        <polyline points="40.9,76.2 62.7,95.8 84.6,56.6 106.4,95.8 128.2,35.6 150.1,56.6 171.9,56.6 193.7,35.6 215.6,76.2 237.4,56.6 259.2,16 281.1,56.6" fill="none" style="stroke: var(--po)" stroke-width="1.5" stroke-dasharray="4 3"></polyline>
+        <polyline points="40.9,44 62.7,40.5 84.6,47.5 106.4,44 128.2,65 150.1,68.5 171.9,75.5 193.7,100 215.6,103.5 237.4,110.5 259.2,128 281.1,135" fill="none" style="stroke: var(--el)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <polyline points="40.9,44 62.7,40.5 84.6,47.5 106.4,44 128.2,65 150.1,68.5 171.9,75.5 193.7,100 215.6,103.5 237.4,110.5 259.2,128 281.1,135" fill="none" style="stroke: var(--c1)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <circle cx="281.1" cy="135" r="4" style="fill: var(--c1); stroke: var(--el)" stroke-width="2"></circle>
+        <g style="fill: var(--c3)" text-anchor="middle"><text x="40.9" y="172">04/05</text><text x="128.2" y="172">01/06</text><text x="215.6" y="172">29/06</text><text x="281.1" y="172">20/07</text></g>
+      </svg>
+      <div class="cap" style="display: flex; flex-wrap: wrap; gap: 8px 14px">
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--brf)"></span>Jiu-jitsu</span>
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--gd)"></span>Academia</span>
+        <span class="lg"><svg width="18" height="4" aria-hidden="true"><line x1="0" y1="2" x2="18" y2="2" style="stroke: var(--c1)" stroke-width="2.25"></line></svg>Peso (eixo direito)</span>
+        <span class="lg"><svg width="18" height="4" aria-hidden="true"><line x1="0" y1="2" x2="18" y2="2" style="stroke: var(--po)" stroke-width="1.5" stroke-dasharray="4 3"></line></svg>Dieta (topo = 100%)</span>
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--pos); box-shadow: inset 0 0 0 1px var(--bd)"></span>Semana boa</span>
+      </div>
+    </section>
+
+    <section class="card" style="flex-direction: row; gap: 12px; align-items: flex-start">
+      <span style="flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--pos); color: var(--po); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17 13.5 8.5 8.5 13.5 2 7"></path><path d="M16 17h6v-6"></path></svg></span>
+      <p style="margin: 0; font-size: 15px; line-height: 22px">Nas semanas boas (≥3 treinos e ≥80% de dieta) você perdeu <b class="tn">0,6 kg/semana</b>; nas outras, <b class="tn">0,1</b>.</p>
+    </section>
+
+    <section class="card" style="gap: 0">
+      <h3 class="ttl" style="margin-bottom: 6px">Recordes</h3>
+      <div class="rec"><span><span class="gm"></span>Mais treinos numa semana</span><b>5 · 01/06 e 13/07</b></div>
+      <div class="rec"><span><span class="gm"></span>Maior sequência na dieta</span><b>14 dias · julho</b></div>
+      <div class="rec"><span><span class="gm"></span>Mês com mais minutos</span><b>1.140 min · julho</b></div>
+      <div class="rec"><span><span class="gm"></span>Treino mais longo</span><b>2h10 de jiu · 19/07</b></div>
+      <div class="rec"><span><span class="gm"></span>Menor peso</span><b>86,6 kg · 26/07</b></div>
+    </section>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--el); border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Metas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Extrato</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path></svg>Reservas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</a>
+    <a class="nav" href="#" aria-current="page" style="color: var(--br); font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1480}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
