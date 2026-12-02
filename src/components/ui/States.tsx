@@ -37,7 +37,7 @@ export const EmptyState = ({ icon: Icon, title, description, action, className }
       </div>
     )}
     <h3 className="font-rounded text-xl font-semibold text-content">{title}</h3>
-    {description && <p className="mt-1.5 max-w-sm text-[15px] text-content-secondary">{description}</p>}
+    {description && <p className="mt-1.5 max-w-sm text-control text-content-secondary">{description}</p>}
     {action && (
       <Button className="mt-5" icon={action.icon} onClick={action.onClick}>
         {action.label}

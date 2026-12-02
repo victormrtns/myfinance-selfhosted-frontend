@@ -63,8 +63,8 @@ export function DatePicker({ value, onChange, min, max, clearable, placeholder =
         type="button" id={id} disabled={disabled} onClick={show} {...aria}
         aria-haspopup="dialog" aria-label={value ? `${label}: ${formatBR(value)}` : label}
         className={cn(
-          'flex h-11 w-full items-center gap-2 rounded-lg border border-line bg-surface-elevated px-3.5 text-left text-[15px] text-content',
-          'hover:border-content-tertiary/60 focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15',
+          'flex h-11 w-full items-center gap-2 rounded-lg border border-line-control bg-surface-elevated px-3.5 text-left text-control text-content',
+          'hover:border-content-tertiary focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15',
           'disabled:bg-surface-sunken disabled:text-content-tertiary aria-[invalid=true]:border-negative',
         )}
       >
@@ -101,7 +101,7 @@ export function DatePicker({ value, onChange, min, max, clearable, placeholder =
                 tabIndex={date === focused ? 0 : -1} aria-selected={selected} aria-current={date === today ? 'date' : undefined}
                 aria-label={dayFmt.format(utc(date))} role="gridcell"
                 className={cn(
-                  'mx-auto flex h-11 w-11 items-center justify-center rounded-full text-[15px] tabular-nums transition-colors',
+                  'mx-auto flex h-11 w-11 items-center justify-center rounded-full text-control tabular-nums transition-colors',
                   'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-30 disabled:cursor-not-allowed',
                   selected ? 'bg-brand-fill font-semibold text-white'
                     : date === today ? 'font-semibold text-brand ring-1 ring-brand/40'

@@ -1,7 +1,6 @@
 import colors from 'tailwindcss/colors';
 
-// Semantic tokens live as RGB channels in src/index.css (light and dark), copied from the iOS
-// Palette.swift. `token('bg')` makes them usable with Tailwind's opacity modifier (bg-surface/50).
+// Semantic tokens live as RGB channels in src/index.css (light and dark). `token('bg')` makes them usable with Tailwind's opacity modifier (bg-surface/50).
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
@@ -28,13 +27,16 @@ export default {
         line: {
           DEFAULT: token('border'),
           subtle: token('separator'),
+          // Field, Select and off-Switch outline (3:1 against the surfaces).
+          control: token('border-control'),
         },
         positive: { DEFAULT: token('positive'), soft: token('positive-soft') },
         negative: { DEFAULT: token('negative'), soft: token('negative-soft'), fill: token('negative-fill'), 'on-soft': token('negative-on-soft') },
         warning: token('warning'),
-        gold: token('gold'),
-        info: token('info'),
-        // Equilíbrio brand (same tokens as the iOS/Android apps and store assets).
+        // gold is a fill, stroke or icon; text uses gold-text.
+        gold: { DEFAULT: token('gold'), text: token('gold-text') },
+        info: { DEFAULT: token('info'), 'on-soft': token('info-on-soft') },
+        // MaiLaife brand red.
         brand: {
           DEFAULT: token('brand'),
           strong: token('brand-strong'),
@@ -64,22 +66,17 @@ export default {
         red: { ...colors.red, 50: '#FDECEA', 400: '#FF5648', 500: '#EF3325', 600: '#DE1E11', 700: '#B8190E' },
         yellow: { ...colors.amber, 400: '#FDB022', 600: '#8F5305', 700: '#744304' },
         blue: { ...colors.blue, 400: '#53B1FD', 500: '#2E90FA', 600: '#1E87FA', 700: '#1570D6' },
-        paper: '#F6F3EC',
-        ink: {
-          DEFAULT: '#15131F',
-          soft: '#1F1C2E',
-        },
-        lime: '#C6F25B',
-        purple: {
-          ...colors.purple,
-          light: '#e9d5ff',
-          lighter: '#f3e8ff',
-        },
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         // Titles and money, like the iOS `.rounded` design.
         rounded: ['"Space Grotesk"', 'ui-rounded', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+      },
+      fontSize: {
+        // Design system styles outside Tailwind's scale: control 15/22.5, nav 11/16.5, micro 10/10.
+        control: ['15px', '22.5px'],
+        nav: ['11px', '16.5px'],
+        micro: ['10px', '10px'],
       },
       fontWeight: {
         // The old "fine line" look used font-light everywhere; the apps never go below regular.
@@ -91,6 +88,8 @@ export default {
         lg: '12px',
         xl: '16px',
         '2xl': '24px',
+        // Top corners of the Modal as a bottom sheet.
+        sheet: '28px',
       },
       boxShadow: {
         // iOS Elevation.card / .floating.

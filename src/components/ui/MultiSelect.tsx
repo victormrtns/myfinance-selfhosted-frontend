@@ -24,8 +24,8 @@ export interface MultiSelectProps<T extends string = string>
 }
 
 const triggerBase =
-  'inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-surface-elevated text-content ' +
-  'transition-[border-color,box-shadow] duration-150 hover:border-content-tertiary/60 ' +
+  'inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line-control bg-surface-elevated text-content ' +
+  'transition-[border-color,box-shadow] duration-150 hover:border-content-tertiary ' +
   'focus:outline-none focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 ' +
   'data-[state=open]:border-brand disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-content-tertiary';
 
@@ -116,7 +116,7 @@ export function MultiSelect<T extends string>({
           aria-haspopup="listbox"
           disabled={disabled}
           onKeyDown={onTriggerKeyDown}
-          className={cn(triggerBase, size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-3.5 text-[15px]', className)}
+          className={cn(triggerBase, size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-3.5 text-control', className)}
           {...rest}
         >
           <span className="flex min-w-0 items-center gap-2">
@@ -184,15 +184,15 @@ export function MultiSelect<T extends string>({
                     onMouseMove={() => setActive(index)}
                     onClick={() => toggle(row.value)}
                     className={cn(
-                      'flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[15px] text-content',
+                      'flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-control text-content',
                       index === active && 'bg-surface-sunken',
                       row.value === ALL && allLabel && 'mb-0.5',
                     )}
                   >
                     <span
                       className={cn(
-                        'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors duration-150',
-                        checked ? 'border-brand-fill bg-brand-fill text-white' : 'border-line bg-surface-elevated',
+                        'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border transition-colors duration-150',
+                        checked ? 'border-brand-fill bg-brand-fill text-white' : 'border-line-control bg-surface-elevated',
                       )}
                       aria-hidden="true"
                     >

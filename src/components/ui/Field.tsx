@@ -4,9 +4,9 @@ import { cn } from './cn';
 
 // Shared look of every text control. `aria-invalid` switches it to the error state.
 const control =
-  'w-full rounded-lg border border-line bg-surface-elevated text-content text-[15px] ' +
+  'w-full rounded-lg border border-line-control bg-surface-elevated text-content text-control ' +
   'placeholder:text-content-tertiary transition-[border-color,box-shadow] duration-150 ' +
-  'hover:border-content-tertiary/60 focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 ' +
+  'hover:border-content-tertiary focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 ' +
   'disabled:bg-surface-sunken disabled:text-content-tertiary disabled:cursor-not-allowed ' +
   'aria-[invalid=true]:border-negative aria-[invalid=true]:focus:ring-negative/15';
 
