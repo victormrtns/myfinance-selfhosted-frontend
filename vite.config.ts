@@ -18,7 +18,7 @@ const serviceWorkerVersionPlugin = () => {
         // Substituir qualquer versão (v1, v2, etc) pela versão atual do app
         swContent = swContent.replace(
           /const CACHE_NAME = ['"](?:recta|mailaife)-[^'"]+['"];?/,
-          `const CACHE_NAME = 'mailaife-${APP_VERSION}';`
+          `const CACHE_NAME = 'mailaife-${APP_VERSION}-${Date.now().toString(36)}';`
         )
         writeFileSync(swDistPath, swContent, 'utf-8')
       } catch (error) {
