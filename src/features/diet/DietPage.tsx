@@ -43,10 +43,10 @@ export default function DietPage() {
       ) : !d ? <Skeleton className="h-32" /> : (
         <Card className="space-y-3">
           <div className="flex items-end justify-between gap-2">
-            <p className="text-[32px] font-bold leading-none tabular-nums">{kcalFmt(d.totals.kcal)}
+            <p className="font-rounded text-3xl font-bold leading-none tabular-nums">{kcalFmt(d.totals.kcal)}
               <span className="text-base font-normal text-content-secondary"> / {d.kcalTarget === null ? '—' : kcalFmt(d.kcalTarget)} kcal</span>
             </p>
-            <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${CHIP[d.status]}`}>{statusLabel(d.status)}</span>
+            <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${CHIP[d.status]}`}>{statusLabel(d.status)}</span>
           </div>
           <div className="h-3 rounded-full bg-surface-sunken" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Kcal do dia">
             <div className={`h-3 rounded-full ${d.totals.kcal > (d.limitKcal ?? Infinity) ? 'bg-negative' : 'bg-brand'}`} style={{ width: `${pct}%` }} />
@@ -66,17 +66,17 @@ export default function DietPage() {
 
       {s && (
         <>
-          <div className="flex items-center gap-3 rounded-xl bg-gray-900 p-4 text-white">
+          <div className="dark flex items-center gap-3 rounded-xl bg-gray-900 p-4 text-white">
             <Flame className="h-8 w-8 shrink-0 text-gold" aria-hidden />
             <div>
-              <p className="text-2xl font-bold leading-tight">{s.current} {s.current === 1 ? 'dia seguido' : 'dias seguidos'}</p>
+              <p className="font-rounded text-2xl font-bold leading-tight">{s.current} {s.current === 1 ? 'dia seguido' : 'dias seguidos'}</p>
               <p className="text-sm text-white/70">recorde {s.record}{s.monthPct !== null ? ` · ${s.monthPct}% de ${monthName(s.month)}` : ''}</p>
               {(() => {
                 const out = s.days.filter((x) => x.status === 'OUT').length;
                 const inn = s.days.filter((x) => x.status === 'IN').length;
                 return inn + out > 0 && (
                   <p className="text-sm text-white/70">
-                    em {monthName(s.month)}: {inn} {inn === 1 ? 'dia' : 'dias'} na dieta · <span className={out ? 'text-red-300' : ''}>{out} fora</span>
+                    em {monthName(s.month)}: {inn} {inn === 1 ? 'dia' : 'dias'} na dieta · <span className={out ? 'text-negative' : ''}>{out} fora</span>
                   </p>
                 );
               })()}

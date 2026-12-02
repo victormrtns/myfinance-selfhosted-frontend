@@ -3,7 +3,7 @@ import { Button, Card, Field, Input, SectionHeader, SegmentedControl, Skeleton, 
 import type { CategoryKind } from '../../api/types';
 import { apiMessage, useCategories, useCreateCategory, useUpdateCategory } from '../transactions/api';
 
-const swatch = 'h-11 w-11 shrink-0 cursor-pointer rounded-lg border border-line bg-transparent p-1';
+const swatch = 'h-11 w-11 shrink-0 cursor-pointer rounded-lg border border-line-control bg-transparent p-1';
 
 export function CategoriesSettings() {
   const cats = useCategories();
@@ -12,7 +12,7 @@ export function CategoriesSettings() {
   const prompt = usePrompt();
   const [kind, setKind] = useState<CategoryKind>('EXPENSE');
   const [name, setName] = useState('');
-  const [color, setColor] = useState('#6B7280');
+  const [color, setColor] = useState('#6B6B78') // gray-500; a hex because <input type="color"> needs one;
   const list = (cats.data ?? []).filter((c) => c.kind === kind).sort((a, b) => Number(a.archived) - Number(b.archived));
   const error = apiMessage(create.error ?? update.error, 'Não deu para salvar. Tente de novo.');
 

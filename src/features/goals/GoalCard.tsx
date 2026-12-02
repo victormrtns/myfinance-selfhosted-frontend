@@ -27,7 +27,7 @@ function BtcValue() {
   return <p className="text-sm text-white/70">{formatBRL(s.valueBrl)}{s.stale ? ' · cotação desatualizada' : ''}</p>;
 }
 
-/** `compact`: the small side-by-side training cards ("12/150"). BTC renders on a dark card. */
+/** `compact`: the small side-by-side training cards ("12/150"). BTC renders on an always-dark card (`dark` switches its tokens). */
 export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; today: string; onAddEntry?(): void; compact?: boolean }) {
   const to = LINK[goal.kind];
   const dark = goal.kind === 'BTC_SATS';
@@ -45,16 +45,16 @@ export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; 
   const card = compact ? (
     <Card padding="sm" interactive={!!to} className="h-full space-y-2">
       <p className={`text-sm font-semibold ${muted}`}>{goal.title}</p>
-      <p className="text-2xl font-bold">
+      <p className="font-rounded text-2xl font-bold tabular-nums">
         {nf.format(goal.current ?? 0)}<span className={`text-base font-normal ${muted}`}>/{nf.format(goal.target)}</span>
       </p>
       <Bar goal={goal} />
       {statusLine}
     </Card>
   ) : (
-    <Card interactive={!!to} className={`h-full space-y-2 ${dark ? 'bg-gray-900 text-white' : ''}`}>
+    <Card interactive={!!to} className={`h-full space-y-2 ${dark ? 'dark bg-gray-900 text-white' : ''}`}>
       <p className={`text-sm font-semibold ${muted}`}>{goal.title}</p>
-      <p className="text-2xl font-bold">
+      <p className="font-rounded text-2xl font-bold tabular-nums">
         {goal.current === null ? '—' : dark ? `${formatSats(goal.current)} sats` : formatGoalValue(goal.current, goal.unit, true)}{' '}
         <span className={`text-sm font-normal ${muted}`}>de {formatGoalValue(goal.target, goal.unit)}</span>
       </p>

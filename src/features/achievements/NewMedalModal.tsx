@@ -52,13 +52,13 @@ export function NewMedalModal() {
       }
     >
       <div key={current.code} className="flex flex-col items-center gap-4 pt-2 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-gold">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gold-text">
           {current.count > 1 ? `De novo! x${current.count}` : 'Medalha nova!'}{queue.length > 1 && ` · ${index + 1} de ${queue.length}`}
         </p>
         <span className="medal-glow relative rounded-full">
           <span className="block animate-medal-pop"><Medal medal={current} size="lg" /></span>
         </span>
-        <p className="text-[15px] text-content">{current.rule}</p>
+        <p className="text-control text-content">{current.rule}</p>
       </div>
     </Modal>
   );

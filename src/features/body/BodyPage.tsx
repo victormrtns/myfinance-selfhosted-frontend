@@ -42,7 +42,7 @@ export default function BodyPage() {
 
       <Card className="space-y-2">
         <p className="text-sm text-content-secondary">Peso · meta {formatKg(s.goal.targetKg)} até {formatDay(s.goal.deadline)}</p>
-        <p className="text-[40px] leading-none font-bold tabular-nums">{formatKg(s.currentKg)}</p>
+        <p className="font-rounded text-4xl leading-none font-bold tabular-nums">{formatKg(s.currentKg)}</p>
         <p className="text-sm font-medium text-positive">
           {s.remainingKg !== null && s.remainingKg > 0 ? `Faltam ${formatKg(s.remainingKg)} · ` : ''}{formatPace(s.monthlyPaceKg)}
         </p>

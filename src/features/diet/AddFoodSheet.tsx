@@ -51,7 +51,7 @@ export function AddFoodSheet({ onClose, date, meal, mealLabel }: { onClose(): vo
           <ul className="max-h-80 divide-y divide-line-subtle overflow-y-auto">
             {results.data?.map((f) => (
               <li key={f.id}>
-                <button type="button" className="flex min-h-11 w-full items-center justify-between gap-3 py-2.5 text-left" onClick={() => pick(f)}>
+                <button type="button" className="flex min-h-11 w-full items-center justify-between gap-3 py-3 text-left" onClick={() => pick(f)}>
                   <span className="min-w-0">{f.name}{f.source === 'CUSTOM' && <span className="ml-2 text-xs font-semibold text-brand">meu</span>}</span>
                   <span className="shrink-0 text-sm tabular-nums text-content-secondary">{Math.round(f.kcal100g)} kcal/100 g</span>
                 </button>
@@ -75,7 +75,7 @@ export function AddFoodSheet({ onClose, date, meal, mealLabel }: { onClose(): vo
               <Button key={v} variant={amount === v ? 'secondary' : 'tertiary'} size="sm" className="flex-1" onClick={() => setAmount(v)}>{v}{mode === 'grams' ? ' g' : ''}</Button>
             ))}
           </div>
-          <p className="text-2xl font-bold tabular-nums">{kcal === null ? '—' : `${kcal} kcal`}</p>
+          <p className="font-rounded text-2xl font-bold tabular-nums">{kcal === null ? '—' : `${kcal} kcal`}</p>
           <div className="flex gap-2">
             <Button variant="ghost" onClick={() => setPicked(null)}>Voltar</Button>
             <Button type="submit" className="flex-1" disabled={kcal === null} isLoading={add.isPending}>Adicionar</Button>

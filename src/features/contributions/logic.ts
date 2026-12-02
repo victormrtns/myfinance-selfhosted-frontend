@@ -11,7 +11,7 @@ export function statusText(c: Pick<ContributionSummary['current'], 'status' | 'v
   return d < 0 ? `No mínimo (faltam ${abs(c.vsMin)})` : 'Bateu o mínimo certinho';
 }
 
-export const STATUS_COLOR = { BELOW: 'text-negative', AT: 'text-gold', ABOVE: 'text-positive' } as const;
+export const STATUS_COLOR = { BELOW: 'text-negative', AT: 'text-gold-text', ABOVE: 'text-positive' } as const;
 
 /** "R$ 200,00 a mais que o mês passado" / "… a menos que …" / "igual ao mês passado". */
 const diff = (v: string, than: string, equal: string) => (Number(v) > 0 ? `${abs(v)} a mais que ${than}` : Number(v) < 0 ? `${abs(v)} a menos que ${than}` : `igual ${equal}`);

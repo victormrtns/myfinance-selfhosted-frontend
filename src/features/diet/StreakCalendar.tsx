@@ -2,7 +2,7 @@ import type { DayStatus } from '../../api/types';
 import { statusLabel } from './nutrition';
 
 const COLOR: Record<DayStatus, string> = {
-  IN: 'bg-positive text-white',
+  IN: 'bg-positive text-surface-elevated', // white in light, near-black in dark: both pass on positive
   OUT: 'bg-negative-soft text-negative-on-soft',
   IN_PROGRESS: 'bg-gold text-gray-900',
   NO_TARGET: 'bg-surface-sunken text-content-secondary',

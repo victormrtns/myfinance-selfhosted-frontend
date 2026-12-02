@@ -32,10 +32,10 @@ export default function ReportsPage() {
         : !r ? <Skeleton className="h-64" /> : <>
           <section aria-label="Resumo do mês" className="grid grid-cols-3 gap-2">
             {tiles.map((t) => (
-              <div key={t.label} className="min-w-0 rounded-2xl bg-surface-elevated p-3 shadow-sm ring-1 ring-line-subtle">
+              <Card key={t.label} padding="sm" className="min-w-0">
                 <p className="text-xs font-semibold text-content-secondary">{t.label}</p>
-                <p className={`truncate text-sm font-bold tabular-nums sm:text-lg ${t.tone}`}>{formatBRL(t.value)}</p>
-              </div>
+                <p className={`truncate font-rounded text-sm font-bold tabular-nums sm:text-lg ${t.tone}`}>{formatBRL(t.value)}</p>
+              </Card>
             ))}
           </section>
 

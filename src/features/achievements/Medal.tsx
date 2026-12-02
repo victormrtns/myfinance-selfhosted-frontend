@@ -17,7 +17,7 @@ export function Medal({ medal, size = 'md' }: { medal: Achievement; size?: keyof
     >
       {medal.glyph}
       {times && (
-        <span className={`absolute -bottom-1 -right-1 rounded-full border border-line bg-surface font-bold leading-none text-content shadow-card ${size === 'lg' ? 'px-2 py-1 text-sm' : 'px-1.5 py-0.5 text-[10px]'}`}>{times}</span>
+        <span className={`absolute -bottom-1 -right-1 rounded-full border border-line bg-surface font-bold leading-none text-content shadow-card ${size === 'lg' ? 'px-2 py-1 text-sm' : 'px-1.5 py-0.5 text-micro'}`}>{times}</span>
       )}
     </span>
   );

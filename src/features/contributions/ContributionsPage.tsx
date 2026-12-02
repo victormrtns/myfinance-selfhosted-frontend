@@ -45,7 +45,7 @@ export default function ContributionsPage() {
       <h1 className="text-2xl font-bold">Aportes</h1>
       <Card className="space-y-2">
         <p className="text-sm font-semibold text-content-secondary">Aporte de {monthLabel(c.month).toLowerCase()}</p>
-        <p className="text-4xl font-bold tabular-nums">{formatBRL(c.total)}</p>
+        <p className="font-rounded text-4xl font-bold tabular-nums">{formatBRL(c.total)}</p>
         <p className={`text-lg font-semibold ${STATUS_COLOR[c.status]}`}>{statusText(c)}</p>
         <div className="flex items-center justify-between gap-2 text-sm text-content-secondary">
           <span>Mínimo {formatBRL(s.min)}{s.minIsSuggested && ' (sugerido)'}</span>
@@ -61,7 +61,7 @@ export default function ContributionsPage() {
           <ul className="space-y-1 text-sm">{comparisons(c).map((t) => <li key={t}>{t}</li>)}</ul>
         ) : <p className="text-sm text-content-secondary">Ainda sem meses anteriores para comparar.</p>}
         {s.streakAtMin > 0 && (
-          <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+          <p className="flex items-center gap-2 text-sm font-semibold text-gold-text">
             <Flame className="h-5 w-5" aria-hidden /> {s.streakAtMin === 1 ? '1 mês no mínimo' : `${s.streakAtMin} meses seguidos no mínimo`}
             {s.bestStreakAtMin > s.streakAtMin && <span className="font-normal text-content-secondary">· recorde {s.bestStreakAtMin}</span>}
           </p>

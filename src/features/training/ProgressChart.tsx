@@ -7,7 +7,7 @@ const Tip = ({ active, payload }: { active?: boolean; payload?: { payload: Progr
   const w = payload?.[0]?.payload;
   if (!active || !w) return null;
   return (
-    <div className="rounded-md border border-border bg-surface-elevated px-2 py-1 text-xs shadow-sm">
+    <div className="rounded-md border border-line bg-surface-elevated px-2 py-1 text-xs shadow-floating">
       <p className="text-content-secondary">Semana de {dayMonth(w.start)}</p>
       <p className="tabular-nums">Jiu {w.jiu} · Academia {w.gym}</p>
       <p className="tabular-nums">Peso {w.weightKg === null ? '—' : `${formatNum(w.weightKg)} kg`}</p>

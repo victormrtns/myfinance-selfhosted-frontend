@@ -116,7 +116,7 @@ export default function EuroPage() {
       </div>
 
       <Card className="space-y-2">
-        <p className="text-3xl font-bold tracking-tight">{formatEUR(s.eurBalance)}</p>
+        <p className="font-rounded text-3xl font-bold tabular-nums tracking-tight">{formatEUR(s.eurBalance)}</p>
         <p className="text-lg font-semibold">{s.valueBrl === null ? 'R$ —' : formatBRL(s.valueBrl)} <span className="text-sm font-normal text-content-secondary">hoje</span></p>
         {gain !== null && Number(s.eurBalance) > 0 && (
           <p className={`text-sm font-semibold ${tone}`}>{gain >= 0 ? 'Ganho' : 'Perda'} {formatSignedBRL(s.gainBrl!)}{pct}</p>

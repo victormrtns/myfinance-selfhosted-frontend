@@ -97,11 +97,12 @@ export default function BitcoinPage() {
         <Button onClick={() => setOpen(true)}>Registrar</Button>
       </div>
 
+      {/* The card is always dark: `dark` switches the tokens inside to their dark values. */}
       {!s ? <Skeleton className="h-48" /> : (
-        <Card className="space-y-3 bg-gray-900 text-white">
+        <Card className="dark space-y-3 bg-gray-900 text-white">
           <div className="flex items-center gap-4">
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-3xl font-bold tracking-tight">{formatSats(s.totalSats)} <span className="text-base font-normal text-white/60">sats</span></p>
+              <p className="font-rounded text-3xl font-bold tabular-nums tracking-tight">{formatSats(s.totalSats)} <span className="text-base font-normal text-white/60">sats</span></p>
               <p className="text-sm text-white/70">{formatBtc(s.totalSats)} BTC</p>
               <p className="text-lg font-semibold">{s.valueBrl === null ? 'R$ —' : formatBRL(s.valueBrl)}</p>
               {s.quoteAt && <p className="text-xs text-white/50">1 BTC = {formatBRL(s.priceBrl!, { cents: false })} · cotação de {quoteTime(s.quoteAt)}</p>}
@@ -127,7 +128,7 @@ export default function BitcoinPage() {
             {goal && (goal.monthlyPace > 0 ? ` · +${formatSats(Math.ceil(goal.monthlyPace))} sats em ${monthLabel(today.slice(0, 7)).toLowerCase()}` : ' · meta atingida')}
           </p>
           {streak > 0 && (
-            <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+            <p className="flex items-center gap-2 text-sm font-semibold text-gold-text">
               <Flame className="h-5 w-5" aria-hidden /> HODL: {streak} {streak === 1 ? 'mês' : 'meses'} seguidos comprando
             </p>
           )}

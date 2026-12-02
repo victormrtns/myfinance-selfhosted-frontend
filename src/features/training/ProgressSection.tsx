@@ -13,7 +13,7 @@ function Tile({ label, value, sub, tone = 'neutral' }: { label: string; value: s
   return (
     <Card padding="sm" className="space-y-1">
       <p className="text-xs font-semibold uppercase tracking-wide text-content-tertiary">{label}</p>
-      <p className="text-xl font-bold tabular-nums">{value}</p>
+      <p className="font-rounded text-xl font-bold tabular-nums">{value}</p>
       <p className={`text-xs tabular-nums ${TONE[tone]}`}>{sub}</p>
     </Card>
   );

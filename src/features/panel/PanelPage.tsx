@@ -34,7 +34,7 @@ function DietCard({ today }: { today: string }) {
           <>
             <div className="flex items-center gap-3">
               <Flame className="h-8 w-8 text-gold" aria-hidden />
-              <p className="text-2xl font-bold">{streak.data.current} {streak.data.current === 1 ? 'dia' : 'dias'} <span className="text-sm font-normal text-content-secondary">recorde {streak.data.record}</span></p>
+              <p className="font-rounded text-2xl font-bold">{streak.data.current} {streak.data.current === 1 ? 'dia' : 'dias'} <span className="text-sm font-normal text-content-secondary">recorde {streak.data.record}</span></p>
             </div>
             <StreakCalendar days={streak.data.days} compact />
           </>
@@ -79,7 +79,7 @@ export default function PanelPage() {
 
       <BrandCard className="space-y-1">
         <p className="text-sm opacity-90">Faltam para a Espanha</p>
-        <p className="text-5xl font-bold tracking-tight">{days === null ? '…' : `${days} ${days === 1 ? 'dia' : 'dias'}`}</p>
+        <p className="font-rounded text-5xl font-bold tracking-tight">{days === null ? '…' : `${days} ${days === 1 ? 'dia' : 'dias'}`}</p>
         <p className="text-sm opacity-90">{spainDate ? longDate(spainDate) : ' '}</p>
       </BrandCard>
 

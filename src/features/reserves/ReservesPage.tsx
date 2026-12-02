@@ -86,7 +86,7 @@ function SpainReserve() {
 
       <Card className="space-y-2">
         <p className="text-sm font-semibold text-content-secondary">{spain.name}</p>
-        <p className="text-3xl font-bold">{formatBRL(total)}</p>
+        <p className="font-rounded text-3xl font-bold tabular-nums">{formatBRL(total)}</p>
         {parts && (
           <p className="text-sm text-content-secondary">
             {formatBRL(parts.brl)} + {formatEUR(parts.eur)}{parts.eurInBrl ? ` (${formatBRL(parts.eurInBrl)})` : ''}
@@ -99,7 +99,7 @@ function SpainReserve() {
         </div>
         {goal && <p className="text-sm">{paceText(goal, todayLocal())}</p>}
         {streak > 0 && (
-          <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+          <p className="flex items-center gap-2 text-sm font-semibold text-gold-text">
             <Flame className="h-5 w-5" aria-hidden /> {streak === 1 ? '1 mês guardando' : `${streak} meses seguidos guardando`}
           </p>
         )}

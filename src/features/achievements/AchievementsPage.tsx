@@ -18,7 +18,7 @@ function Detail({ medal, onClose }: { medal: Achievement; onClose(): void }) {
     <Modal isOpen onClose={onClose} title={medal.name} description={`${medal.group} · ${TIER_LABEL[medal.tier]}`} size="sm">
       <div className="flex flex-col items-center gap-4 pt-2 text-center">
         <Medal medal={medal} size="lg" />
-        <p className="text-[15px] text-content">{medal.rule}</p>
+        <p className="text-control text-content">{medal.rule}</p>
         {state === 'UNLOCKED' && (
           <Badge tone="positive">{medal.count > 1 ? `Conquistada ${medal.count} vezes · a primeira em` : 'Conquistada em'} {unlockedOn(medal.unlockedAt!)}</Badge>
         )}
@@ -56,7 +56,7 @@ function Tile({ medal, onOpen }: { medal: Achievement; onOpen(): void }) {
       <span className={`line-clamp-2 min-h-[2rem] text-xs font-medium leading-4 ${state === 'UNLOCKED' ? 'text-content' : 'text-content-secondary'}`}>{medal.name}</span>
       <span className="flex h-3 w-full items-center justify-center">
         {state === 'LOCKED' && medal.progress && <Bar medal={medal} />}
-        {state === 'SOON' && <span className="text-[10px] font-semibold uppercase tracking-wide text-content-tertiary">em breve</span>}
+        {state === 'SOON' && <span className="text-micro font-semibold uppercase tracking-wide text-content-tertiary">em breve</span>}
       </span>
     </button>
   );

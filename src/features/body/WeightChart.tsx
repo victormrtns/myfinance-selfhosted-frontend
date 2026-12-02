@@ -21,7 +21,7 @@ const Tip = ({ active, payload }: { active?: boolean; payload?: { payload: Row }
   const r = payload?.[0]?.payload;
   if (!active || r?.real == null) return null;
   return (
-    <div className="rounded-md border border-border bg-surface-elevated px-2 py-1 text-xs shadow-sm">
+    <div className="rounded-md border border-line bg-surface-elevated px-2 py-1 text-xs shadow-floating">
       <p className="text-content-secondary">{label(r.t)}</p>
       <p className="font-semibold tabular-nums">{formatNum(r.real)} kg</p>
       {(r.checkIn || r.fasting) && <p className="text-content-tertiary">{r.checkIn ? 'consulta' : 'em jejum'}</p>}
@@ -63,7 +63,7 @@ export function WeightChart({ summary }: { summary: BodySummary }) {
             <YAxis domain={y.domain} ticks={y.ticks} interval={0} fontSize={12} tickFormatter={(v: number) => formatNum(v)} allowDataOverflow />
             <Tooltip content={<Tip />} />
             {pace && <ReferenceLine segment={pace} stroke="rgb(var(--content-tertiary))" strokeDasharray="6 6" ifOverflow="hidden" />}
-            <ReferenceLine y={goal.targetKg} stroke="rgb(var(--gold))" label={{ value: `meta ${formatNum(goal.targetKg)} kg`, position: 'insideBottomRight', fontSize: 11, fill: 'rgb(var(--gold))' }} />
+            <ReferenceLine y={goal.targetKg} stroke="rgb(var(--gold))" label={{ value: `meta ${formatNum(goal.targetKg)} kg`, position: 'insideBottomRight', fontSize: 11, fill: 'rgb(var(--gold-text))' }} />
             <Line dataKey="ma" stroke="rgb(var(--brand))" strokeOpacity={0.4} strokeWidth={2} dot={false} connectNulls isAnimationActive={false} />
             <Line dataKey="real" stroke="rgb(var(--brand))" strokeWidth={2} connectNulls dot={Dot} activeDot={{ r: 5 }} isAnimationActive={false} />
           </LineChart>

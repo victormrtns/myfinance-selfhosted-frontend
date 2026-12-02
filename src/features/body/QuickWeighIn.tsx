@@ -52,7 +52,7 @@ export function QuickWeighIn({ summary }: { summary: BodySummary }) {
             <DatePicker value={date} max={todayLocal()} onChange={setDate} />
           </Field>
         </div>
-        <label className="flex min-h-11 items-center gap-3 text-[15px]">
+        <label className="flex min-h-11 items-center gap-3 text-control">
           <input type="checkbox" className="h-5 w-5 accent-brand" checked={fasting} onChange={(e) => setFasting(e.target.checked)} />
           Em jejum
         </label>

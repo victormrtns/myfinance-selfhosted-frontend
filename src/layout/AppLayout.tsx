@@ -55,7 +55,7 @@ export default function AppLayout() {
   const [moreOpen, setMoreOpen] = useState(false);
   useEffect(() => setMoreOpen(false), [pathname]);
   const more = NAV.filter((n) => n.more);
-  const tab = (active: boolean) => `flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 text-[11px] ${active ? 'text-brand' : 'text-content-tertiary'}`;
+  const tab = (active: boolean) => `flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 text-nav ${active ? 'text-brand' : 'text-content-tertiary'}`;
   return (
     <div className="min-h-screen bg-surface md:flex">
       <nav aria-label="Navegação principal" className="hidden md:flex md:w-56 md:flex-col md:gap-1 md:border-r md:border-line md:p-4">
@@ -71,7 +71,7 @@ export default function AppLayout() {
       {moreOpen && (
         <>
           <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-30 bg-black/20 md:hidden" onClick={() => setMoreOpen(false)} />
-          <div id="nav-more" className="fixed inset-x-4 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 space-y-1 rounded-2xl border border-line bg-surface-elevated p-2 shadow-lg md:hidden">
+          <div id="nav-more" className="fixed inset-x-4 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 space-y-1 rounded-2xl border border-line bg-surface-elevated p-2 shadow-floating md:hidden">
             {more.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={link}><Icon className="h-5 w-5" aria-hidden />{label}</NavLink>)}
           </div>
         </>

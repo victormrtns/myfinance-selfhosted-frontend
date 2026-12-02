@@ -28,7 +28,7 @@ export function DebtsCard() {
       <Card interactive className="space-y-2">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-content-secondary">Dívidas</p>
-          <p className="text-2xl font-bold text-negative tabular-nums">{formatBRL(total)}</p>
+          <p className="font-rounded text-2xl font-bold text-negative tabular-nums">{formatBRL(total)}</p>
         </div>
         <ul className="space-y-1">
           {cards.map((d) => (

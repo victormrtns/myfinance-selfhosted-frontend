@@ -41,7 +41,7 @@ export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveNa
             <span className="truncate">{subtitle}</span>
           </span>
         </span>
-        <span className={`shrink-0 font-semibold tabular-nums ${reserve ? 'text-gold' : payment ? 'text-info' : t.kind === 'INCOME' ? 'text-positive' : ''}`}>{sign}{formatBRL(t.amount)}</span>
+        <span className={`shrink-0 font-semibold tabular-nums ${reserve ? 'text-gold-text' : payment ? 'text-info-on-soft' : t.kind === 'INCOME' ? 'text-positive' : ''}`}>{sign}{formatBRL(t.amount)}</span>
       </button>
     </li>
   );

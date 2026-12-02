@@ -20,13 +20,13 @@ export function TaskModal({ id, onClose }: { id: string; onClose(): void }) {
           <p className="text-sm text-content-secondary">{t.epic} · {DIFFICULTY_LABEL[t.difficulty]} · {PRIORITY_LABEL[t.priority]}</p>
           {t.description && <p className="whitespace-pre-line text-sm">{t.description}</p>}
           <label className="block text-sm font-semibold">Coluna
-            <select className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 font-normal" value={t.status}
+            <select className="mt-1 block w-full rounded-lg border border-line-control bg-surface p-2 font-normal" value={t.status}
               onChange={(e) => update.mutate({ id, status: e.target.value as TaskStatus })}>
               {COLUMNS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
             </select>
           </label>
           <label className="block text-sm font-semibold">Sprint
-            <select className="mt-1 block w-full rounded-lg border border-line bg-surface p-2 font-normal" value={t.sprintId ?? ''}
+            <select className="mt-1 block w-full rounded-lg border border-line-control bg-surface p-2 font-normal" value={t.sprintId ?? ''}
               onChange={(e) => update.mutate({ id, sprintId: e.target.value || null })}>
               <option value="">Sem sprint (backlog)</option>
               {sprints.data?.filter((s) => s.status !== 'DONE' || s.id === t.sprintId).map((s) => (

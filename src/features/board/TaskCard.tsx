@@ -10,7 +10,7 @@ export function TaskCard({ task, onOpen }: { task: TaskDto; onOpen(): void }) {
   return (
     <article ref={setNodeRef} {...listeners}
       style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
-      className={`cursor-grab touch-manipulation select-none space-y-2 rounded-xl bg-surface-elevated p-3 shadow-sm ring-1 ring-line-subtle ${isDragging ? 'relative z-10 opacity-70' : ''}`}>
+      className={`cursor-grab touch-manipulation select-none surface-card space-y-2 p-3 ${isDragging ? 'relative z-10 opacity-70' : ''}`}>
       <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
         <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-content-secondary">{task.epic}</span>
         <span className={`rounded-full px-2 py-0.5 ${DIFFICULTY_CLASS[task.difficulty]}`}>{DIFFICULTY_LABEL[task.difficulty]}</span>

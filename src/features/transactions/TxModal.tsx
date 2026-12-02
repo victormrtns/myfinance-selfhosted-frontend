@@ -61,7 +61,7 @@ export function TxModal({ tx, accounts, categories, reserveId, repeat, onClose }
     return (
       <Modal isOpen onClose={onClose} title="Movimento da reserva" dismissible={!pending}>
         <div className="space-y-4">
-          <p className="text-sm">{tx.reserveKind === 'WITHDRAW' ? 'Retirada' : tx.reserveKind === 'FX_BUY' ? 'Compra de euro' : 'Depósito'} de <strong className="text-gold">{formatBRL(tx.amount)}</strong> · {tx.accountName} · {formatDay(tx.date)}</p>
+          <p className="text-sm">{tx.reserveKind === 'WITHDRAW' ? 'Retirada' : tx.reserveKind === 'FX_BUY' ? 'Compra de euro' : 'Depósito'} de <strong className="text-gold-text">{formatBRL(tx.amount)}</strong> · {tx.accountName} · {formatDay(tx.date)}</p>
           <p className="text-sm text-content-secondary">Movimentos da reserva não são editados: apague e lance de novo.</p>
           {error && <p role="alert" className="text-sm text-negative">{error}</p>}
           <Button variant="destructive" icon={Trash2} fullWidth isLoading={del.isPending} onClick={remove}>Apagar</Button>
