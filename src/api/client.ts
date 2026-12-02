@@ -1,4 +1,4 @@
-import { auth } from '../config/firebase';
+import { auth, E2E } from '../config/firebase';
 
 const BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
@@ -7,7 +7,7 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const token = await auth.currentUser?.getIdToken();
+  const token = E2E ? 'e2e' : await auth?.currentUser?.getIdToken();
   const res = await fetch(`${BASE}${path}`, {
     method: init.method ?? 'GET',
     headers: {
