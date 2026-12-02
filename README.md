@@ -1,110 +1,49 @@
-# Recta Web
+# MaiLaife
 
-Web frontend for Recta — personal finance manager with household support. **Open source & self-hostable.**
+App pessoal (um usuário) de metas de 2027, rumo à Espanha: reserva em reais e euros, bitcoin, finanças, treinos, dieta e corpo, com medalhas. PWA instalável no iPhone e no PC.
 
-## About this project
+Produção: https://mailaife.vercel.app · API: [myfinance-selfhosted-backend](https://github.com/victormrtns/myfinance-selfhosted-backend)
 
-Recta is an open source personal finance manager. This repository is the public web app: **anyone can self-host it**, fork it, submit pull requests, or build on top of it. Submitting PRs or contributing does **not** guarantee that any feature or change will be incorporated into the hosted product at [recta.app](https://recta.app). The maintainers decide what is merged here or can be shipped on recta.app.
+## O que tem
 
-This project is maintained by [PrimoDev](https://www.oprimo.dev).
+- **Painel**: metas no ritmo, anéis do dia, contagem até a Espanha
+- **Reservas**: reserva Espanha em BRL e EUR, compra de euro, aportes com mínimo mensal, portfólio BTC + euro
+- **Finanças**: contas, transferências, cartão com fatura e parcelas, recorrências, orçamento gamificado
+- **Relatórios**: fechamento do mês, metas de 2027 (real × ideal e projeção), dieta ao longo do tempo, finanças
+- **Saúde**: treinos (jiu e academia) com aba Progresso (treino × peso × dieta), dieta com streak, corpo
+- **Medalhas**: 89, com recorrentes e surpresas
+- **Modo privacidade**: o olho esconde todo valor em R$, € e sats; revelar pede Face ID / Windows Hello ou PIN
 
-**Other part of the project:** [recta-selfhosted-backend](https://github.com/oprimodev/recta-selfhosted-backend) — API (Node.js/Fastify).
+## Stack
 
-## Tech stack
+React 18 + TypeScript + Vite, Tailwind, TanStack Query, recharts, Firebase Auth (Google), `@simplewebauthn/browser`. Testes com Vitest e Playwright.
 
-- **React 18** + **TypeScript**
-- **Vite** – build
-- **Tailwind CSS** – styling
-- **Firebase** – auth (Google, email)
-- **React Query** – server state
-- **Recharts** – charts
-
-## Hosting (self-hosted)
-
-You can serve the built frontend from any static host. Build with `npm run build` and set `VITE_API_BASE_URL` to your backend URL. Some options:
-
-- **[Vercel](https://vercel.com)** – static sites, env vars, preview deploys
-- **[Netlify](https://netlify.com)** – static hosting, env vars, redirects
-- **[Cloudflare Pages](https://pages.cloudflare.com)** – free tier, global CDN
-- **Any static host** – upload the `dist/` folder; ensure API URL is set at build time
-
-Use the same Firebase project as your backend and restrict allowed domains in the Firebase Console.
-
-## How to run
-
-### Prerequisites
-
-- Node.js 20+
-- Recta backend running (e.g. from `recta-public-backend` or your own deploy)
-- Firebase project with Authentication enabled (same project as the backend)
-
-### 1. Install dependencies
+## Como rodar
 
 ```bash
 npm install
+cp .env.example .env.local    # VITE_FIREBASE_* e VITE_API_BASE_URL
+npm run dev                   # http://localhost:5173
 ```
-
-### 2. Environment variables
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` with your Firebase config and backend URL:
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `VITE_FIREBASE_API_KEY` | Yes | Firebase API key |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Yes | e.g. `your-project.firebaseapp.com` |
-| `VITE_FIREBASE_PROJECT_ID` | Yes | Firebase project ID |
-| `VITE_FIREBASE_STORAGE_BUCKET` | Yes | Storage bucket |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Yes | Sender ID |
-| `VITE_FIREBASE_APP_ID` | Yes | Web app ID |
-| `VITE_FIREBASE_MEASUREMENT_ID` | No | Analytics (optional) |
-| `VITE_API_BASE_URL` | Yes | Backend URL, e.g. `http://localhost:3000` |
-| `VITE_SENTRY_DSN` | No | Sentry (optional) |
-| `VITE_FLAG_MAINTENANCE` | No | `true` for maintenance mode |
-| `VITE_PREMIUM_FOR_ALL_USERS` | No | Feature flag (optional) |
-
-Firebase keys: [Firebase Console](https://console.firebase.google.com) → Project → Project settings → Your apps.
-
-### 3. Start the frontend
-
-**Development:**
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:5173` (or the port Vite shows).
-
-**Production:**
-
-```bash
-npm run build
-npm run preview
-```
-
-Output is in `dist/`. Serve with any static server (Nginx, Vercel, etc.) and set the API URL via `VITE_API_BASE_URL` at build time.
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Lint |
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento |
+| `npm test` | testes unitários (inclui o teste que impede formatador de dinheiro fora de `src/lib/money.ts`) |
+| `npm run build` | build de produção |
+| `npm run e2e` | Playwright: sobe API e app locais com login falso, abre todas as telas em 390 e 1280 px e roda os fluxos principais. Detalhes em `e2e/README.md` |
 
-## Features
+Deploy: `npx vercel deploy --prod` (as variáveis `VITE_*` ficam na Vercel).
 
-- Dashboard with charts and summaries
-- Accounts, transactions, categories
-- Budgets and savings goals
-- Recurring transactions
-- Households (share with others)
-- Light/dark theme and multiple languages (PT-BR, EN, ES, FR, etc.)
+## Design
 
-## License
+Identidade **Sol Nascente** (vermelho `#A50F25`, ouro `#F2B705`, Space Grotesk + Inter). Guia, tokens, componentes e decisões em [`docs/design-system/`](docs/design-system/); comece por [`DECISIONS.md`](docs/design-system/DECISIONS.md). Os tokens vivem em `src/index.css` e `tailwind.config.js`.
 
-MIT
+## Estrutura
+
+- `src/features/*`: uma pasta por área (telas, hooks de API, lógica)
+- `src/components/ui`: componentes base
+- `src/lib`: formatadores (`money.ts`), privacidade, datas
+- `public/`: logo, ícones PWA, `sw.js` (o cache muda a cada build)
