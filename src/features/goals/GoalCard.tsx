@@ -34,8 +34,8 @@ export function GoalCard({ goal, today, onAddEntry, compact }: { goal: GoalDto; 
   const muted = dark ? 'text-white/60' : 'text-content-secondary';
   const statusLine = today < goal.startDate ? (
     <p className={`text-xs ${muted}`}>começa em {formatDay(goal.startDate)}</p>
-  ) : goal.current === null ? (
-    <p className={`text-sm ${muted}`}>{paceText(goal, today)}</p>
+  ) : goal.status === 'NO_DATA' ? (
+    <p className={`text-sm ${muted}`}>sem dados ainda · {paceText(goal, today)}</p>
   ) : (
     <p className={`text-sm font-medium ${goal.status === 'BEHIND' ? 'text-warning' : 'text-positive'}`}>
       {STATUS_LABEL[goal.status]} · {paceText(goal, today)}

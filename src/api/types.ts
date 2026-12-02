@@ -27,7 +27,7 @@ export type SprintDto = { id: string; number: number; name: string; goal: string
 export type TokenDto = { id: string; label: string; createdAt: string; lastUsedAt: string | null; revokedAt: string | null };
 
 export type GoalKind = 'SPAIN_RESERVE' | 'BTC_SATS' | 'TRAINING_JIU' | 'TRAINING_GYM' | 'WEIGHT' | 'CUSTOM';
-export type GoalStatus = 'AHEAD' | 'ON_TRACK' | 'BEHIND';
+export type GoalStatus = 'AHEAD' | 'ON_TRACK' | 'BEHIND' | 'NO_DATA';
 export type GoalAggregation = 'SUM' | 'LAST';
 export type GoalDto = {
   id: string; kind: GoalKind; title: string; unit: string; aggregation: GoalAggregation;
