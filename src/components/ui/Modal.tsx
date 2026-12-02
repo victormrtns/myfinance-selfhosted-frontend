@@ -13,7 +13,7 @@ const tones: Record<Tone, string> = {
   negative: 'bg-negative-soft text-negative-on-soft',
   warning: 'bg-warning/10 text-warning',
   positive: 'bg-positive-soft text-positive',
-  info: 'bg-info/10 text-info',
+  info: 'bg-info/10 text-info-on-soft',
 };
 
 export interface ModalProps {
@@ -60,6 +60,9 @@ export const Modal = ({
     first?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
+      // Stacked modals (e.g. a date picker inside a form sheet): only the topmost one reacts.
+      const stack = document.querySelectorAll('[aria-modal="true"]');
+      if (panel && stack[stack.length - 1] !== panel) return;
       if (e.key === 'Escape' && dismissible) {
         e.stopPropagation();
         onCloseRef.current();
@@ -104,7 +107,7 @@ export const Modal = ({
         tabIndex={-1}
         className={cn(
           'relative flex w-full max-h-[92dvh] flex-col bg-surface-elevated shadow-floating outline-none',
-          'rounded-t-[28px] sm:rounded-2xl animate-modal-panel',
+          'rounded-t-sheet sm:rounded-2xl animate-modal-panel',
           'pb-[env(safe-area-inset-bottom)] sm:pb-0',
           widths[size],
           className,

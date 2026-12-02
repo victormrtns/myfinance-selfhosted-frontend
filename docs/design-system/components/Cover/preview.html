@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MaiLaife</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--content); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--brand-fill); }
+  .tint { fill:var(--brand-soft); }
+  [data-theme="dark"] .tint { fill:var(--brand-strong); }
+  .deep { fill:var(--content); }
+  .sun { fill:var(--gold); }
+  .ray { stroke:var(--gold); stroke-width:8; stroke-linecap:round; }
+  .bar { fill:var(--brand-fill); }
+  .blk { rx:var(--radius-xl); }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-rounded); font-size:88px; line-height:.92; font-weight:700; letter-spacing:-0.02em; color:var(--content); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--content-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand-fill slab 144x240 bled off the top (the red people know) · brand-soft 144x168 (tint; brand-strong in dark) · content 216 tall bleeding off the right edge (deep ink) · gold only as the sun — about 35% of 960x288
+  arrangement one tall red slab with satellites, bottoms on one line space-6 above the edge, space-4 gutters
+  pattern     the literal motif, "o sol nascendo sobre a linha vermelha": a gold half-disc with five round-capped rays rising over a brand pill horizon on the tint, echoed by a half-sun rising from the deep block's foot
+  scales      sides in space-2 multiples; gutters space-4; corners radius-xl; horizon pills rx = half their height (12 -> 6, 8 -> 4), rays 8 wide with round caps
+-->
+<rect class="brand blk" x="16" y="-16" width="144" height="240" rx="16"/>
+<rect class="tint blk" x="176" y="96" width="144" height="168" rx="16"/>
+<rect class="deep blk" x="336" y="48" width="160" height="216" rx="16"/>
+<g class="ray">
+  <line x1="248" y1="132" x2="248" y2="144"/>
+  <line x1="214" y1="146" x2="221" y2="154"/>
+  <line x1="282" y1="146" x2="275" y2="154"/>
+  <line x1="196" y1="184" x2="206" y2="184"/>
+  <line x1="300" y1="184" x2="290" y2="184"/>
+</g>
+<path class="sun" d="M216 212 A32 32 0 0 1 280 212 Z"/>
+<rect class="bar" x="192" y="216" width="112" height="12" rx="6"/>
+<rect class="bar" x="216" y="236" width="64" height="8" rx="4"/>
+<path class="sun" d="M368 264 A40 40 0 0 1 448 264 Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">MaiLaife</h1>
+<p class="tag">Metas de 2027, rumo à Espanha.</p>
+</div>
+</div>
+</body>
+</html>

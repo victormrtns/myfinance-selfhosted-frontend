@@ -10,7 +10,7 @@ export interface IconBadgeProps {
   className?: string;
 }
 
-const badgeSizes = { sm: 'h-8 w-8 rounded-[10px]', md: 'h-10 w-10 rounded-xl', lg: 'h-12 w-12 rounded-[14px]' };
+const badgeSizes = { sm: 'h-8 w-8 rounded-lg', md: 'h-10 w-10 rounded-xl', lg: 'h-12 w-12 rounded-xl' };
 const badgeIcons = { sm: 'h-4 w-4', md: 'h-5 w-5', lg: 'h-6 w-6' };
 
 /** Icon on a tinted rounded square (iOS `IconBadge`). */
@@ -58,8 +58,8 @@ export const ListRow = ({ title, subtitle, leading, trailing, onClick, className
     >
       {leading}
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[15px] font-medium text-content">{title}</div>
-        {subtitle && <div className="truncate text-[13px] text-content-secondary mt-0.5">{subtitle}</div>}
+        <div className="truncate text-control font-medium text-content">{title}</div>
+        {subtitle && <div className="truncate text-xs text-content-secondary mt-0.5">{subtitle}</div>}
       </div>
       {trailing && <div className="shrink-0 text-end">{trailing}</div>}
     </Tag>

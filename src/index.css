@@ -26,9 +26,9 @@ input[type="month"] {
 
   /* Text control look (same as components/ui/Field), for inputs wired with register(). */
   .field-control {
-    @apply block w-full h-11 rounded-lg border border-line bg-surface-elevated px-3.5 text-[15px] text-content
+    @apply block w-full h-11 rounded-lg border border-line-control bg-surface-elevated px-3.5 text-control text-content
       placeholder:text-content-tertiary transition-[border-color,box-shadow] duration-150
-      hover:border-content-tertiary/60 focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15
+      hover:border-content-tertiary focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15
       disabled:bg-surface-sunken disabled:text-content-tertiary disabled:cursor-not-allowed;
   }
 
@@ -42,13 +42,13 @@ input[type="month"] {
 
   /* iOS-style switch drawn on a native checkbox, so register() and labels keep working. */
   .switch-input {
-    @apply relative h-[31px] w-[51px] shrink-0 cursor-pointer appearance-none rounded-full bg-gray-300 transition-colors duration-200
-      dark:bg-gray-700 checked:bg-positive dark:checked:bg-positive disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
+    @apply relative h-[31px] w-[51px] shrink-0 cursor-pointer appearance-none rounded-full bg-line-control transition-colors duration-200
+      checked:bg-positive disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
   }
 
   .switch-input::before {
     content: '';
-    @apply absolute left-[2px] top-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-md transition-transform duration-200 motion-reduce:transition-none;
+    @apply absolute left-[2px] top-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-sm transition-transform duration-200 motion-reduce:transition-none;
   }
 
   .switch-input:checked::before {
@@ -62,24 +62,21 @@ input[type="month"] {
 }
 
 @layer base {
-  /* Semantic color tokens as RGB channels, copied from the iOS Palette.swift (design rework
-     F0.1). Tailwind exposes them as surface, content, line, brand, positive, negative, etc. */
+  /* Semantic color tokens as RGB channels (MaiLaife design system). Tailwind exposes them as
+     surface, content, line, brand, positive, negative, etc. */
   :root {
-    --recta-mark-top: #5B3DF5;
-
     --bg: 246 246 251;
     --bg-elevated: 255 255 255;
     --bg-sunken: 237 237 244;
     --content: 20 20 27;
     --content-secondary: 91 91 105;
     --content-tertiary: 107 107 120;
-    --brand: 91 61 245;
-    --brand-strong: 74 46 224;
-    --brand-soft: 238 234 254;
-    /* Solid fills under white text and text on the soft tints: tuned for WCAG AA (F4.2). */
-    --brand-fill: 91 61 245;
-    --brand-fill-hover: 74 46 224;
-    --brand-on-soft: 91 61 245;
+    --brand: 165 15 37;
+    --brand-strong: 122 11 27;
+    --brand-soft: 251 233 235;
+    --brand-fill: 165 15 37;
+    --brand-fill-hover: 122 11 27;
+    --brand-on-soft: 122 11 27;
     --negative-fill: 222 30 17;
     --negative-on-soft: 184 25 14;
     --positive: 12 119 69;
@@ -87,27 +84,31 @@ input[type="month"] {
     --negative: 222 30 17;
     --negative-soft: 253 236 234;
     --warning: 143 83 5;
-    --info: 30 135 250;
+    --info: 21 112 214;
+    --info-on-soft: 21 101 192;
     --separator: 230 230 238;
     --border: 225 225 234;
+    /* Field, Select and off-Switch outline: at least 3:1 on bg, bg-elevated and bg-sunken (WCAG 1.4.11). */
+    --border-control: 133 135 142;
+    /* Gold is a fill, stroke or icon. As text it uses gold-text (5.3:1 on bg-elevated in light). */
+    --gold: 242 183 5;
+    --gold-text: 138 101 0;
   }
 
   .dark {
     color-scheme: dark;
-    --recta-mark-top: #8F7BFF;
-
     --bg: 13 13 18;
     --bg-elevated: 23 23 31;
     --bg-sunken: 10 10 14;
     --content: 245 245 247;
     --content-secondary: 167 167 180;
     --content-tertiary: 127 127 141;
-    --brand: 139 114 255;
-    --brand-strong: 163 139 255;
-    --brand-soft: 36 30 69;
-    --brand-fill: 109 76 255;
-    --brand-fill-hover: 91 61 245;
-    --brand-on-soft: 163 139 255;
+    --brand: 240 110 125;
+    --brand-strong: 250 150 160;
+    --brand-soft: 60 18 24;
+    --brand-fill: 200 30 55;
+    --brand-fill-hover: 165 15 37;
+    --brand-on-soft: 250 150 160;
     --negative-fill: 222 30 17;
     --negative-on-soft: 255 86 72;
     --positive: 61 220 132;
@@ -116,8 +117,11 @@ input[type="month"] {
     --negative-soft: 42 18 16;
     --warning: 253 176 34;
     --info: 83 177 253;
+    --info-on-soft: 83 177 253;
     --separator: 38 38 48;
     --border: 44 44 56;
+    --border-control: 107 107 120;
+    --gold-text: 242 183 5;
   }
 
   html {
@@ -164,7 +168,7 @@ input[type="month"] {
   input[type="month"],
   textarea,
   select) {
-    @apply border-line bg-surface-elevated text-content;
+    @apply border-line-control bg-surface-elevated text-content;
     border-width: 1px;
   }
 
@@ -181,7 +185,7 @@ input[type="month"] {
   }
 }
 
-/* Loader: the Equilíbrio mark tilts and settles level (damped), then rests. */
+/* Loader: the brand mark tilts and settles level (damped), then rests. */
 @keyframes markLevel {
   0% { transform: rotate(-14deg); }
   22% { transform: rotate(9deg); }
@@ -464,7 +468,7 @@ input[type="month"] {
   gap: 0.25rem;
   height: 2.5rem;
   padding: 0 0.75rem !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   cursor: pointer !important;
   font-size: 0.9375rem !important;
   font-weight: 400;
@@ -569,4 +573,35 @@ input[type="month"] {
   .animate-toast-in {
     animation: none;
   }
+}
+
+/* A-02 new medal: scale in with a slight overshoot plus one gold glow pulse, both under 1.2 s. */
+@keyframes medalPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes medalGlow {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.animate-medal-pop { animation: medalPop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.medal-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--gold) / 0.7) 0%, transparent 70%);
+  animation: medalGlow 1s ease-out 0.15s both;
+  pointer-events: none;
+}
+
+/* A-02 day rings: the arc fills from empty on mount. */
+.day-ring-arc { transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-medal-pop, .medal-glow::before { animation: none; }
+  .medal-glow::before { opacity: 0; }
+  .day-ring-arc { transition: none; }
 }

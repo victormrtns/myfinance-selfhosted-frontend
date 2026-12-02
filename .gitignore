@@ -28,3 +28,10 @@ dist-ssr
 .env.local
 .env.production.local
 
+.vercel
+.env*
+
+# Playwright (QA-01)
+e2e/screenshots/
+test-results/
+playwright-report/

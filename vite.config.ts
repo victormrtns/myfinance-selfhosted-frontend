@@ -2,7 +2,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'fs'
 import { resolve } from 'path'
-import { applyMetaToHtml, JOIN_META, STATIC_PAGE_META } from './src/seo/pageMeta'
 
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'))
 const APP_VERSION = packageJson.version
@@ -18,8 +17,8 @@ const serviceWorkerVersionPlugin = () => {
         let swContent = readFileSync(swDistPath, 'utf-8')
         // Substituir qualquer versão (v1, v2, etc) pela versão atual do app
         swContent = swContent.replace(
-          /const CACHE_NAME = ['"]recta-[^'"]+['"];?/,
-          `const CACHE_NAME = 'recta-${APP_VERSION}';`
+          /const CACHE_NAME = ['"](?:recta|mailaife)-[^'"]+['"];?/,
+          `const CACHE_NAME = 'mailaife-${APP_VERSION}-${Date.now().toString(36)}';`
         )
         writeFileSync(swDistPath, swContent, 'utf-8')
       } catch (error) {
@@ -30,24 +29,9 @@ const serviceWorkerVersionPlugin = () => {
   }
 }
 
-// Static copies of index.html with each public page's own meta tags, so link previews that don't
-// run JS (WhatsApp, Discord, iMessage) show the right card. vercel.json rewrites the routes to them.
-const staticPageMetaPlugin = () => {
-  return {
-    name: 'static-page-meta',
-    writeBundle() {
-      const indexHtml = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8')
-      for (const [path, meta] of Object.entries(STATIC_PAGE_META)) {
-        writeFileSync(resolve(__dirname, `dist${path}.html`), applyMetaToHtml(indexHtml, meta, path), 'utf-8')
-      }
-      writeFileSync(resolve(__dirname, 'dist/join.html'), applyMetaToHtml(indexHtml, JOIN_META, '/join'), 'utf-8')
-    }
-  }
-}
-
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), serviceWorkerVersionPlugin(), staticPageMetaPlugin()],
+  plugins: [react(), serviceWorkerVersionPlugin()],
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(packageJson.version),
   },
@@ -58,9 +42,7 @@ export default defineConfig({
         manualChunks: {
           // Vendor chunks
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'firebase-vendor': ['firebase/app', 'firebase/firestore', 'firebase/auth', 'firebase/analytics'],
-          'ui-vendor': ['recharts', '@radix-ui/react-popover', 'cmdk'],
-          'utils-vendor': ['date-fns', 'zod', 'react-hook-form', '@hookform/resolvers'],
+          'firebase-vendor': ['firebase/app', 'firebase/auth'],
         },
         // Ensure consistent chunk file names
         chunkFileNames: 'assets/[name]-[hash].js',

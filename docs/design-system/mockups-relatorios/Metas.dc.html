@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Metas de 2027</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a50f25}a:hover{color:#7a0b1b}
+.ml{--bg:#f6f6fb;--el:#ffffff;--sk:#ededf4;--c1:#14141b;--c2:#5b5b69;--c3:#6b6b78;--br:#a50f25;--brs:#fbe9eb;--bro:#7a0b1b;--brf:#a50f25;--gd:#f2b705;--po:#0c7745;--pos:#e7f8f0;--ne:#de1e11;--nes:#fdecea;--wa:#8f5305;--was:#f4eee6;--bd:#e1e1ea;--sp:#e6e6ee;--sh:0 6px 14px -4px #0000000f,0 1px 2px #00000008;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--c1);background:var(--bg)}
+.ml h1,.ml h2,.ml h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.015em;margin:0}
+.card{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tn{font-variant-numeric:tabular-nums}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.tab{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--c2);background:var(--el);box-shadow:inset 0 0 0 1px var(--bd)}
+.tab.on{background:var(--brf);color:#fff;box-shadow:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:16.5px;color:var(--c3);text-decoration:none;padding-top:10px}
+.ttl{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.015em}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:12px;font-weight:600;white-space:nowrap}
+.late{background:var(--was);color:var(--wa)}
+.ok{background:var(--pos);color:var(--po)}
+.ahead{background:var(--sk);color:var(--c1)}
+.dot{width:8px;height:8px;border-radius:9999px;background:var(--gd)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v{font-weight:700;font-size:15px;line-height:22px}
+.bar{position:relative;height:16px}
+.bar .t{position:absolute;left:0;right:0;top:4px;height:8px;border-radius:9999px;background:var(--sk)}
+.bar .f{position:absolute;left:0;top:4px;height:8px;border-radius:9999px;background:var(--brf)}
+.bar .m{position:absolute;left:58.1%;top:0;width:2px;height:16px;border-radius:1px;background:var(--c1);box-shadow:0 0 0 1px var(--el)}
+.proj{margin:0;font-size:14px;line-height:20px;color:var(--c2)}
+.proj b{color:var(--c1);font-weight:600}
+</style>
+</helmet>
+<div class="ml" style="position: relative; width: 390px; height: 1760px; overflow: hidden; box-sizing: border-box">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true"><g stroke="#f2b705" stroke-width="7" stroke-linecap="round"><line x1="22" y1="70" x2="10" y2="70"></line><line x1="32" y1="46" x2="23.5" y2="37.5"></line><line x1="56" y1="36" x2="56" y2="24"></line><line x1="80" y1="46" x2="88.5" y2="37.5"></line><line x1="90" y1="70" x2="102" y2="70"></line></g><path d="M30 70 A26 26 0 0 1 82 70 Z" fill="#f2b705"></path><rect x="8" y="76" width="96" height="10" rx="5" fill="#a50f25"></rect><rect x="24" y="92" width="64" height="8" rx="4" fill="#a50f25" opacity="0.45"></rect></svg>
+      <span style="font-weight: 700; font-size: 18px">MaiLaife</span>
+    </div>
+    <button class="ib" aria-label="Ocultar valores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </header>
+
+  <div style="padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="font-size: 24px; line-height: 32px">Relatórios</h1>
+    <nav style="display: flex; gap: 6px" aria-label="Relatórios">
+      <a class="tab" href="Main.dc.html">Mês</a>
+      <a class="tab on" href="Metas.dc.html">Metas</a>
+      <a class="tab" href="Dieta.dc.html">Dieta</a>
+      <a class="tab" href="Treino.dc.html">Treino</a>
+      <a class="tab" href="Financas.dc.html">Finanças</a>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+      <h2 style="font-size: 20px; line-height: 28px">Metas de 2027</h2>
+      <p style="margin: 0; font-size: 14px; color: var(--c2)">Hoje é 31 de julho: 58% do ano passou. Da mais atrasada para a mais adiantada.</p>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px">
+        <span class="chip late">2 atrasadas</span>
+        <span class="chip ok">2 no ritmo</span>
+        <span class="chip ahead"><span class="dot"></span>2 adiantadas</span>
+      </div>
+      <span class="cap">dados de exemplo</span>
+    </div>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">Peso 82 kg</h3>
+        <span class="chip late">Atrasado</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">86,6 kg</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">85,4 kg</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--ne)">+1,2 kg</div></div>
+      </div>
+      <div class="bar" role="img" aria-label="42% feito, deveria estar em 58%"><div class="t"></div><div class="f" style="width: 42.5%"></div><div class="m"></div></div>
+      <p class="proj">No ritmo atual, <b>termina em 73%</b> (84,2 kg). Perca ~0,9 kg por mês para chegar.</p>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">300 dias na dieta</h3>
+        <span class="chip late">Atrasado</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">150 dias</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">174 dias</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--ne)">−24 dias</div></div>
+      </div>
+      <div class="bar" role="img" aria-label="50% feito, deveria estar em 58%"><div class="t"></div><div class="f" style="width: 50%"></div><div class="m"></div></div>
+      <p class="proj">No ritmo atual, <b>termina em 86%</b> (258 dias).</p>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">Reserva Espanha R$ 60.000</h3>
+        <span class="chip ok">No ritmo</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">R$ 33.900</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">R$ 34.860</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--ne)">−R$ 960</div></div>
+      </div>
+      <figure style="margin: 4px 0 0">
+        <svg width="326" height="162" viewBox="0 0 326 162" role="img" aria-label="Reserva Espanha: linha real de janeiro a julho perto da linha ideal; projeção chega a R$ 58.300 em dezembro" style="display: block; font-family: Inter, sans-serif; font-size: 10px">
+          <g style="stroke: var(--sp)" stroke-width="1"><line x1="36" y1="136" x2="318" y2="136"></line><line x1="36" y1="94.7" x2="318" y2="94.7"></line><line x1="36" y1="53.3" x2="318" y2="53.3"></line><line x1="36" y1="12" x2="318" y2="12"></line></g>
+          <g style="fill: var(--c3)" text-anchor="end"><text x="31" y="139">0</text><text x="31" y="97.7">20 mil</text><text x="31" y="56.3">40 mil</text><text x="31" y="15">60 mil</text></g>
+          <line x1="200.5" y1="12" x2="200.5" y2="136" style="stroke: var(--bd)" stroke-width="1"></line>
+          <text x="204" y="128" style="fill: var(--c3)">hoje</text>
+          <line x1="36" y1="136" x2="318" y2="12" style="stroke: var(--c3)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+          <path d="M200.5 65.9 L318 15.4" fill="none" style="stroke: var(--br)" stroke-width="2" stroke-dasharray="0.5 5" stroke-linecap="round"></path>
+          <path d="M36 136 L59.5 127.3 L83 118.2 L106.5 109.3 L130 99.8 L153.5 89.9 L177 78.5 L200.5 65.9" fill="none" style="stroke: var(--br)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+          <circle cx="200.5" cy="65.9" r="4.5" style="fill: var(--br); stroke: var(--el)" stroke-width="2"></circle>
+          <circle cx="318" cy="12" r="3.5" style="fill: var(--el); stroke: var(--c3)" stroke-width="1.5"></circle>
+          <g style="fill: var(--c3)" text-anchor="middle"><text x="47.75" y="154">jan</text><text x="118.25" y="154">abr</text><text x="188.75" y="154">jul</text><text x="259.25" y="154">out</text><text x="306.25" y="154">dez</text></g>
+        </svg>
+        <figcaption style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px" class="cap">
+          <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="4" aria-hidden="true"><line x1="0" y1="2" x2="18" y2="2" style="stroke: var(--br)" stroke-width="2.5"></line></svg>Real</span>
+          <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="4" aria-hidden="true"><line x1="0" y1="2" x2="18" y2="2" style="stroke: var(--c3)" stroke-width="1.5" stroke-dasharray="5 4"></line></svg>Ideal até 31/12</span>
+          <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="4" aria-hidden="true"><line x1="1" y1="2" x2="18" y2="2" style="stroke: var(--br)" stroke-width="2" stroke-dasharray="0.5 5" stroke-linecap="round"></line></svg>Projeção</span>
+        </figcaption>
+      </figure>
+      <p class="proj">No ritmo atual, <b>termina em 97%</b> (R$ 58.300). Guarde R$ 5.220 por mês até dezembro para chegar.</p>
+      <button style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; margin-left: -12px; border: 0; background: transparent; color: var(--br); font: 600 14px Inter, sans-serif; border-radius: 12px">Recolher gráfico<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">150 treinos de academia</h3>
+        <span class="chip ok">No ritmo</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">88</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">87</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--po)">+1</div></div>
+      </div>
+      <div class="bar" role="img" aria-label="59% feito, deveria estar em 58%"><div class="t"></div><div class="f" style="width: 58.7%"></div><div class="m"></div></div>
+      <p class="proj">No ritmo atual, <b>chega em 28/12</b>.</p>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">Bitcoin 0,05 BTC</h3>
+        <span class="chip ahead"><span class="dot"></span>Adiantado</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">0,0328 BTC</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">0,0291 BTC</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--po)">+0,0037</div></div>
+      </div>
+      <div class="bar" role="img" aria-label="66% feito, deveria estar em 58%"><div class="t"></div><div class="f" style="width: 65.6%"></div><div class="m"></div></div>
+      <p class="proj">No ritmo atual, <b>chega em 19/11</b>.</p>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h3 class="ttl">150 treinos de jiu-jitsu</h3>
+        <span class="chip ahead"><span class="dot"></span>Adiantado</span>
+      </div>
+      <div class="row3">
+        <div><div class="cap">Atual</div><div class="v tn">111</div></div>
+        <div><div class="cap">Deveria hoje</div><div class="v tn">87</div></div>
+        <div><div class="cap">Diferença</div><div class="v tn" style="color: var(--po)">+24</div></div>
+      </div>
+      <div class="bar" role="img" aria-label="74% feito, deveria estar em 58%"><div class="t"></div><div class="f" style="width: 74%"></div><div class="m"></div></div>
+      <p class="proj">No ritmo atual, <b>chega em 14/10</b>.</p>
+    </section>
+    <div class="cap" style="display: flex; align-items: center; gap: 6px"><span style="width: 2px; height: 14px; background: var(--c1)"></span>onde deveria estar hoje</div>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--el); border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Metas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Extrato</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path></svg>Reservas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.050 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.920 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</a>
+    <a class="nav" href="#" aria-current="page" style="color: var(--br); font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

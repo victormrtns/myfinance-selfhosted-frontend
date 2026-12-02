@@ -18,7 +18,7 @@ const ToastItem = ({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
   const tints = {
     success: 'bg-positive-soft text-positive',
     error: 'bg-negative-soft text-negative-on-soft',
-    info: 'bg-info/10 text-info',
+    info: 'bg-info/10 text-info-on-soft',
     warning: 'bg-warning/10 text-warning',
   };
 
@@ -32,7 +32,7 @@ const ToastItem = ({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${tints[toast.type]}`}>
         <Icon className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden="true" />
       </span>
-      <div className="flex-1 text-[15px] font-medium text-content">{toast.message}</div>
+      <div className="flex-1 text-control font-medium text-content">{toast.message}</div>
       <button
         onClick={() => onRemove(toast.id)}
         aria-label="Fechar notificação"

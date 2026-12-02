@@ -26,8 +26,8 @@ export interface SelectProps<T extends string = string>
 }
 
 const triggerBase =
-  'inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-surface-elevated text-content ' +
-  'transition-[border-color,box-shadow] duration-150 hover:border-content-tertiary/60 ' +
+  'inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line-control bg-surface-elevated text-content ' +
+  'transition-[border-color,box-shadow] duration-150 hover:border-content-tertiary ' +
   'focus:outline-none focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 ' +
   'data-[state=open]:border-brand disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-content-tertiary ' +
   'aria-[invalid=true]:border-negative';
@@ -100,7 +100,7 @@ const SelectInner = <T extends string>(
           aria-haspopup="listbox"
           disabled={disabled}
           onKeyDown={onTriggerKeyDown}
-          className={cn(triggerBase, size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-3.5 text-[15px]', className)}
+          className={cn(triggerBase, size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-3.5 text-control', className)}
           {...rest}
         >
           <span className="flex min-w-0 items-center gap-2">
@@ -161,7 +161,7 @@ const SelectInner = <T extends string>(
                     onMouseMove={() => setActive(index)}
                     onClick={() => choose(option.value)}
                     className={cn(
-                      'flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[15px] text-content',
+                      'flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-control text-content',
                       index === active && 'bg-surface-sunken',
                       isSelected && 'font-semibold',
                     )}

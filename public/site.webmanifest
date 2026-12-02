@@ -1,11 +1,11 @@
 {
-  "name": "Recta - Gerenciador Financeiro",
-  "short_name": "Recta",
-  "description": "Controle suas finanças em um só lugar. Gerencie contas, cartões, orçamentos e metas de economia.",
+  "name": "MaiLaife",
+  "short_name": "MaiLaife",
+  "description": "Suas metas de 2027 rumo à Espanha: reserva, euro, bitcoin, treinos, dieta e corpo, com medalhas.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F6F3EC",
-  "theme_color": "#5B3DF5",
+  "background_color": "#F6F6FB",
+  "theme_color": "#A50F25",
   "orientation": "portrait-primary",
   "scope": "/",
   "icons": [
@@ -27,22 +27,9 @@
       "type": "image/png"
     }
   ],
-  "categories": ["finance", "productivity"],
-  "screenshots": [],
-  "shortcuts": [
-    {
-      "name": "Dashboard",
-      "short_name": "Dashboard",
-      "description": "Ver seu dashboard financeiro",
-      "url": "/app",
-      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Transações",
-      "short_name": "Transações",
-      "description": "Gerenciar transações",
-      "url": "/app/transactions",
-      "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
-    }
-  ]
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "screenshots": []
 }

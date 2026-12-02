@@ -1,12 +1,17 @@
-import { createContext, useContext, useEffect, useCallback, ReactNode, useMemo } from 'react';
-import { useCommandMenu } from './CommandMenuContext';
+import { createContext, useContext, useCallback, ReactNode, useMemo } from 'react';
 import canvasConfetti from 'canvas-confetti';
 
 // Garantir que temos a função correta, lidando com diferentes formas de importação em prod/dev
 const confetti = (canvasConfetti as any)?.default || canvasConfetti;
 
+/** Users who ask the OS for less motion get no confetti anywhere (A-02). */
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 interface ConfettiContextType {
   showConfetti: () => void;
+  /** One short burst (about 1 s), for the new-medal modal and the special moments. */
+  burst: (opts?: canvasConfetti.Options) => void;
 }
 
 const ConfettiContext = createContext<ConfettiContextType>({} as ConfettiContextType);
@@ -18,9 +23,8 @@ interface ConfettiProviderProps {
 }
 
 export const ConfettiProvider = ({ children }: ConfettiProviderProps) => {
-  const { registerConfettiHandler } = useCommandMenu();
-
   const showConfetti = useCallback(() => {
+    if (prefersReducedMotion()) return;
     const duration = 3000;
     const animationEnd = Date.now() + duration;
     const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100000 };
@@ -73,16 +77,17 @@ export const ConfettiProvider = ({ children }: ConfettiProviderProps) => {
     }, 250);
   }, []);
 
-  // Registrar handler no CommandMenu
-  useEffect(() => {
-    if (registerConfettiHandler) {
-      registerConfettiHandler(showConfetti);
-    }
-  }, [registerConfettiHandler, showConfetti]);
+  const burst = useCallback((opts?: canvasConfetti.Options) => {
+    if (prefersReducedMotion() || typeof confetti !== 'function') return;
+    try {
+      confetti({ particleCount: 90, spread: 75, startVelocity: 42, ticks: 60, origin: { y: 0.55 }, zIndex: 100000, ...opts });
+    } catch { /* canvas unavailable */ }
+  }, []);
 
   const value: ConfettiContextType = useMemo(() => ({
     showConfetti,
-  }), [showConfetti]);
+    burst,
+  }), [showConfetti, burst]);
 
   return (
     <ConfettiContext.Provider value={value}>

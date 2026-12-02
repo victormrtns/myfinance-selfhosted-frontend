@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatórios financeiros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a50f25}a:hover{color:#7a0b1b}
+.ml{--bg:#f6f6fb;--el:#ffffff;--sk:#ededf4;--c1:#14141b;--c2:#5b5b69;--c3:#6b6b78;--br:#a50f25;--brs:#fbe9eb;--bro:#7a0b1b;--brf:#a50f25;--gd:#f2b705;--po:#0c7745;--pos:#e7f8f0;--ne:#de1e11;--nes:#fdecea;--wa:#8f5305;--was:#f4eee6;--bd:#e1e1ea;--sp:#e6e6ee;--sh:0 6px 14px -4px #0000000f,0 1px 2px #00000008;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--c1);background:var(--bg)}
+.ml h1,.ml h2,.ml h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.015em;margin:0}
+.card{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tn{font-variant-numeric:tabular-nums}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.tab{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:9999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--c2);background:var(--el);box-shadow:inset 0 0 0 1px var(--bd)}
+.tab.on{background:var(--brf);color:#fff;box-shadow:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:16.5px;color:var(--c3);text-decoration:none;padding-top:10px}
+.ttl{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-0.015em}
+.tile{background:var(--el);border-radius:16px;box-shadow:var(--sh);padding:12px;display:flex;flex-direction:column;gap:2px}
+.tl{font-size:12px;font-weight:600;color:var(--c2)}
+.tv{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.td{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cat{display:flex;flex-direction:column;gap:6px}
+.cat .h{display:flex;justify-content:space-between;font-size:14px}
+.cat .h b{font-weight:600;font-variant-numeric:tabular-nums}
+.cat .t{height:8px;border-radius:9999px;background:var(--sk)}
+.cat .f{height:8px;border-radius:9999px;background:var(--brf)}
+.lg{display:flex;align-items:center;gap:6px}
+</style>
+</helmet>
+<div class="ml" style="position: relative; width: 390px; height: 1280px; overflow: hidden; box-sizing: border-box">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true"><g stroke="#f2b705" stroke-width="7" stroke-linecap="round"><line x1="22" y1="70" x2="10" y2="70"></line><line x1="32" y1="46" x2="23.5" y2="37.5"></line><line x1="56" y1="36" x2="56" y2="24"></line><line x1="80" y1="46" x2="88.5" y2="37.5"></line><line x1="90" y1="70" x2="102" y2="70"></line></g><path d="M30 70 A26 26 0 0 1 82 70 Z" fill="#f2b705"></path><rect x="8" y="76" width="96" height="10" rx="5" fill="#a50f25"></rect><rect x="24" y="92" width="64" height="8" rx="4" fill="#a50f25" opacity="0.45"></rect></svg>
+      <span style="font-weight: 700; font-size: 18px">MaiLaife</span>
+    </div>
+    <button class="ib" aria-label="Ocultar valores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+  </header>
+
+  <div style="padding: 8px 16px 112px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="font-size: 24px; line-height: 32px">Relatórios</h1>
+    <nav style="display: flex; gap: 6px" aria-label="Relatórios">
+      <a class="tab" href="Main.dc.html">Mês</a>
+      <a class="tab" href="Metas.dc.html">Metas</a>
+      <a class="tab" href="Dieta.dc.html">Dieta</a>
+      <a class="tab" href="Treino.dc.html">Treino</a>
+      <a class="tab on" href="Financas.dc.html">Finanças</a>
+    </nav>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px">
+      <button class="ib" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <div style="text-align: center"><h2 style="font-size: 20px; line-height: 28px">Julho de 2027</h2><span class="cap">dados de exemplo</span></div>
+      <button class="ib" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div class="tile"><span class="tl">Receitas</span><span class="tv">R$ 9.800</span><span class="td" style="color: var(--c3)">igual a junho</span></div>
+      <div class="tile"><span class="tl">Despesas</span><span class="tv">R$ 6.120</span><span class="td" style="color: var(--po)">−R$ 340 vs junho</span></div>
+      <div class="tile"><span class="tl">Saldo</span><span class="tv" style="color: var(--po)">+R$ 3.680</span><span class="td" style="color: var(--po)">+R$ 340 vs junho</span></div>
+      <div class="tile"><span class="tl">Você guardou</span><span class="tv">38%</span><span class="td" style="color: var(--po)">+4 p.p. vs junho</span></div>
+    </div>
+
+    <section class="card" style="gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h3 class="ttl">Despesas por categoria</h3>
+        <span class="cap tn">R$ 6.120</span>
+      </div>
+      <div class="cat"><div class="h"><span>Moradia</span><b>R$ 2.100 · 34%</b></div><div class="t"><div class="f" style="width: 100%"></div></div></div>
+      <div class="cat"><div class="h"><span>Mercado</span><b>R$ 1.240 · 20%</b></div><div class="t"><div class="f" style="width: 59%"></div></div></div>
+      <div class="cat"><div class="h"><span>Transporte</span><b>R$ 620 · 10%</b></div><div class="t"><div class="f" style="width: 29.5%"></div></div></div>
+      <div class="cat"><div class="h"><span>Saúde</span><b>R$ 540 · 9%</b></div><div class="t"><div class="f" style="width: 25.7%"></div></div></div>
+      <div class="cat"><div class="h"><span>Lazer</span><b>R$ 480 · 8%</b></div><div class="t"><div class="f" style="width: 22.9%"></div></div></div>
+      <div class="cat"><div class="h"><span>Assinaturas</span><b>R$ 210 · 3%</b></div><div class="t"><div class="f" style="width: 10%"></div></div></div>
+      <div class="cat"><div class="h"><span>Outros</span><b>R$ 930 · 15%</b></div><div class="t"><div class="f" style="width: 44.3%; background: var(--c3)"></div></div></div>
+    </section>
+
+    <section class="card">
+      <h3 class="ttl">Últimos 6 meses</h3>
+      <svg width="326" height="160" viewBox="0 0 326 160" role="img" aria-label="Receitas entre R$ 9.500 e R$ 9.800 e despesas entre R$ 6.120 e R$ 7.200, de fevereiro a julho" style="display: block; font-family: Inter, sans-serif; font-size: 10px">
+        <g style="stroke: var(--sp)" stroke-width="1"><line x1="36" y1="136" x2="318" y2="136"></line><line x1="36" y1="74" x2="318" y2="74"></line><line x1="36" y1="12" x2="318" y2="12"></line></g>
+        <g style="fill: var(--c3)" text-anchor="end"><text x="31" y="139">0</text><text x="31" y="77">5 mil</text><text x="31" y="15">10 mil</text></g>
+        <g style="fill: var(--po)">
+          <rect x="44" y="18.2" width="14" height="117.8" rx="3"></rect><rect x="91" y="18.2" width="14" height="117.8" rx="3"></rect><rect x="138" y="14.5" width="14" height="121.5" rx="3"></rect><rect x="185" y="14.5" width="14" height="121.5" rx="3"></rect><rect x="232" y="14.5" width="14" height="121.5" rx="3"></rect><rect x="279" y="14.5" width="14" height="121.5" rx="3"></rect>
+        </g>
+        <g style="fill: var(--ne)" opacity="0.55">
+          <rect x="61" y="50.4" width="14" height="85.6" rx="3"></rect><rect x="108" y="56.6" width="14" height="79.4" rx="3"></rect><rect x="155" y="46.7" width="14" height="89.3" rx="3"></rect><rect x="202" y="57.9" width="14" height="78.1" rx="3"></rect><rect x="249" y="55.9" width="14" height="80.1" rx="3"></rect><rect x="296" y="60.1" width="14" height="75.9" rx="3"></rect>
+        </g>
+        <g style="fill: var(--c3)" text-anchor="middle"><text x="59.5" y="152">fev</text><text x="106.5" y="152">mar</text><text x="153.5" y="152">abr</text><text x="200.5" y="152">mai</text><text x="247.5" y="152">jun</text><text x="294.5" y="152" style="fill: var(--c1)" font-weight="600">jul</text></g>
+      </svg>
+      <div class="cap" style="display: flex; gap: 14px">
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--po)"></span>Receitas</span>
+        <span class="lg"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ne); opacity: 0.55"></span>Despesas</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--c2)">Média de saldo: <b class="tn" style="color: var(--c1)">R$ 3.140 por mês</b> nos últimos 6 meses.</p>
+    </section>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--el); border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Metas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Extrato</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path></svg>Reservas</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Dieta</a>
+    <a class="nav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Corpo</a>
+    <a class="nav" href="#" aria-current="page" style="color: var(--br); font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mais</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
