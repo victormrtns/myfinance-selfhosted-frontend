@@ -69,6 +69,8 @@ export type TransactionDto = {
   kind: TxKind | 'CARD_PAYMENT'; amount: string; date: string; description: string; note: string | null;
   reserveMoveId: string | null; reserveKind: ReserveMoveKind | null;
   cardId?: string | null; cardName?: string | null; invoiceMonth?: string | null;
+  /** Month it counts in for stats and the month list: a card row's invoice due month, else the month of its date. */
+  bookingMonth?: string;
   /** TRANSFER only: destination (accountId = origin). */
   toAccountId?: string | null; toAccountName?: string | null;
   /** Card purchase in installments: one row per invoice, "3/10". */

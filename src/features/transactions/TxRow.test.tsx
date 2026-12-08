@@ -21,6 +21,11 @@ describe('TxRow', () => {
     expect(html(t)).toContain('aria-label="Cartão"');
     expect(html(t)).not.toContain('null');
   });
+  it('card purchase booked in a later invoice shows the real date month tag', () => {
+    const t = { ...base, accountId: null, accountName: null, cardId: 'c', cardName: 'Santander', date: '2026-12-07', invoiceMonth: '2027-01', bookingMonth: '2027-01' };
+    expect(text(t)).toContain('Mercado · Santander · fatura de jan');
+    expect(text({ ...t, date: '2026-12-05', invoiceMonth: '2026-12', bookingMonth: '2026-12' })).not.toContain('fatura');
+  });
   it('null account and no card renders without a dangling separator', () => {
     const t = text({ ...base, accountId: null, accountName: null });
     expect(t).toContain('Mercado');

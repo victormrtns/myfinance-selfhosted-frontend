@@ -1,11 +1,15 @@
 import { ArrowLeftRight, CreditCard, PiggyBank, Receipt } from 'lucide-react';
 import type { TransactionDto } from '../../api/types';
 import { formatBRL } from '../../lib/money';
+import { monthLabel } from '../goals/format';
 import { txTitle } from './logic';
 
 /** Where the money came from/went: the card for card rows, else the account (null-safe for old/odd rows). */
 export const sourceLabel = (t: TransactionDto) => t.cardName ?? t.accountName ?? '';
 const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
+/** "fatura de jan" when a card row counts in another month than its date's (bought after closing). */
+export const invoiceTag = (t: TransactionDto) =>
+  t.bookingMonth && t.bookingMonth !== t.date.slice(0, 7) ? `fatura de ${monthLabel(t.bookingMonth).slice(0, 3).toLowerCase()}` : null;
 
 export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveName: string; onOpen(): void }) {
   const reserve = t.kind === 'RESERVE';
@@ -22,7 +26,7 @@ export function TxRow({ t, reserveName, onOpen }: { t: TransactionDto; reserveNa
     ? join(`${t.description === reserveName ? '' : `${reserveName} · `}${t.reserveKind === 'WITHDRAW' ? 'retirada' : 'depósito'}`, t.accountName)
     : payment
       ? join(t.accountName, 'toque para desfazer')
-      : join(t.categoryName ?? 'Sem categoria', sourceLabel(t));
+      : join(t.categoryName ?? 'Sem categoria', sourceLabel(t), invoiceTag(t));
   return (
     <li>
       <button type="button" onClick={onOpen}
